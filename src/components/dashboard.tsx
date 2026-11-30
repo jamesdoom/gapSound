@@ -638,16 +638,14 @@ export function Dashboard() {
           </details>
         </div>
       )}
-      <div className="progress-label">
-        <span>Last 7 days</span>
-        <strong>
-          {studyMinutes} / {goal} min
-        </strong>
-      </div>
+      <p className="progress-label" id="study-progress-summary">
+        {`Weekly study progress: ${studyMinutes} of ${goal} minutes completed in the last 7 days.`}
+      </p>
       <div
         className="study-progress"
         role="progressbar"
         aria-label="Completed study minutes toward weekly goal"
+        aria-describedby="study-progress-summary"
         aria-valuetext={`${studyMinutes} of ${goal} minutes`}
         aria-valuemin={0}
         aria-valuenow={Math.min(goal, Math.max(0, studyMinutes))}

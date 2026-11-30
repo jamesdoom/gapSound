@@ -120,11 +120,25 @@ test("accessibility: successful actions announce feedback without moving form fo
     page.getByRole("status").filter({ hasText: "Study objective added." }),
   ).toBeVisible();
   await expect(input).toBeFocused();
-  await expect(
-    page.getByRole("progressbar", {
-      name: "Completed study minutes toward weekly goal",
-    }),
-  ).toBeVisible();
+  const progress = page.getByRole("progressbar", {
+    name: "Completed study minutes toward weekly goal",
+  });
+  await expect(progress).toBeVisible();
+  const minutes = await progress.getAttribute("aria-valuenow");
+  const goal = await progress.getAttribute("aria-valuemax");
+  const summary = `Weekly study progress: ${minutes} of ${goal} minutes completed in the last 7 days.`;
+  await expect(page.locator("#study-progress-summary")).toHaveText(summary);
+  expect(
+    await page
+      .locator("#study-progress-summary")
+      .evaluate(
+        (element) =>
+          Array.from(element.childNodes).filter(
+            (node) => node.nodeType === Node.TEXT_NODE,
+          ).length,
+      ),
+  ).toBe(1);
+  await expect(progress).toHaveAccessibleDescription(summary);
 });
 
 for (const width of [1280, 320])
