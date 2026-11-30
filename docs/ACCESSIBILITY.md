@@ -29,7 +29,7 @@ After completing the session/review and archiving the briefing, it performs anot
 
 ## Native manual review
 
-A dedicated local-app window allowed a limited native Edge/Narrator review after the earlier safety block. The user reported accurate speech for the short training entry/save/toggle sequence; Narrator was then turned off at their request. Actual Edge zoom exposed narrow-window overflow and an asynchronous checkbox focus loss, now covered by regressions and fixes. Full native signoff remains open. See [the dated evidence and remaining checks](NATIVE_ACCESSIBILITY_2026-11-30.md). Automated media emulation remains distinct from native contrast-theme evidence.
+A dedicated local-app window allowed a limited native Edge/Narrator review after the earlier safety block. The user reported accurate speech for the short training entry/save/toggle sequence; Narrator was then turned off at their request. Actual Edge zoom exposed narrow-window overflow and an asynchronous checkbox focus loss, now covered by regressions and fixes. Representative native dark/light contrast controls and targeted post-fix 400% navigation/feed reflow have now been inspected; Edge was restored to 100%. Full native signoff remains open. See [the dated evidence and remaining checks](NATIVE_ACCESSIBILITY_2026-11-30.md). Automated media emulation remains distinct from native contrast-theme evidence.
 
 ## Isolated manual review kit
 
