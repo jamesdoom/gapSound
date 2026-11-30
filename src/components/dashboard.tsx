@@ -529,14 +529,15 @@ export function Dashboard() {
             <input
               type="checkbox"
               checked={task.done}
-              disabled={pending}
-              onChange={(e) =>
+              aria-disabled={pending}
+              onChange={(e) => {
+                if (pending) return;
                 void mutate({
                   action: "toggle-task",
                   id: task.id,
                   done: e.target.checked,
-                })
-              }
+                });
+              }}
             />
             <span className={task.done ? "done" : ""}>{task.title}</span>
           </label>

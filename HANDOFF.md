@@ -1,10 +1,18 @@
-# Development handoff — November 25, 2026
+# Development handoff — November 30, 2026
 
 ## Status
 
-Phase 1 remains in progress. Latest update: full reviewed CVE/CISA notices and publisher attribution through local storage, APIs, new snapshots and backups, plus recognized feed notice retention. GS-007 configurable objective plans remain complete. Remaining acceptance gates are broader publisher reuse permissions (GS-003), native screen-reader/zoom/contrast-theme signoff (GS-002), supported-tooling maintenance and final release reconciliation (GS-008). No Phase 2 work is authorized.
+Phase 1 remains in progress. Latest update: native accessibility review found and corrected narrow-window reflow, asynchronous objective focus loss and an invisible empty contrast-mode progress track. See docs/NATIVE_ACCESSIBILITY_2026-11-30.md for actual evidence and remaining manual checks. GS-007 configurable objective plans remain complete. Remaining acceptance gates are broader publisher reuse permissions (GS-003), native screen-reader/zoom/contrast-theme signoff (GS-002), supported-tooling maintenance and final release reconciliation (GS-008). No Phase 2 work is authorized.
 
 The app remains local-first, single-user and bound to 127.0.0.1:3000. The existing protected Vercel deployment remains unsupported for application use until storage/access architecture is adapted. No hosting settings, paid services, AI providers or authentication changed. Git pushes may trigger the user's existing protected build integration.
+
+## Native accessibility update — November 30
+
+The user reported accurate Narrator speech for a short training entry/save/toggle sequence. Narrator was turned off at their request and must stay off unless requested again. Native Edge 200% inspection covered selected regions across six screens; restored-window 400% exposed overflow below 320 CSS pixels. New 240px cases reproduced it. Navigation/metrics now stack at that width, grid children shrink and controls/text wrap without clipping content. Checkbox pending saves retain focus; reusable plan saves preserve stable input keys and use read-only pending fields with repeat-action guards.
+
+Native Night sky inspection confirmed control/link/focus/disabled distinctions and checkbox completion with retained focus. An empty progress track was invisible; a system-color border now makes it visible and has been confirmed natively. Original contrast setting was None. The user has been asked to apply Desert and return to the local tab; no reply has arrived, so no more native input was issued. Light-theme inspection, final native zoom confirmation and restoration to the original None remain pending. The owned manual kit is running on 3102 for continuation; do not stop port 3000. Broader screen-reader cases remain open; the short user report is not full assistive-technology signoff. No schema, dependency, hosting or personal-data change was made.
+
+167 unit/component tests, typecheck, lint and production build passed. All 56 browser assertions passed before the progress correction, but the runner did not exit and was interrupted during cleanup. The approved full run after the progress correction passed all 56 cases with exit code 0 (2.1 minutes). The final CSS-only refinement extends GrayText styling to aria-disabled buttons and merges identical narrow-width media blocks; production build and all 12 targeted forced-colors cases passed with exit code 0. React best-practices review covered state identity, pending guards, form semantics and focus retention. No hosted CI success is claimed.
 
 ## Latest publisher notice update
 
@@ -102,7 +110,7 @@ New version-2 briefings capture up to 100 unfinished due/overdue reviews plus th
 
 - GS-007 configurable objective plans and notebook/training workflows are implemented; proceed with broader publisher reuse permissions, native accessibility signoff and tooling maintenance before final release acceptance.
 - Full reviewed CVE/CISA notice packaging is implemented. Resolve the remaining broader publisher reuse permissions in docs/SOURCE_POLICIES.md before claiming GS-003 complete or distributing publisher data.
-- Complete native screen-reader speech, real browser zoom and Windows contrast-theme review using the isolated manual kit; Computer Use blocked the desktop attempt in this session.
+- Finish the unchecked native cases in docs/NATIVE_ACCESSIBILITY_2026-11-30.md. Limited native evidence is now recorded; GS-002 remains open. Keep Narrator off unless the user requests otherwise.
 - Backup/restore, secret scanning and dependency/security review are implemented; retain their repeatable commands and resolve the remaining GS-002/003 gates before final release acceptance.
 - Plan a compatible ESLint tooling upgrade; the current pinned version has no reported npm advisory but is unsupported.
 - Automated and visual-emulation checks do not certify WCAG conformance; native manual signoff remains separate.

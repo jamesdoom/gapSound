@@ -54,7 +54,8 @@ button:hover {
   background: #253442;
   border-color: #52677b;
 }
-button:disabled {
+button:disabled,
+button[aria-disabled="true"] {
   opacity: 0.5;
   cursor: wait;
 }
@@ -1143,7 +1144,8 @@ summary {
     color: LinkText;
     text-decoration: underline;
   }
-  button:disabled {
+  button:disabled,
+  button[aria-disabled="true"] {
     color: GrayText;
     border-color: GrayText;
     opacity: 1;
@@ -1225,4 +1227,50 @@ summary {
   overflow-wrap: anywhere;
   font: inherit;
   max-width: 100%;
+}
+
+/* Narrow restored windows at 400% zoom can be below 320 CSS pixels. */
+@media (max-width: 319px) {
+  .sidebar nav,
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar .nav-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .panel,
+  .stack,
+  .stack > *,
+  .content-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .panel {
+    overflow-wrap: anywhere;
+  }
+  .panel input,
+  .panel textarea,
+  .panel select,
+  .panel button,
+  .filters > * {
+    max-width: 100%;
+  }
+  .input-row,
+  .progress-label {
+    flex-wrap: wrap;
+  }
+}
+
+@media (forced-colors: active) {
+  progress {
+    border: 1px solid CanvasText;
+    accent-color: Highlight;
+  }
+  progress::-webkit-progress-bar {
+    background: Canvas;
+  }
+  progress::-webkit-progress-value {
+    background: Highlight;
+  }
 }

@@ -8,7 +8,7 @@ const screens = [
   "Research Notebook",
   "Settings",
 ];
-for (const width of [1280, 640, 320])
+for (const width of [1280, 640, 320, 240])
   for (const name of screens)
     test(
       "accessibility: " + name + " at " + width + "px",
@@ -161,6 +161,19 @@ for (const width of [1280, 320])
             () => document.documentElement.scrollWidth <= window.innerWidth,
           ),
         ).toBe(true);
+        if (name === "Daily Training" || name === "Command Center") {
+          const track = await page
+            .getByRole("progressbar")
+            .evaluate((element) => {
+              const style = getComputedStyle(element);
+              return {
+                border: style.borderTopStyle,
+                width: parseFloat(style.borderTopWidth),
+              };
+            });
+          expect(track.border).toBe("solid");
+          expect(track.width).toBeGreaterThanOrEqual(1);
+        }
         const target = page
           .getByRole("navigation", { name: "Main navigation" })
           .getByRole("button", { name, exact: true });

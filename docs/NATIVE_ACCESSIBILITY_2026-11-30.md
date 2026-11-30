@@ -1,0 +1,31 @@
+# Native accessibility review — November 29–30, 2026
+
+Status: partial acceptance; GS-002 remains in progress. This record separates native observations, user listening reports and automated regression evidence. It is not WCAG certification.
+
+## Environment and isolation
+
+Windows 11 23H2 build 22631.6199; Microsoft Edge installed version 158.0.4370.45; Narrator executable version 10.0.22621.5262. The dedicated local review window used http://127.0.0.1:3102 with synthetic temporary data and provider cooldowns. No personal database or development server on port 3000 was used. Window captures were 960×820 restored and 1920×1032 maximized; OS DPI was not verified.
+
+An initial unrelated signed-in browser capture was rejected by automatic approval review. Inspection stopped, and the user supplied a dedicated local-app window. The subsequent review stayed on the local app. UI Automation sometimes reported stale focus/element coordinates after scrolling/zoom; screenshots and refreshed observations were used instead. This tool limitation is not recorded as an application defect.
+
+## Speech and keyboard observations
+
+The user confirmed Narrator was audible: “I hear Narrator speaking.” In Daily Training, a synthetic objective was entered and saved with Enter, then its checkbox was reached with Shift+Tab and toggled with Space. Asked about entry/save/toggle speech, the user reported “It sounded accurate.” No exact utterance transcript was captured. Status text was present in the accessibility tree; this alone is not spoken-output evidence.
+
+The checkbox lost focus during its asynchronous save because the input became disabled. The fix retains focus with aria-disabled and an event guard. Review of the reusable plan editor also exposed replaced input keys and a disabled pending fieldset; a failing browser keyboard-save regression reproduced the loss. Stable keys on save and read-only pending inputs now retain the editor. Pending save/apply/reload actions ignore repeat activation. Explicit reload still replaces the draft.
+
+At the user's request, Narrator was stopped with Insert+Escape and its process exit verified. It will remain off unless requested again. This short speech sequence does not sign off heading/landmark traversal, notebook edit/error speech, CVE error/details speech, timer silence or session recovery announcements.
+
+## Zoom and reflow
+
+Edge's actual menu controls verified 200% and 400% zoom. At 200%, all six screen layouts were inspected in selected top/bottom regions without observed clipping. This was limited fixture coverage, not every expanded or populated state. At 400%, Notebook/navigation was inspected in the maximized window. Restoring to 960 pixels exposed horizontal overflow at roughly 240 CSS pixels.
+
+New automated cases reproduced overflow on all six screens before fixes. Below 320 pixels, navigation/metrics now use one column, grid children can shrink, long text wraps, controls fit their containers and objective/progress rows wrap. No overflow hiding was added. The final native 400% confirmation and broader expanded/populated-state review remain pending. The browser was reset to its original 100% after the initial review.
+
+## Contrast themes
+
+On November 30, the user reported the original Windows contrast setting was None (unchanged), then reported applying Night sky. Night sky was inspected natively in the local app. Active navigation, field/control borders, purple keyboard focus, gray disabled buttons, underlined links and checked/unchecked objective states were distinguishable in the inspected regions. The corrected checkbox retained its focus outline after Space. The empty progress track initially disappeared into the forced background; a CanvasText border with Canvas/Highlight track/value colors corrected it and was confirmed in a subsequent native capture. The light Desert theme and restoration to None remain pending.
+
+## Verification
+
+167 unit/component tests across 29 files, typecheck, lint and production build passed. The complete 56-case Chrome browser run passed with exit code 0 after an approved rerun allowed child-process cleanup. Earlier restricted-shell runs completed assertions but stalled during teardown and were interrupted. A final CSS-only disabled-button palette refinement passed production build; all 12 targeted forced-colors cases passed with exit code 0. The redacted secret scan passed for all 22 available commits and 143 non-ignored workspace files after a restricted-network attempt failed; the approved network retry succeeded. No dependencies, schema, network integrations, deployment settings or personal records changed.

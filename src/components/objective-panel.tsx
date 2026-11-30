@@ -15,10 +15,15 @@ export function ObjectivePanel({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
-  function accept(plan: Plan) {
+  function accept(plan: Plan, preserveKeys = false) {
     setSaved(plan);
-    setEntries(
-      plan.titles.map((title) => ({ id: crypto.randomUUID(), title })),
+    setEntries((current) =>
+      plan.titles.map((title, index) => ({
+        id: preserveKeys
+          ? (current[index]?.id ?? crypto.randomUUID())
+          : crypto.randomUUID(),
+        title,
+      })),
     );
   }
   useEffect(() => {
@@ -42,6 +47,7 @@ export function ObjectivePanel({
     JSON.stringify(entries.map((e) => e.title.trim())) !==
       JSON.stringify(saved.titles);
   async function send(action: "save" | "apply" | "reload") {
+    if (pending) return;
     setPending(true);
     setError("");
     setMessage("");
@@ -70,7 +76,7 @@ export function ObjectivePanel({
             });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
-      if (action !== "apply") accept(result);
+      if (action !== "apply") accept(result, action === "save");
       else await onApplied();
       setMessage(
         action === "apply"
@@ -114,7 +120,8 @@ export function ObjectivePanel({
       >
         <fieldset
           className="objective-plan-fields"
-          disabled={pending || !saved}
+          disabled={!saved}
+          aria-busy={pending}
         >
           <legend>Plan objectives</legend>
           {entries.length === 0 && (
@@ -129,6 +136,7 @@ export function ObjectivePanel({
                 Plan objective {index + 1}
                 <input
                   value={entry.title}
+                  readOnly={pending}
                   maxLength={200}
                   required
                   onChange={(e) =>
@@ -146,7 +154,7 @@ export function ObjectivePanel({
                 <button
                   type="button"
                   aria-label={`Move up objective ${index + 1}`}
-                  disabled={index === 0}
+                  disabled={pending || index === 0}
                   onClick={() => move(index, -1)}
                 >
                   Move up
@@ -154,13 +162,14 @@ export function ObjectivePanel({
                 <button
                   type="button"
                   aria-label={`Move down objective ${index + 1}`}
-                  disabled={index === entries.length - 1}
+                  disabled={pending || index === entries.length - 1}
                   onClick={() => move(index, 1)}
                 >
                   Move down
                 </button>
                 <button
                   type="button"
+                  disabled={pending}
                   aria-label={`Remove objective ${index + 1} from plan`}
                   onClick={() =>
                     setEntries((current) =>
@@ -175,7 +184,7 @@ export function ObjectivePanel({
           ))}
           <button
             type="button"
-            disabled={entries.length >= 20}
+            disabled={pending || entries.length >= 20}
             onClick={() =>
               setEntries((current) => [
                 ...current,
@@ -185,9 +194,12 @@ export function ObjectivePanel({
           >
             Add plan objective
           </button>
-          <button type="submit">Save objective plan</button>
+          <button type="submit" aria-disabled={pending}>
+            Save objective plan
+          </button>
           <button
             type="button"
+            aria-disabled={pending}
             disabled={!!dirty || !saved?.titles.length}
             onClick={() => void send("apply")}
           >
@@ -203,7 +215,7 @@ export function ObjectivePanel({
       )}
       <button
         type="button"
-        disabled={pending}
+        aria-disabled={pending}
         onClick={() => void send("reload")}
       >
         Reload saved plan

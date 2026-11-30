@@ -24,8 +24,12 @@ test("objective plans edit, reorder and apply once without rewriting daily recor
   await expect(
     plan.getByLabel("Plan objective 1", { exact: true }),
   ).toHaveValue("Plan TLS review");
-  await plan.getByRole("button", { name: "Save objective plan" }).click();
+  await plan.getByLabel("Plan objective 1", { exact: true }).focus();
+  await plan.getByLabel("Plan objective 1", { exact: true }).press("Enter");
   await expect(plan.getByRole("status")).toContainText("Objective plan saved");
+  await expect(
+    plan.getByLabel("Plan objective 1", { exact: true }),
+  ).toBeFocused();
   await plan.getByRole("button", { name: "Apply saved plan to today" }).click();
   await expect(
     page.getByRole("checkbox", { name: "Plan TLS review", exact: true }),
@@ -38,11 +42,14 @@ test("objective plans edit, reorder and apply once without rewriting daily recor
     ),
     page
       .getByRole("checkbox", { name: "Plan TLS review", exact: true })
-      .click(),
+      .press("Space"),
   ]);
   await expect(
     page.getByRole("checkbox", { name: "Plan TLS review", exact: true }),
   ).toBeChecked();
+  await expect(
+    page.getByRole("checkbox", { name: "Plan TLS review", exact: true }),
+  ).toBeFocused();
   const { day } = await page.evaluate(() => {
     const now = new Date();
     return {

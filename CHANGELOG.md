@@ -1,5 +1,12 @@
 # Changelog
 
+## Native accessibility findings — 2026-11-30
+
+- Fixed below-320px navigation/grid/control reflow exposed by a restored window at actual 400% Edge zoom; added six 240px accessibility cases.
+- Retained checkbox and plan-editor focus through asynchronous saves, preserving input identity and suppressing repeated pending actions.
+- Made the empty study-progress track visible with system colors under native contrast themes.
+- Recorded limited native Edge/Narrator evidence without claiming full manual acceptance.
+
 ## Publisher attribution and license notices — 2026-11-25
 
 - Packaged the full reviewed CVE copyright/license/disclaimers and CISA KEV license with local data, API responses, new CVE/briefing snapshots and downloadable notices.

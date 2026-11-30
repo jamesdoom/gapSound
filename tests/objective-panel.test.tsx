@@ -12,6 +12,38 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
+it("retains the focused editor through a pending keyboard save and suppresses duplicate submission", async () => {
+  let resolveSave!: (value: unknown) => void;
+  const save = new Promise((resolve) => {
+    resolveSave = resolve;
+  });
+  const fetcher = vi.fn((_url: string, options?: RequestInit) =>
+    options?.method
+      ? save
+      : Promise.resolve({
+          ok: true,
+          json: async () => ({ revision: 0, titles: ["Native focus review"] }),
+        }),
+  );
+  vi.stubGlobal("fetch", fetcher);
+  render(<ObjectivePanel day="2026-11-29" onApplied={vi.fn()} />);
+  const input = await screen.findByLabelText("Plan objective 1");
+  input.focus();
+  fireEvent.submit(input.closest("form")!);
+  await waitFor(() => expect((input as HTMLInputElement).readOnly).toBe(true));
+  expect(document.activeElement).toBe(input);
+  fireEvent.submit(input.closest("form")!);
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  resolveSave({
+    ok: true,
+    json: async () => ({ revision: 1, titles: ["Native focus review"] }),
+  });
+  await screen.findByText(
+    "Objective plan saved. Existing daily checklists are unchanged.",
+  );
+  expect(screen.getByLabelText("Plan objective 1")).toBe(input);
+  expect(document.activeElement).toBe(input);
+});
 it("keeps edited/reordered drafts on a stale save and requires saving before application", async () => {
   const fetcher = vi.fn(async (_url: string, options?: RequestInit) =>
     options?.method

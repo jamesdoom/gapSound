@@ -15,3 +15,5 @@ Phase 1 release safeguards now include consistent backups, non-overwriting resto
 GS-007 training/notebook workflows now include configurable ordered objective plans with explicit once-per-day application. Phase 1 acceptance still requires publisher notice/reuse work, native accessibility signoff and final reconciliation.
 
 Publisher notice packaging now propagates full reviewed CVE/CISA notices through storage, API reads, new snapshots and backups. GS-003 still tracks unresolved broader publisher reuse permissions; no public deployment or redistribution is authorized.
+
+Native accessibility review has produced focus, narrow-window reflow and forced-color progress fixes. Limited user-reported Narrator evidence and native Edge observations are recorded in docs/NATIVE_ACCESSIBILITY_2026-11-30.md; unchecked manual cases keep GS-002 open.

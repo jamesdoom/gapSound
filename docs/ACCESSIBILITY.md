@@ -1,10 +1,10 @@
 # Accessibility and persistence review
 
-Reviewed November 25, 2026. Phase 1 scope is the six implemented screens: Command Center, Threat Intelligence, CVE Watchtower, Daily Training, Research Notebook and Settings. Passing automation or reviewing screenshots is not a WCAG conformance certification.
+Updated November 30, 2026. Phase 1 scope is the six implemented screens: Command Center, Threat Intelligence, CVE Watchtower, Daily Training, Research Notebook and Settings. Passing automation or reviewing screenshots is not a WCAG conformance certification.
 
 ## Completed automated checks
 
-- The normal Chrome matrix uses 1280, 640 and 320 CSS-pixel widths, default axe rules with no excluded regions and page-overflow checks. Narrow navigation is also checked for internal horizontal overflow. A desktop 1280-pixel baseline narrowed to 640/320 exercises the layout associated with 200%/400% zoom, but this is **not an executed native browser-zoom session**. See [W3C reflow guidance](https://www.w3.org/WAI/WCAG22/Understanding/reflow).
+- The normal Chrome matrix uses 1280, 640, 320 and 240 CSS-pixel widths, default axe rules with no excluded regions and page-overflow checks. Narrow navigation is also checked for internal horizontal overflow. A desktop 1280-pixel baseline narrowed to 640/320 exercises the layout associated with 200%/400% zoom, but this is **not an executed native browser-zoom session**. See [W3C reflow guidance](https://www.w3.org/WAI/WCAG22/Understanding/reflow).
 - Forced-colors emulation runs all six screens at 1280 and 320, verifies the media query, keyboard focus outline, default axe rules and no horizontal page overflow. Chromium emulation is **not a Windows contrast-theme test**. See [Playwright media emulation](https://playwright.dev/docs/api/class-page#page-emulate-media).
 - Keyboard coverage includes skip link, search shortcut, navigation heading focus, collapsed names/current-page semantics, form success feedback/focus retention and collapsed-desktop-to-mobile navigation labels.
 - The clock is not a live region. Forms retain explicit names, progress has a minutes-based description, successes use polite status regions and errors use alerts. These assertions do not prove spoken output in a particular screen reader.
@@ -27,11 +27,9 @@ The normal browser suite now includes e2e/restart.spec.ts. It seeds a new tempor
 
 After completing the session/review and archiving the briefing, it performs another whole-server restart and checks those completed/archived states and snapshot contents again. This tests application-process persistence after committed writes, not machine power loss, mid-transaction crashes, backup recovery or all possible datasets. Test-owned children and ports are cleaned up; the user's port 3000/database are not used. The regular suite still uses its separate fixture server on 3100. Browser fixtures place a provider cooldown on new CVE lookups to avoid accidental live queries.
 
-## Native manual checks still pending
+## Native manual review
 
-Windows Computer Use was initialized and the available apps inspected. Standard NVDA installation paths were absent. Before any app input or screen-reader launch, the helper stopped because it could not confidently determine the current browser URL for policy enforcement. Its exact outcome was: “Computer Use has been stopped for this turn because it could not determine the current browser URL on Windows with enough confidence to enforce policy.” No further Windows app input was issued, following the [Computer Use skill](C:/Users/Brian/.codex/plugins/cache/openai-bundled/computer-use/26.1120.50957/skills/computer-use/SKILL.md) and its [interruption guidance](C:/Users/Brian/.codex/plugins/cache/openai-bundled/computer-use/26.1120.50957/docs/guidance.md).
-
-Consequently, **screen-reader spoken output, native browser zoom and native Windows contrast-theme operation have not been signed off**. Accessibility-tree/axe checks and headless image review must not be relabeled as these manual checks. GS-002 stays in progress.
+A dedicated local-app window allowed a limited native Edge/Narrator review after the earlier safety block. The user reported accurate speech for the short training entry/save/toggle sequence; Narrator was then turned off at their request. Actual Edge zoom exposed narrow-window overflow and an asynchronous checkbox focus loss, now covered by regressions and fixes. Full native signoff remains open. See [the dated evidence and remaining checks](NATIVE_ACCESSIBILITY_2026-11-30.md). Automated media emulation remains distinct from native contrast-theme evidence.
 
 ## Isolated manual review kit
 
