@@ -19,3 +19,5 @@ Publisher notice packaging now propagates full reviewed CVE/CISA notices through
 Native accessibility review has produced focus, narrow-window reflow and forced-color progress fixes. Limited user-reported Narrator evidence and native Edge observations are recorded in docs/NATIVE_ACCESSIBILITY_2026-11-30.md; unchecked manual cases keep GS-002 open.
 
 ESLint 10 tooling maintenance is implemented with strict lint and configuration integration probes. Upstream plugin peer metadata remains a tracked limitation; see docs/TOOLING.md. This does not close Phase 1 manual accessibility or publisher gates.
+
+Release hardening now bounds JSON body reads by size and total time, handles aborts and closes rejected upload connections. This reduces the recorded streaming-deadline risk while leaving transport concurrency/write-rate and Phase 1 acceptance gates open.

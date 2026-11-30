@@ -76,7 +76,7 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json(
       { error: "Invalid JSON or request exceeds 32 KiB" },
-      { status: 400 },
+      { status: 400, headers: { Connection: "close" } },
     );
   }
   try {

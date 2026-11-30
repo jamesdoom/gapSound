@@ -1,5 +1,11 @@
 # Changelog
 
+## Bounded JSON uploads — 2026-11-30
+
+- Added a five-second total JSON body-read deadline, request-abort handling and cleanup that cannot hang on stream cancellation.
+- Retained the 32 KiB streamed byte cap, tightened JSON media-type matching and rejected declared oversized bodies early.
+- Closed rejected mutation-body connections and verified real stalled uploads cannot save data or leave the API unusable.
+
 ## Supported lint tooling — 2026-11-30
 
 - Upgraded the project-local linter to pinned ESLint 10.16.0 and made lint warnings fail verification.

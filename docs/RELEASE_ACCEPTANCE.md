@@ -53,8 +53,12 @@ License metadata was reviewed: MIT/ISC/BSD/Apache and other notices coexist with
 
 Reviewed exact local Host/Origin/Fetch Metadata checks, JSON input bounds, fixed-source DNS-pinned transport, safe links/Markdown, production CSP, migration transactions and read-only versus mutation routes. No source-code raw HTML sink, input-driven shell execution or new remote endpoint was introduced. Backup operations are terminal-only; no filesystem control API was added. CI actions remain SHA-pinned with read-only contents permission. Existing security and malicious-content regressions remain part of the complete test suites.
 
-Residual risks in SECURITY.md still apply: unencrypted local files/backups, trusted workstation/extensions, inline Next.js bootstrap CSP, pending streaming deadlines/write rate limits and cross-process feed locking. This review is not an independent penetration test. Public deployment and Phase 2 remain unauthorized. Exact final check counts and any failures are recorded in HANDOFF.md.
+Residual risks in SECURITY.md still apply: unencrypted local files/backups, trusted workstation/extensions, inline Next.js bootstrap CSP, pending pre-route socket/header deadlines, write rate/concurrency limits and cross-process feed locking. This review is not an independent penetration test. Public deployment and Phase 2 remain unauthorized. Exact final check counts and any failures are recorded in HANDOFF.md.
 
 ## Lint tooling follow-up — November 30, 2026
 
 The historical ESLint 9 EOL item above is addressed by pinned ESLint 10.16.0. Real-rule probes, unchanged Next configuration and zero-warning lint enforcement verify the integration. Three bundled plugins still declare older peer ranges; clean install succeeds with warnings and npm ls reports the mismatch. See [current tooling evidence](TOOLING.md). This does not close native accessibility or publisher rights gates.
+
+## JSON upload follow-up — November 30, 2026
+
+Shared JSON parsing now combines the existing 32 KiB streamed cap with a five-second total read deadline and request-abort cleanup. Rejected bodies close their local HTTP/1.1 connection; production regression checks preserve data and follow with a successful ordinary request. See [request-body evidence and transport limitations](REQUEST_BODY_LIMITS.md). This addresses the parser-wait item without claiming complete denial-of-service protection or closing remaining Phase 1 acceptance gates.
