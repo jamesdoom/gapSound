@@ -1,5 +1,11 @@
 # Changelog
 
+## Supported lint tooling — 2026-11-30
+
+- Upgraded the project-local linter to pinned ESLint 10.16.0 and made lint warnings fail verification.
+- Added actual-configuration regression probes for React, accessibility, import, Next.js, TypeScript and ignored private/generated files.
+- Verified a fresh lockfile install and documented remaining upstream plugin peer-range warnings without overriding dependencies or disabling rules.
+
 ## Native accessibility findings — 2026-11-30
 
 - Fixed below-320px navigation/grid/control reflow exposed by a restored window at actual 400% Edge zoom; added six 240px accessibility cases.

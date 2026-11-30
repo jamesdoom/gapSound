@@ -23,7 +23,7 @@ A local cybersecurity intelligence and training workspace. The name reflects def
 
 ## Install and run
 
-Requires Node.js 22.18+ and npm. On Windows, use PowerShell. No API key or paid account is required.
+Requires Node.js 22.18+ and npm. ESLint 10 tooling and known upstream install warnings are documented in [docs/TOOLING.md](docs/TOOLING.md). On Windows, use PowerShell. No API key or paid account is required.
 
 ```powershell
 npm ci

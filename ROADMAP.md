@@ -17,3 +17,5 @@ GS-007 training/notebook workflows now include configurable ordered objective pl
 Publisher notice packaging now propagates full reviewed CVE/CISA notices through storage, API reads, new snapshots and backups. GS-003 still tracks unresolved broader publisher reuse permissions; no public deployment or redistribution is authorized.
 
 Native accessibility review has produced focus, narrow-window reflow and forced-color progress fixes. Limited user-reported Narrator evidence and native Edge observations are recorded in docs/NATIVE_ACCESSIBILITY_2026-11-30.md; unchecked manual cases keep GS-002 open.
+
+ESLint 10 tooling maintenance is implemented with strict lint and configuration integration probes. Upstream plugin peer metadata remains a tracked limitation; see docs/TOOLING.md. This does not close Phase 1 manual accessibility or publisher gates.

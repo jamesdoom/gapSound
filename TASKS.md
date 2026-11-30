@@ -15,4 +15,4 @@ No Phase 2 implementation is authorized yet. P0 tasks with unmet dependencies do
 
 CI repair: fix Settings cleanup state loss under delayed initial preferences; upgrade and SHA-pin official Node 24 actions; preserve failed browser diagnostics. Completed with deterministic regression coverage and successful hosted verification (run 45652241919; zero annotations). See HANDOFF.md.
 
-Dependency maintenance: npm reports ESLint 9.39.5 unsupported; schedule a compatible tooling upgrade with full regression verification. No known npm advisories at release review.
+Dependency maintenance: upgraded unsupported ESLint 9.39.5 to pinned 10.16.0 with lint-rule integration probes and zero-warning lint enforcement. Upstream React/import/JSX plugin peer ranges still exclude 10; clean npm ci succeeds with warnings and npm ls reports the mismatch. Track metadata compatibility; see docs/TOOLING.md.

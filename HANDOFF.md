@@ -2,9 +2,17 @@
 
 ## Status
 
-Phase 1 remains in progress. Latest update: native accessibility review found and corrected narrow-window reflow, asynchronous objective focus loss and an invisible empty contrast-mode progress track. See docs/NATIVE_ACCESSIBILITY_2026-11-30.md for actual evidence and remaining manual checks. GS-007 configurable objective plans remain complete. Remaining acceptance gates are broader publisher reuse permissions (GS-003), native screen-reader/zoom/contrast-theme signoff (GS-002), supported-tooling maintenance and final release reconciliation (GS-008). No Phase 2 work is authorized.
+Phase 1 remains in progress. Latest update: ESLint is upgraded to pinned 10.16.0 with real-rule integration probes and zero-warning lint enforcement; upstream plugin peer-range warnings remain documented in docs/TOOLING.md. Prior native accessibility fixes address narrow reflow, objective focus and contrast-mode progress. See docs/NATIVE_ACCESSIBILITY_2026-11-30.md for actual evidence and remaining manual checks. GS-007 configurable objective plans remain complete. Remaining acceptance gates are broader publisher reuse permissions (GS-003), native screen-reader/zoom/contrast-theme signoff (GS-002), upstream lint-plugin peer metadata and final release reconciliation (GS-008). No Phase 2 work is authorized.
 
 The app remains local-first, single-user and bound to 127.0.0.1:3000. The existing protected Vercel deployment remains unsupported for application use until storage/access architecture is adapted. No hosting settings, paid services, AI providers or authentication changed. Git pushes may trigger the user's existing protected build integration.
+
+## Supported lint tooling update — November 30
+
+Upgraded project-local ESLint 9.39.5 to 10.16.0; Next lint configuration remains 16.4.6. No runtime dependency version changed, no schema or data migration was needed, and no desktop, server, hosting or authentication setting changed. npm run lint now rejects warnings. Existing configuration and enabled rules remain unchanged.
+
+Registry peer metadata for the bundled React/import/JSX accessibility plugins still ends at ESLint 9. Next provides parser/rule-context compatibility code; real-rule probes and ordinary lint pass under 10. npm install and fresh isolated npm ci --ignore-scripts succeed with ERESOLVE warnings, while npm ls eslint reports ELSPROBLEMS. No overrides, force, legacy-peer-deps or rules disabled to mask that limitation. Track upstream metadata rather than claiming a fully clean peer tree. See docs/TOOLING.md.
+
+170 unit/component tests across 30 files, typecheck and lint passed. Fresh isolated install passed, current npm audit reports zero vulnerabilities, and lockfile review found only development paths changed with no added install-script declarations. Production build and all 56 Chrome browser cases passed (exit code 0, 2.2 minutes), including restart/restore and accessibility workflows. Redacted Gitleaks scanning passed for all 25 available commits and 145 non-ignored workspace files. No new hosted CI success is claimed. Earlier native settings are restored: zoom 100%, contrast None (user confirmed), Narrator off, temporary manual server stopped. Broader native and publisher gates remain open.
 
 ## Native accessibility update — November 30
 
@@ -30,7 +38,7 @@ New backup bundles include publisher-notices.json and a manifest SHA-256; restor
 
 No dependency, paid service, publisher-network runtime call, hosting setting, authentication or Phase 2 change was added. The technical CVE/CISA packaging gate is implemented; broader Krebs reuse and public/commercial SANS/BleepingComputer/publisher-briefing rights remain unresolved. GS-003 remains in progress. Native accessibility signoff is still separate.
 
-## Current verification actually executed
+## Publisher update verification actually executed
 
 - 166 unit/component tests across 29 files passed with maxWorkers=4, including full-text fingerprints, migration bundle equality, source notice persistence/immutable briefings, inert rendering, SQL literal/rollback handling and notice-sidecar restore/tamper rejection.
 - Final typecheck, lint without warnings and production build passed after the Node-compatible JSON import fix.
@@ -110,11 +118,11 @@ New version-2 briefings capture up to 100 unfinished due/overdue reviews plus th
 
 ## Remaining limitations and next actions
 
-- GS-007 configurable objective plans and notebook/training workflows are implemented; proceed with broader publisher reuse permissions, native accessibility signoff and tooling maintenance before final release acceptance.
+- GS-007 configurable objective plans and notebook/training workflows are implemented; proceed with broader publisher reuse permissions, native accessibility signoff and upstream lint-plugin compatibility metadata before final release acceptance.
 - Full reviewed CVE/CISA notice packaging is implemented. Resolve the remaining broader publisher reuse permissions in docs/SOURCE_POLICIES.md before claiming GS-003 complete or distributing publisher data.
 - Finish the unchecked native cases in docs/NATIVE_ACCESSIBILITY_2026-11-30.md. Limited native evidence is now recorded; GS-002 remains open. Keep Narrator off unless the user requests otherwise.
 - Backup/restore, secret scanning and dependency/security review are implemented; retain their repeatable commands and resolve the remaining GS-002/003 gates before final release acceptance.
-- Plan a compatible ESLint tooling upgrade; the current pinned version has no reported npm advisory but is unsupported.
+- Follow upstream lint-plugin peer metadata after the verified ESLint 10 upgrade; npm ci currently succeeds with documented peer warnings.
 - Automated and visual-emulation checks do not certify WCAG conformance; native manual signoff remains separate.
 - CVE and notebook reads are paginated. Feed refresh lacks a cross-process lock/retry jitter; CVE lookups use persisted leases/cooldowns but no background queue.
 - Private study text may appear in retained briefing snapshots and backups. No encryption at rest, undo or secure erasure is provided. Recovery of already completed sessions is not supported.
