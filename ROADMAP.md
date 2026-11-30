@@ -2,7 +2,7 @@
 
 - Phase 0 — Foundation: initial architecture, brand, local database, migrations, validation, tests and persistent documentation implemented; verification recorded in HANDOFF.md.
 - Phase 1 — Functional MVP: **complete (November 30, 2026)**. Implemented and verified intelligence, KEV research, training, research notebook, source health and deterministic briefings. See TASKS.md.
-- Phase 2 — Intelligence and AI: ThreatLens, optional provider abstraction, EPSS, watchlists and ATT&CK. Requires explicit user approval to start.
+- Phase 2 — Intelligence and AI: **planned for the next session (December 1)**. See [the eight-update roadmap](docs/PHASE_2_ROADMAP.md): technology monitoring → EPSS → transparent prioritization → ATT&CK → optional AI foundation → ThreatLens → optional AI briefings → acceptance. No implementation today; live AI/provider/cost/data-sharing decisions remain separate.
 - Phase 3 — Learning platform: Academy, CyberRecall, spaced repetition and quizzes.
 - Phase 4 — Defensive tools: deterministic synthetic SOC simulator and PhishGuard.
 - Phase 5 — Application/AI security labs: static review first, isolated execution only with approval.
