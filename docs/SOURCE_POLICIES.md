@@ -1,5 +1,9 @@
 # Publisher feed policy review
 
+## Approved local retained-material decision — November 30
+
+The user chose to exclude unresolved publisher news from new saved briefings and preserve existing records. Version-3 generation now excludes all article news, including unknown sources; CISA KEV, learning/training and source-health sections remain. The UI explains the omission. Legacy snapshots are preserved, without claiming their rights are cleared. D02 is resolved by this explicit behavior/scope decision, not by a license grant or publisher outreach. The dated findings below remain evidence of the unresolved broader permissions.
+
 Initially reviewed **November 25, 2026**; local/public acceptance scope rechecked **November 30, 2026** for GapSound's current local, single-user, personal and non-commercial RSS/CVE reader. This records published evidence and engineering decisions, not legal clearance for every use. A reachable feed or robots allowance is not a copyright license. No publisher was contacted, no paid access was added and no public redistribution was enabled.
 
 ## Review register
@@ -23,7 +27,7 @@ The 15-minute defaults and CVE spacing are application choices, not publisher pr
 
 ## Release decisions and remaining actions
 
-The requested review is complete and findings are visible in Settings → Publisher policies. **GS-003 remains in progress** for the current retained-material policy decision D02 in PHASE_1_ACCEPTANCE.md; broader public/commercial permissions are separately outside the local Phase 1 release scope. The register distinguishes the completed packaging work from the remaining rights questions:
+The requested review is complete and findings are visible in Settings → Publisher policies. **GS-003 engineering and the local D02 decision are complete** under the approved version-3 policy in PHASE_1_ACCEPTANCE.md; broader public/commercial permissions are separately outside the local Phase 1 release scope. The register distinguishes the completed packaging work from the remaining rights questions:
 
 1. Obtain/verify broader Krebs content-reuse permission before any republication; no contact is authorized by this review.
 2. Completed technical packaging: the exact reviewed MITRE copyright designation, full license/disclaimers and full CISA KEV license now accompany stored/copied data as described in [PUBLISHER_NOTICES.md](PUBLISHER_NOTICES.md). Legacy snapshot contents are preserved with supplemental notices. Recheck provider terms before changing distribution scope.
@@ -41,4 +45,4 @@ November 30 engineering follow-up: migration 0011 coordinates updated feed refre
 
 ## Local/public acceptance reconciliation — November 30
 
-A future public-use license is not an extra feature requirement for the approved local MVP. That does not establish permission for every private transformation or retained snapshot. Current briefings copy bounded titles/summaries into a separate retained record; the policy for that operation needs decision D02 in [the acceptance checklist](PHASE_1_ACCEPTANCE.md). This review supplies evidence, not legal clearance, and no publisher outreach was performed or authorized. The November 30 SANS recheck still describes DShield/static datasets rather than explicitly licensing diary prose. Previous dated findings are retained as historical evidence.
+A future public-use license is not an extra feature requirement for the approved local MVP. That does not establish permission for every private transformation or retained snapshot. Historical briefings copied bounded titles/summaries into a separate retained record; the subsequent approved version-3 policy resolves decision D02 in [the acceptance checklist](PHASE_1_ACCEPTANCE.md). This review supplies evidence, not legal clearance, and no publisher outreach was performed or authorized. The November 30 SANS recheck still describes DShield/static datasets rather than explicitly licensing diary prose. Previous dated findings are retained as historical evidence.

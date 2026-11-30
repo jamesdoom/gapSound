@@ -1,5 +1,9 @@
 # Security policy and threat model
 
+## Current retained briefing boundary
+
+Version-3 generation does not read/copy publisher article news into new snapshots. Its schema rejects nonempty news arrays and unknown policy values. Historical version-1/2 snapshots remain readable without rewrites; no rights clearance or automatic erasure is inferred. CISA/CVE notices, local request validation and retention/backup boundaries remain in force.
+
 This development version is for one trusted user on localhost only. Report issues privately to the repository owner; no dedicated disclosure address has been configured. Do not submit sensitive data in public issues.
 
 ## Assets and trust boundaries

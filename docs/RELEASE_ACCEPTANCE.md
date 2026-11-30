@@ -1,5 +1,9 @@
 # Phase 1 release acceptance — November 30, 2026
 
+## November 30 decisions and generation change
+
+D01: user explicitly accepted the tested ESLint/Next integration as a local-MVP limitation after registry recheck found no compatible plugin update. D02: user approved excluding publisher news from new briefings and preserving existing snapshots. Version 3 enforces that policy, with retained KEV/training sections and honest UI text. These are scoped decisions, not blanket rights/security clearance. Native visual N02 and deferred speech N01 remain open, as does final revision CI/completion review.
+
 **Acceptance remains open.** The authoritative current [Phase 1 checklist](PHASE_1_ACCEPTANCE.md) maps the roadmap to implementation/evidence and separates remaining native checks, explicit limitation decisions and public-release restrictions. The functional MVP is implemented; no unverified check or waiver has been marked complete.
 
 The sections below retain recovery procedures and dated engineering evidence. Older dependency counts/results describe the November 25 baseline; current tooling is in TOOLING.md and current verification is in HANDOFF.md. This record does not approve public hosting or redistribution.

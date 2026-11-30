@@ -1,5 +1,11 @@
 # Changelog
 
+## Retained briefing policy — 2026-11-30
+
+- Applied the user-approved exclusion of publisher news from new version-3 briefings, preserving legacy snapshots and feed records.
+- Retained KEV/training/reviews, added a KEV investigation fallback and explained the policy in the UI.
+- Added legacy-preservation/schema regressions and recorded explicit acceptance of the lint peer-metadata limitation.
+
 ## Native speech review continuation — 2026-11-30
 
 - Added populated fixtures only for the disposable manual accessibility workspace.

@@ -18,6 +18,54 @@ const input = {
   day: "2026-11-25",
   timeZone: "America/New_York",
 };
+it("preserves version 1/2 publisher snapshots byte-for-byte and rejects news in version 3", async () => {
+  const { client, db } = await fixture();
+  try {
+    const first = await generateBriefing(input, db, now);
+    const current = (await readBriefings(input.day, 1, first.id, db)).view!
+      .snapshot;
+    const news = [
+      {
+        title: "Legacy publisher title",
+        url: "https://example.com/legacy",
+        source: "Legacy source",
+        publisherNotice: "Legacy rights notice",
+        publishedAt: now.toISOString(),
+        summary: "Legacy retained summary",
+        matchedTerms: [],
+        saved: false,
+      },
+    ];
+    expect(briefingSnapshot.safeParse({ ...current, news }).success).toBe(
+      false,
+    );
+    expect(
+      briefingSnapshot.safeParse({ ...current, newsPolicy: "allowed" }).success,
+    ).toBe(false);
+    for (const version of [1, 2]) {
+      const id = crypto.randomUUID();
+      const snapshot = JSON.stringify({ ...current, version, news });
+      await db.insert(schema.dailyBriefings).values({
+        id,
+        day: "2026-11-24",
+        createdAt: now.toISOString(),
+        archivedAt: now.toISOString(),
+        snapshot,
+      });
+      expect(
+        (await readBriefings(input.day, 1, id, db)).view!.snapshot.news,
+      ).toEqual(news);
+      await generateBriefing(input, db, now);
+      const stored = await client.execute({
+        sql: "SELECT snapshot FROM daily_briefings WHERE id=?",
+        args: [id],
+      });
+      expect(stored.rows[0].snapshot).toBe(snapshot);
+    }
+  } finally {
+    client.close();
+  }
+});
 it("rolls back both archive and replacement when regeneration fails", async () => {
   const { client, db } = await fixture();
   try {
@@ -41,7 +89,7 @@ async function fixture() {
   await migrateDatabase(client);
   return { client, db: drizzle(client, { schema }) };
 }
-it("builds bounded, source-backed snapshots with relevance, freshness, objectives and honest review prompts", async () => {
+it("excludes publisher news from new snapshots while retaining KEV, freshness, objectives and review prompts", async () => {
   const { client, db } = await fixture();
   try {
     await db.insert(schema.sources).values([
@@ -113,11 +161,9 @@ it("builds bounded, source-backed snapshots with relevance, freshness, objective
     await generateBriefing(input, db, now);
     const result = await readBriefings(input.day, 1, undefined, db);
     const snap = result.view!.snapshot;
-    expect(snap.news.map((item) => item.title)).toEqual([
-      "React research",
-      "Recent generic",
-    ]);
-    expect(snap.news[0].matchedTerms).toEqual(["react"]);
+    expect(snap.version).toBe(3);
+    expect(snap.news).toEqual([]);
+    expect(JSON.stringify(snap)).not.toContain("React research");
     expect(snap.kevs.map((item) => item.id)).toEqual(["CVE-2099-11111"]);
     expect(snap.sources.map((item) => item.status)).toEqual([
       "fresh",
@@ -136,7 +182,7 @@ it("builds bounded, source-backed snapshots with relevance, freshness, objective
     await client.execute("DELETE FROM articles");
     expect(
       (await readBriefings(input.day, 1, undefined, db)).view?.snapshot.news,
-    ).toHaveLength(2);
+    ).toHaveLength(0);
   } finally {
     client.close();
   }

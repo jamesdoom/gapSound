@@ -113,9 +113,15 @@ export function BriefingPanel({
       </div>
       <p className="small muted">
         Saved snapshots are independent of article filters. Generation uses
-        stored metadata from the previous seven days; no AI or external network
-        request is made. Source status reflects generation time. Refresh sources
-        and regenerate to update it; coverage is incomplete.
+        stored CISA KEV and training data from the previous seven days; no AI or
+        external network request is made. Source status reflects generation
+        time. Refresh sources and regenerate to update it; coverage is
+        incomplete.
+      </p>
+      <p className="small muted">
+        New saved briefings exclude publisher news while reuse permission
+        remains unresolved. Existing snapshots are preserved. Read publisher
+        news in Threat Intelligence.
       </p>
       {!data && !error && <p role="status">Loading saved briefings…</p>}
       {data && !snapshot && (
@@ -132,11 +138,18 @@ export function BriefingPanel({
             {view.archivedAt ? " · Archived snapshot" : ""}
           </p>
           <h3>Recent intelligence</h3>
-          {!snapshot.news.length && (
+          {snapshot.version === 3 ? (
             <p>
-              No eligible recent articles in stored data. Refresh sources before
-              regenerating.
+              Publisher news is excluded from this saved briefing pending reuse
+              permission. Refreshing sources will not add it.
             </p>
+          ) : (
+            !snapshot.news.length && (
+              <p>
+                No eligible recent articles in stored data. Refresh sources
+                before regenerating.
+              </p>
+            )
           )}
           <ul>
             {snapshot.news.map((item) => (
@@ -214,10 +227,23 @@ export function BriefingPanel({
               not assume this report describes a confirmed attack on your
               systems.
             </p>
+          ) : snapshot.kevs[0] ? (
+            <p>
+              Review{" "}
+              <a
+                href={`https://www.cve.org/CVERecord?id=${snapshot.kevs[0].id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {snapshot.kevs[0].id}
+              </a>{" "}
+              from the stored CISA catalog. Verify affected versions and your
+              own exposure before choosing an action.
+            </p>
           ) : (
             <p>
-              No source-backed lead available. Refresh intelligence to select an
-              investigation.
+              No recent CISA KEV lead is stored. Choose a source in Threat
+              Intelligence for an investigation.
             </p>
           )}
           <h3>Learning focus</h3>
@@ -254,7 +280,7 @@ export function BriefingPanel({
           )}
           <button onClick={onTraining}>Open daily training</button>
           <h3>Scheduled reviews due at generation</h3>
-          {snapshot.version === 2 ? (
+          {snapshot.version !== 1 ? (
             <>
               <p>
                 {snapshot.dueReviewCount} due or overdue; showing up to 100.

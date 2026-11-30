@@ -6,7 +6,7 @@ A local cybersecurity intelligence and training workspace. The name reflects def
 
 ## Available now
 
-- Command Center daily briefings are saved snapshots with generation, regeneration, archiving and history. They include source-linked news/KEV additions, source freshness, recorded objectives and rule-based learning/review prompts. Article filters do not change saved content. See [daily briefing behavior and limits](docs/DAILY_BRIEFINGS.md). No AI key is required.
+- Command Center daily briefings are saved snapshots with generation, regeneration, archiving and history. New briefings include KEV additions, source freshness, recorded objectives and rule-based learning/review prompts. Publisher news is excluded from new snapshots pending reuse permission; existing history remains readable. Article filters do not change saved content. See [daily briefing behavior and limits](docs/DAILY_BRIEFINGS.md). No AI key is required.
 
 - Hardened RSS/Atom/RDF metadata normalization with source-shape fixtures, entity decoding, safe-link deduplication and explicit publication dates. Full article bodies are not copied. See [normalization contracts and limits](docs/FEED_NORMALIZATION.md).
 
@@ -90,7 +90,7 @@ Research Notebook supports revision-checked editing, normalized tag filters, saf
 
 CVE Watchtower supports manual authoritative CVE Program lookup, provenance-labeled CVSS v3/v4 assessments, vendor/severity filters, saved vulnerabilities and explicit unknown/unavailable states. See [CVE research behavior and limits](docs/CVE_RESEARCH.md). No API key is required.
 
-Publisher policies are documented in [the dated review register](docs/SOURCE_POLICIES.md) and shown in Settings. SANS requests are limited to once per hour even with faster settings/manual refresh; other feeds retain a 15-minute app floor. This local reader is not cleared for public redistribution; unresolved publisher notice/reuse gates remain tracked in GS-003.
+Publisher policies are documented in [the dated review register](docs/SOURCE_POLICIES.md) and shown in Settings. SANS requests are limited to once per hour even with faster settings/manual refresh; other feeds retain a 15-minute app floor. This local reader is not cleared for public redistribution; broader publisher reuse permissions remain restricted; the approved local retained-news policy is documented in the review register.
 
 Full application restart and forced-colors/reflow regressions run with npm run test:e2e. For the remaining native manual checks, npm run test:a11y:manual starts an isolated synthetic workspace on 127.0.0.1:3102 with publisher requests held by cooldowns. See [review evidence and the manual checklist](docs/ACCESSIBILITY.md); automated reflow and emulation do not replace screen-reader/native zoom/theme signoff.
 

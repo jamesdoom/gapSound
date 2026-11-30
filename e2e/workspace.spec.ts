@@ -397,7 +397,13 @@ test("daily briefings persist across reload and filters, retain versions and arc
     );
   });
   const first = await (await request.get("/api/briefings?day=" + day)).json();
-  expect(first.view.snapshot.news.length).toBeGreaterThan(0);
+  expect(first.view.snapshot.version).toBe(3);
+  expect(first.view.snapshot.news).toEqual([]);
+  await expect(
+    panel.getByText(
+      "Publisher news is excluded from this saved briefing pending reuse permission. Refreshing sources will not add it.",
+    ),
+  ).toBeVisible();
   await page.reload();
   await expect(
     panel.getByRole("button", {

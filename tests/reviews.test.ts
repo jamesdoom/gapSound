@@ -36,8 +36,8 @@ it("retains completions, reschedules pending reviews and captures immutable due 
     const first = await generateBriefing(input, db, now);
     const saved = (await readBriefings(input.day, 1, first.id, db)).view!
       .snapshot;
-    expect(saved.version).toBe(2);
-    if (saved.version !== 2) throw new Error("Expected new snapshot");
+    expect(saved.version).toBe(3);
+    if (saved.version !== 3) throw new Error("Expected new snapshot");
     expect(saved.dueReviewCount).toBe(1);
     expect(saved.dueReviews.map((r) => r.id)).toEqual([overdue.id]);
     await updateReview(
@@ -60,7 +60,7 @@ it("retains completions, reschedules pending reviews and captures immutable due 
     const second = await generateBriefing(input, db, now);
     const current = (await readBriefings(input.day, 1, second.id, db)).view!
       .snapshot;
-    if (current.version !== 2) throw new Error("Expected version2");
+    if (current.version !== 3) throw new Error("Expected version3");
     expect(current.dueReviews.map((r) => r.id)).toEqual([future.id]);
     expect(
       (await readBriefings(input.day, 1, first.id, db)).view!.snapshot,

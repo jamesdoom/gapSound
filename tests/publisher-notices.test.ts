@@ -31,7 +31,7 @@ it("retains the complete reviewed CVE and CISA license texts", () => {
 });
 const rss = (notice: string, itemNotice = "") =>
   `<rss><channel><copyright>${notice}</copyright><item><title>Legal metadata demonstration</title><link>https://example.com/notices</link><pubDate>Wed, 25 Nov 2026 15:00:00 GMT</pubDate><description>Synthetic text.</description>${itemNotice}</item></channel></rss>`;
-it("stores the complete reviewed bundle, snapshots feed notices and preserves existing snapshots on later refresh", async () => {
+it("stores the complete reviewed bundle, retains feed notices without copying news into new briefings", async () => {
   const client = createClient({ url: ":memory:" });
   try {
     await migrateDatabase(client);
@@ -76,7 +76,7 @@ it("stores the complete reviewed bundle, snapshots feed notices and preserves ex
     const before = (await readBriefings("2026-11-25", 1, briefing.id, database))
       .view!.snapshot;
     expect(before.publisherNotices).toEqual(publisherNotices);
-    expect(before.news[0].publisherNotice).toBe(first.publisherNotice);
+    expect(before.news).toEqual([]);
     await persistSource("sans", rss(""), now.toISOString(), database);
     expect((await database.select().from(schema.articles))[0]).toMatchObject({
       publisherNotice: first.publisherNotice,

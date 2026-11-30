@@ -2,20 +2,17 @@ import { and, desc, eq, gte, isNull, lt, lte, sql } from "drizzle-orm";
 import { db } from "../db";
 import {
   scheduledReviews,
-  articles,
   dailyBriefings,
   settings,
   sources,
   tasks,
   vulnerabilities,
-  watchlistTerms,
 } from "../db/schema";
 import {
   briefingSnapshot,
   calendarDay,
   generateBriefingInput,
 } from "../lib/briefings";
-import { safeUrl } from "../lib/security";
 import { publisherNotices } from "../lib/publisher-notices";
 import { feedMinimumMs } from "../lib/source-policy";
 import { feedSources } from "./feeds";
@@ -37,60 +34,8 @@ export async function generateBriefing(
   const timestamp = now.toISOString(),
     windowStart = new Date(now.getTime() - 7 * 86400000).toISOString();
   return database.transaction(async (tx) => {
-    const candidates = await tx
-      .select({ article: articles, source: sources.name })
-      .from(articles)
-      .innerJoin(sources, eq(articles.sourceId, sources.id))
-      .where(
-        and(
-          gte(articles.publishedAt, windowStart),
-          lte(articles.publishedAt, timestamp),
-        ),
-      )
-      .orderBy(desc(articles.publishedAt), desc(articles.id))
-      .limit(200);
-    const terms = (
-      await tx
-        .select()
-        .from(watchlistTerms)
-        .orderBy(watchlistTerms.term, watchlistTerms.watchlistId)
-        .limit(500)
-    ).map((value) => value.term);
-    const news = candidates
-      .filter((item) => safeUrl(item.article.url))
-      .map(({ article, source }, index) => {
-        const text = `${article.title} ${article.summary}`.replace(
-          /[A-Z]/g,
-          (char) => char.toLowerCase(),
-        );
-        const matchedTerms = [
-          ...new Set(terms.filter((term) => text.includes(term))),
-        ].slice(0, 5);
-        return {
-          title: article.title,
-          url: article.url,
-          source,
-          publisherNotice: article.publisherNotice,
-          publishedAt: article.publishedAt,
-          summary: article.summary.slice(0, 240),
-          matchedTerms,
-          saved: article.bookmarked,
-          score: matchedTerms.length * 10 + (article.bookmarked ? 5 : 0),
-          index,
-        };
-      })
-      .sort((a, b) => b.score - a.score || a.index - b.index)
-      .slice(0, 3)
-      .map((item) => ({
-        title: item.title,
-        url: item.url,
-        source: item.source,
-        publisherNotice: item.publisherNotice,
-        publishedAt: item.publishedAt,
-        summary: item.summary,
-        matchedTerms: item.matchedTerms,
-        saved: item.saved,
-      }));
+    // Publisher news is excluded from new retained snapshots pending reuse permission.
+    // Preserve legacy snapshots; never treat an unknown source as licensed.
     const kevs = await tx
       .select({
         id: vulnerabilities.id,
@@ -168,14 +113,15 @@ export async function generateBriefing(
       .where(dueCondition);
     const snapshot = briefingSnapshot.parse({
       publisherNotices,
-      version: 2,
+      version: 3,
+      newsPolicy: "excluded-pending-permission",
       dueReviews,
       dueReviewCount: dueCount.total,
       day: options.day,
       timeZone: options.timeZone,
       generatedAt: timestamp,
       windowStart,
-      news,
+      news: [],
       kevs,
       sources: sourceHealth,
       objectives,

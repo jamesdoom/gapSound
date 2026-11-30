@@ -58,20 +58,25 @@ const legacySnapshot = z.object({
     answer: z.string().max(2000),
   }),
 });
+const scheduledSnapshot = legacySnapshot.extend({
+  dueReviews: z
+    .array(
+      z.object({
+        id: z.uuid(),
+        title: z.string().max(200),
+        dueDay: z.iso.date(),
+      }),
+    )
+    .max(100),
+  dueReviewCount: z.number().int().nonnegative().max(10000),
+});
 export const briefingSnapshot = z.discriminatedUnion("version", [
   legacySnapshot,
-  legacySnapshot.extend({
-    version: z.literal(2),
-    dueReviews: z
-      .array(
-        z.object({
-          id: z.uuid(),
-          title: z.string().max(200),
-          dueDay: z.iso.date(),
-        }),
-      )
-      .max(100),
-    dueReviewCount: z.number().int().nonnegative().max(10000),
+  scheduledSnapshot.extend({ version: z.literal(2) }),
+  scheduledSnapshot.extend({
+    version: z.literal(3),
+    newsPolicy: z.literal("excluded-pending-permission"),
+    news: legacySnapshot.shape.news.max(0),
   }),
 ]);
 export type BriefingSnapshot = z.infer<typeof briefingSnapshot>;
