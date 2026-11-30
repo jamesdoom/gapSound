@@ -142,6 +142,20 @@ for (const width of [1280, 640, 320, 240])
             await expect(link).toBeFocused();
           } else if (screen === "training") {
             await navigate(page, "Daily Training");
+            const addObjective = page.getByRole("button", {
+              name: "Add",
+              exact: true,
+            });
+            expect(
+              await addObjective.evaluate((button) => {
+                const range = document.createRange();
+                range.selectNodeContents(button);
+                return [...range.getClientRects()].filter(
+                  (rect) => rect.width > 0,
+                ).length;
+              }),
+              "The short Add label should remain on one line",
+            ).toBe(1);
             const plan = page.getByRole("region", {
               name: "Reusable objective plan",
             });

@@ -575,6 +575,17 @@ main {
   width: 100%;
   font-size: 12px;
 }
+.study-objective-row {
+  flex-wrap: wrap;
+}
+.study-objective-row input {
+  width: auto;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+.study-objective-row button {
+  flex: 0 0 auto;
+}
 .session {
   border-block: 1px solid var(--border);
   padding: 20px 0;

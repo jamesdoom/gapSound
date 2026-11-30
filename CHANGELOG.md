@@ -1,5 +1,10 @@
 # Changelog
 
+## Training action reflow — 2026-11-30
+
+- Kept the short Add label on one line by sizing the training input and button independently, with wrapping at narrow widths.
+- Recorded populated native Night sky focus/disabled/checkbox/progress observations; light-theme and final restoration checks remain pending after Settings capture failed.
+
 ## Retained briefing policy — 2026-11-30
 
 - Applied the user-approved exclusion of publisher news from new version-3 briefings, preserving legacy snapshots and feed records.

@@ -559,7 +559,7 @@ export function Dashboard() {
         <label className="sr-only" htmlFor="task-title">
           New study objective
         </label>
-        <div className="input-row">
+        <div className="input-row study-objective-row">
           <input
             id="task-title"
             name="title"
