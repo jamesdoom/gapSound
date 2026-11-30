@@ -1,7 +1,7 @@
 # Roadmap
 
 - Phase 0 — Foundation: initial architecture, brand, local database, migrations, validation, tests and persistent documentation implemented; verification recorded in HANDOFF.md.
-- Phase 1 — Functional MVP: **in progress**. Complete and harden intelligence, KEV research, training, research notebook, source health and deterministic briefings. See TASKS.md.
+- Phase 1 — Functional MVP: **complete (November 30, 2026)**. Implemented and verified intelligence, KEV research, training, research notebook, source health and deterministic briefings. See TASKS.md.
 - Phase 2 — Intelligence and AI: ThreatLens, optional provider abstraction, EPSS, watchlists and ATT&CK. Requires explicit user approval to start.
 - Phase 3 — Learning platform: Academy, CyberRecall, spaced repetition and quizzes.
 - Phase 4 — Defensive tools: deterministic synthetic SOC simulator and PhishGuard.
@@ -12,6 +12,6 @@ Do not implement all future modules simultaneously or deploy publicly.
 
 ## Current Phase 1 acceptance
 
-The functional MVP minimum in MASTER_SPECIFICATION.md §13 is implemented, with later user-authorized Phase 1 workflow additions. See [the acceptance matrix](docs/PHASE_1_ACCEPTANCE.md) for requirement-by-requirement evidence. Phase 1 remains open for the final CI/completion review; representative native speech N01 is now complete with a readable progress sentence; representative native visual acceptance is complete. D01 is explicitly accepted as a local-MVP limitation; D02 is resolved through approved exclusion of publisher news from new briefings while preserving history.
+The functional MVP minimum in MASTER_SPECIFICATION.md §13 is implemented, with later user-authorized Phase 1 workflow additions. See [the acceptance matrix](docs/PHASE_1_ACCEPTANCE.md) for requirement-by-requirement evidence. Phase 1 acceptance is complete: representative native speech N01 and visual N02, final application CI and backlog reconciliation passed. The user requested closing Phase 1 after resolving the progress sentence, then confirmed the corrected speech. D01 is explicitly accepted as a local-MVP limitation; D02 is resolved through approved exclusion of publisher news from new briefings while preserving history.
 
 Public hosting/commercial redistribution and their broader rights/architecture work are outside the approved local MVP scope and remain restricted. The approved saved-material policy excludes news from new snapshots and does not authorize Phase 2. Existing source notices, backup/restore, secret scans, bounded request handling and feed leases/jitter remain implemented; current evidence is in HANDOFF.md.

@@ -2,9 +2,9 @@
 
 ## November 30 decisions and generation change
 
-D01: user explicitly accepted the tested ESLint/Next integration as a local-MVP limitation after registry recheck found no compatible plugin update. D02: user approved excluding publisher news from new briefings and preserving existing snapshots. Version 3 enforces that policy, with retained KEV/training sections and honest UI text. These are scoped decisions, not blanket rights/security clearance. Representative native visual N02 and speech N01 are complete, including the user-confirmed readable progress sentence. Final revision CI/completion review remains.
+D01: user explicitly accepted the tested ESLint/Next integration as a local-MVP limitation after registry recheck found no compatible plugin update. D02: user approved excluding publisher news from new briefings and preserving existing snapshots. Version 3 enforces that policy, with retained KEV/training sections and honest UI text. These are scoped decisions, not blanket rights/security clearance. Representative native visual N02 and speech N01 are complete, including the user-confirmed readable progress sentence. Final application CI passed for dfda524 (run 46508219524); the backlog and acceptance checklist are closed under the user’s instruction to finish Phase 1.
 
-**Acceptance remains open.** The authoritative current [Phase 1 checklist](PHASE_1_ACCEPTANCE.md) maps the roadmap to implementation/evidence and separates remaining native checks, explicit limitation decisions and public-release restrictions. The functional MVP is implemented; no unverified check or waiver has been marked complete.
+**Local Phase 1 acceptance is complete — November 30, 2026.** The authoritative current [Phase 1 checklist](PHASE_1_ACCEPTANCE.md) maps the roadmap to implementation/evidence and records completed representative native checks, explicit limitation decisions and public-release restrictions. The functional MVP is implemented; no unverified check or waiver has been marked complete.
 
 The sections below retain recovery procedures and dated engineering evidence. Older dependency counts/results describe the November 25 baseline; current tooling is in TOOLING.md and current verification is in HANDOFF.md. This record does not approve public hosting or redistribution.
 
