@@ -96,6 +96,68 @@ await db.execute({
   args: [new Date(Date.now() + 7200000).toISOString()],
 });
 if (process.env.GAPSOUND_MANUAL_REVIEW === "1") {
+  // These records exist only in the disposable native-review workspace.
+  const reviewNow = new Date();
+  const reviewDay = [
+    reviewNow.getFullYear(),
+    String(reviewNow.getMonth() + 1).padStart(2, "0"),
+    String(reviewNow.getDate()).padStart(2, "0"),
+  ].join("-");
+  await db.execute({
+    sql: "INSERT INTO sessions(id,started_at,ended_at) VALUES (?,?,?)",
+    args: [
+      "e5953c62-80ca-4cc2-baa0-52815f3c8451",
+      new Date(reviewNow.getTime() - 9 * 3600000).toISOString(),
+      new Date(reviewNow.getTime() - 90 * 60000).toISOString(),
+    ],
+  });
+  await db.execute({
+    sql: "INSERT INTO sessions(id,started_at) VALUES (?,?)",
+    args: [
+      "a0dd1d9a-7ddb-4948-8a0f-99757b2933c0",
+      new Date(reviewNow.getTime() - 3600000).toISOString(),
+    ],
+  });
+  await db.execute({
+    sql: "INSERT INTO tasks(id,title,done,day,position) VALUES (?, ?, 0, ?, 1)",
+    args: [
+      "ea9ec2cd-2b34-4ad4-9f88-8fbff57a5e55",
+      "Manual review: verify source evidence",
+      reviewDay,
+    ],
+  });
+  await db.execute({
+    sql: "UPDATE objective_plan SET titles=? WHERE id='local'",
+    args: [
+      JSON.stringify([
+        "Manual review: DNS boundaries",
+        "Manual review: source evidence",
+      ]),
+    ],
+  });
+  await db.execute({
+    sql: "INSERT INTO scheduled_reviews(id,title,due_day,created_at) VALUES (?,?,?,?)",
+    args: [
+      "17cef12e-32d0-420b-88f2-833040f42a31",
+      "Manual review: evidence versus assumptions",
+      reviewDay,
+      reviewNow.toISOString(),
+    ],
+  });
+  await db.execute({
+    sql: "INSERT INTO notes(id,title,body,tags,created_at) VALUES (?,?,?,?,?)",
+    args: [
+      "bcb628ed-f9ae-4c81-9c5e-5781f0ea5ad0",
+      "Manual accessibility investigation",
+      "## Evidence review\n\nSynthetic note for native keyboard and speech checks.\n\n[Source evidence](https://example.com/manual-evidence)",
+      "manual-review",
+      reviewNow.toISOString(),
+    ],
+  });
+  await db.execute({
+    sql: "INSERT INTO note_tags(note_id,tag) VALUES (?,?)",
+    args: ["bcb628ed-f9ae-4c81-9c5e-5781f0ea5ad0", "manual-review"],
+  });
   const { feedSources } = await import("../src/services/feeds");
   const deadline = new Date(Date.now() + 2 * 86400000).toISOString();
   for (const source of feedSources)

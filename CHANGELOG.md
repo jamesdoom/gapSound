@@ -1,5 +1,11 @@
 # Changelog
 
+## Native speech review continuation — 2026-11-30
+
+- Added populated fixtures only for the disposable manual accessibility workspace.
+- Recorded user-confirmed native navigation, notebook, CVE and training announcements, keeping remaining acceptance cases open.
+- Turned Narrator off after the authorized temporary sequence; no production settings, schema or personal data changed.
+
 ## Phase 1 acceptance reconciliation — 2026-11-30
 
 - Mapped the functional MVP roadmap to implementation and executed evidence in a single acceptance checklist.

@@ -37,3 +37,17 @@ This continuation changed evidence documentation only. The application code rema
 ## Subsequent automated expanded-content evidence
 
 The expanded-content follow-up in [ACCESSIBILITY.md](ACCESSIBILITY.md) covers long drafts, open CVE/notices/recovery, objective focus transitions and a nonzero progress fill in headless normal/forced-dark/forced-light profiles. It does not close this record’s native expanded-state zoom or nonzero-fill inspection, and does not add any screen-reader speech evidence. Narrator remains off and the user’s restored contrast/zoom settings were not changed. Earlier revision-specific check counts above describe the earlier review; HANDOFF.md records current code/checks.
+
+## Additional user-confirmed speech review — November 30
+
+With explicit permission to use Narrator temporarily, a fresh disposable manual workspace was populated with a Markdown note, two plan objectives, a daily checkbox, a scheduled review, an unfinished session and 450 completed study minutes. These fixtures are gated by GAPSOUND_MANUAL_REVIEW and do not change routine browser fixtures or personal data. The application under review was the production build from 157c0dc. Provider cooldowns prevented outbound lookup/refresh requests.
+
+The user dismissed Narrator's higher-integrity startup dialog and confirmed audible speech. A fresh page load followed by Tab exposed Skip to content; Enter moved into the main region. Selecting Research Notebook and tabbing through Title, Tags and Research note produced the user's report, “It seemed to work great.” This confirms that sequence, not exhaustive landmark or current-page-state traversal.
+
+Editing the synthetic note focused its title. The title was changed, Markdown preview expanded, Source evidence focused without following the external link, and Save note changes submitted. The user confirmed the expanded state, link name and Research note saved announcement. No exact speech transcript was captured.
+
+A valid synthetic uncached CVE lookup returned the persisted provider cooldown alert without an external request. Cached CVE details were expanded. In Daily Training, Add plan objective focused the new third input; Move up moved that same objective to position two and retained input focus. The plan was saved, the daily checkbox checked, and Recover a forgotten session expanded followed by Tab into Actual session end (local time). The user reported all listed error/details, new/moved objective, plan-save, checkbox and recovery/date announcements were clear. Recovery was not submitted. No objective was removed.
+
+Narrator was stopped with Insert+Escape and its process exit verified. No Windows contrast or browser zoom setting was changed in this continuation. A click intended to inspect progress instead returned the viewport to the top; no reliable progress speech observation resulted. UI Automation continued to report stale address-bar focus while screenshots showed the actual web focus, so that field was not treated as proof of spoken focus.
+
+Remaining N01 work: explicit landmark/current-page and navigation expanded/collapsed states, notebook conflict/error speech, CVE UNKNOWN, objective removal focus, progress speech and a deliberate timer-silence observation. N02 expanded native zoom/contrast cases remain open. This partial review does not close Phase 1 acceptance.
