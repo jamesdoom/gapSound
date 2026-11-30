@@ -1125,6 +1125,55 @@ summary {
   overflow-wrap: anywhere;
 }
 
+/* Resolve author text colors to the user's system palette in both schemes. */
+@media (forced-colors: active) {
+  :root {
+    color-scheme: light dark;
+    --bg: Canvas;
+    --panel: Canvas;
+    --border: CanvasText;
+    --text: CanvasText;
+    --muted: CanvasText;
+    --accent: LinkText;
+  }
+  .brand span,
+  .nav-label,
+  .planned,
+  .date,
+  .metrics svg,
+  .metrics span,
+  .metrics small,
+  .briefing p,
+  .briefing-bottom span,
+  .tag,
+  .warning,
+  .article p,
+  .article-footer,
+  .is-read h3,
+  .empty > svg,
+  .empty h3,
+  .health-error,
+  .stack label,
+  footer,
+  .error {
+    color: CanvasText;
+  }
+  .briefing-bottom button,
+  .primary,
+  .skip {
+    color: ButtonText;
+    background: ButtonFace;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: FieldText;
+    opacity: 1;
+  }
+  .markdown-body pre {
+    background: Canvas;
+  }
+}
+
 @media (forced-colors: active) {
   button,
   .primary,
@@ -1239,23 +1288,26 @@ summary {
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .panel,
-  .stack,
-  .stack > *,
-  .content-grid > * {
-    min-width: 0;
-    max-width: 100%;
-  }
-  .panel {
-    overflow-wrap: anywhere;
-  }
-  .panel input,
-  .panel textarea,
-  .panel select,
-  .panel button,
-  .filters > * {
-    max-width: 100%;
-  }
+}
+
+.panel,
+.stack,
+.stack > *,
+.content-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.panel {
+  overflow-wrap: anywhere;
+}
+.panel input,
+.panel textarea,
+.panel select,
+.panel button,
+.filters > * {
+  max-width: 100%;
+}
+@media (max-width: 740px) {
   .input-row,
   .progress-label {
     flex-wrap: wrap;

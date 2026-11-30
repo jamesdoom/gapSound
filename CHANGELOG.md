@@ -1,5 +1,12 @@
 # Changelog
 
+## Expanded accessibility coverage — 2026-11-30
+
+- Added desktop/tablet/narrow checks for long drafts, expanded CVE/notices/recovery and nonzero progress, retaining default axe rules.
+- Fixed long training content expanding grid panels, and mapped forced-color text styles to system palettes.
+- Kept objective editor focus useful after add/reorder/remove, including the 20-item and empty-plan boundaries.
+- Kept automated/emulated evidence separate from outstanding native acceptance.
+
 ## Coordinated feed refreshes — 2026-11-30
 
 - Added reviewed migration 0011 and a shared SQLite lease so updated processes coordinate refreshes without holding transactions during networking.

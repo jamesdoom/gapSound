@@ -23,3 +23,5 @@ ESLint 10 tooling maintenance is implemented with strict lint and configuration 
 Release hardening now bounds JSON body reads by size and total time, handles aborts and closes rejected upload connections. This reduces the recorded streaming-deadline risk while leaving transport concurrency/write-rate and Phase 1 acceptance gates open.
 
 Shared feed refresh ownership, interruption recovery and persisted add-only retry jitter are implemented in migration 0011. Remaining publisher permission and native accessibility gates still prevent full Phase 1 acceptance.
+
+Expanded-content accessibility now has automated desktop/tablet/narrow and forced-palette regressions, plus objective focus-transition coverage. This improves GS-002 evidence while retaining the remaining native acceptance gate.

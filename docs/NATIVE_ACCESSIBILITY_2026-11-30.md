@@ -33,3 +33,7 @@ On November 30, the user reported the original Windows contrast setting was None
 ## Continuation checks
 
 This continuation changed evidence documentation only. The application code remains at 5906612, with its previously recorded 167 unit/component tests, 56 full browser cases, 12 final forced-color cases, typecheck, lint, production build and secret scan. No new automated application run was needed for this documentation-only observation record. Remaining manual work includes the broader screen-reader cases above, expanded/populated zoom states and nonzero progress fill inspection.
+
+## Subsequent automated expanded-content evidence
+
+The expanded-content follow-up in [ACCESSIBILITY.md](ACCESSIBILITY.md) covers long drafts, open CVE/notices/recovery, objective focus transitions and a nonzero progress fill in headless normal/forced-dark/forced-light profiles. It does not close this record’s native expanded-state zoom or nonzero-fill inspection, and does not add any screen-reader speech evidence. Narrator remains off and the user’s restored contrast/zoom settings were not changed. Earlier revision-specific check counts above describe the earlier review; HANDOFF.md records current code/checks.

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 type Entry = { id: string; title: string };
 type Plan = { revision: number; titles: string[] };
@@ -15,6 +15,15 @@ export function ObjectivePanel({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const inputs = useRef(new Map<string, HTMLInputElement>());
+  const addButton = useRef<HTMLButtonElement>(null);
+  const requestedFocus = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const target = requestedFocus.current;
+    requestedFocus.current = null;
+    if (target === "add") addButton.current?.focus();
+    else if (target) inputs.current.get(target)?.focus();
+  }, [entries]);
   function accept(plan: Plan, preserveKeys = false) {
     setSaved(plan);
     setEntries((current) =>
@@ -92,11 +101,23 @@ export function ObjectivePanel({
     }
   }
   function move(index: number, delta: number) {
+    requestedFocus.current = entries[index].id;
     setEntries((current) => {
       const next = [...current];
       [next[index], next[index + delta]] = [next[index + delta], next[index]];
       return next;
     });
+  }
+  function add() {
+    const entry = { id: crypto.randomUUID(), title: "" };
+    requestedFocus.current = entry.id;
+    setEntries((current) => [...current, entry]);
+  }
+  function remove(index: number) {
+    const id = entries[index].id;
+    requestedFocus.current =
+      entries[index + 1]?.id ?? entries[index - 1]?.id ?? "add";
+    setEntries((current) => current.filter((entry) => entry.id !== id));
   }
   return (
     <section className="panel" aria-labelledby="objective-plan-heading">
@@ -135,6 +156,10 @@ export function ObjectivePanel({
               <label>
                 Plan objective {index + 1}
                 <input
+                  ref={(element) => {
+                    if (element) inputs.current.set(entry.id, element);
+                    else inputs.current.delete(entry.id);
+                  }}
                   value={entry.title}
                   readOnly={pending}
                   maxLength={200}
@@ -171,11 +196,7 @@ export function ObjectivePanel({
                   type="button"
                   disabled={pending}
                   aria-label={`Remove objective ${index + 1} from plan`}
-                  onClick={() =>
-                    setEntries((current) =>
-                      current.filter((item) => item.id !== entry.id),
-                    )
-                  }
+                  onClick={() => remove(index)}
                 >
                   Remove
                 </button>
@@ -184,13 +205,9 @@ export function ObjectivePanel({
           ))}
           <button
             type="button"
+            ref={addButton}
             disabled={pending || entries.length >= 20}
-            onClick={() =>
-              setEntries((current) => [
-                ...current,
-                { id: crypto.randomUUID(), title: "" },
-              ])
-            }
+            onClick={add}
           >
             Add plan objective
           </button>

@@ -12,6 +12,48 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
+it("does not steal focus on load and focuses the last new objective when the plan reaches its limit", async () => {
+  let resolveLoad!: (value: unknown) => void;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      () =>
+        new Promise((resolve) => {
+          resolveLoad = resolve;
+        }),
+    ),
+  );
+  render(
+    <>
+      <button>Outside the editor</button>
+      <ObjectivePanel day="2026-11-30" onApplied={vi.fn()} />
+    </>,
+  );
+  const outside = screen.getByRole("button", { name: "Outside the editor" });
+  outside.focus();
+  resolveLoad({
+    ok: true,
+    json: async () => ({
+      revision: 0,
+      titles: Array.from({ length: 19 }, (_, index) => "Objective " + index),
+    }),
+  });
+  await screen.findByLabelText("Plan objective 19");
+  expect(document.activeElement).toBe(outside);
+  const add = screen.getByRole("button", { name: "Add plan objective" });
+  fireEvent.click(add);
+  expect(document.activeElement).toBe(
+    screen.getByLabelText("Plan objective 20"),
+  );
+  expect(add.hasAttribute("disabled")).toBe(true);
+  fireEvent.click(
+    screen.getByRole("button", { name: "Remove objective 20 from plan" }),
+  );
+  expect(document.activeElement).toBe(
+    screen.getByLabelText("Plan objective 19"),
+  );
+  expect(add.hasAttribute("disabled")).toBe(false);
+});
 it("retains the focused editor through a pending keyboard save and suppresses duplicate submission", async () => {
   let resolveSave!: (value: unknown) => void;
   const save = new Promise((resolve) => {
