@@ -24,16 +24,23 @@ export function failureSchedule(
   now: number,
   retryAfter?: string,
   minimumMs = MIN_RETRY_MS,
+  jitter = 0,
 ) {
   const consecutiveFailures = Math.min(32, Math.max(0, previousFailures) + 1);
   const backoff = Math.min(
     MAX_BACKOFF_MS,
     Math.max(MIN_RETRY_MS, minimumMs) * 2 ** (consecutiveFailures - 1),
   );
+  // Add-only jitter never advances eligibility; local backoff remains capped.
+  const sample = Number.isFinite(jitter) ? Math.min(1, Math.max(0, jitter)) : 0;
+  const delay = Math.min(
+    MAX_BACKOFF_MS,
+    backoff + Math.floor(backoff * 0.1 * sample),
+  );
   return {
     consecutiveFailures,
     nextAttemptAt: new Date(
-      Math.max(now + backoff, retryAfterTime(retryAfter, now) ?? 0),
+      Math.max(now + delay, retryAfterTime(retryAfter, now) ?? 0),
     ).toISOString(),
   };
 }

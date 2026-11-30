@@ -95,3 +95,33 @@ it("enforces a publisher floor on legacy timestamps, failures and longer Retry-A
     now + 2 * hour,
   );
 });
+
+it("bounds add-only jitter and never shortens provider delays", () => {
+  expect(
+    Date.parse(
+      failureSchedule(0, now, undefined, MIN_RETRY_MS, 1).nextAttemptAt,
+    ),
+  ).toBe(now + 990000);
+  expect(
+    Date.parse(failureSchedule(0, now, undefined, 3600000, 1).nextAttemptAt),
+  ).toBe(now + 3960000);
+  expect(
+    Date.parse(
+      failureSchedule(32, now, undefined, MIN_RETRY_MS, 1).nextAttemptAt,
+    ),
+  ).toBe(now + MAX_BACKOFF_MS);
+  expect(
+    Date.parse(
+      failureSchedule(0, now, "172800", MIN_RETRY_MS, 1).nextAttemptAt,
+    ),
+  ).toBe(now + 172800000);
+  for (const value of [-1, NaN, Infinity])
+    expect(
+      Date.parse(
+        failureSchedule(0, now, undefined, MIN_RETRY_MS, value).nextAttemptAt,
+      ),
+    ).toBe(now + MIN_RETRY_MS);
+  expect(failureSchedule(0, now, undefined, MIN_RETRY_MS, 5)).toEqual(
+    failureSchedule(0, now, undefined, MIN_RETRY_MS, 1),
+  );
+});

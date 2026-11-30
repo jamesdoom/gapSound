@@ -1,5 +1,11 @@
 # Changelog
 
+## Coordinated feed refreshes — 2026-11-30
+
+- Added reviewed migration 0011 and a shared SQLite lease so updated processes coordinate refreshes without holding transactions during networking.
+- Fenced late success/failure writes and owner release; verified killed-process recovery with source cooldowns preserved.
+- Added persisted 0–10% positive failure jitter while preserving source floors, the local backoff cap and longer Retry-After deadlines.
+
 ## Bounded JSON uploads — 2026-11-30
 
 - Added a five-second total JSON body-read deadline, request-abort handling and cleanup that cannot hang on stream cancellation.

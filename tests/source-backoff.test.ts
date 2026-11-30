@@ -35,6 +35,7 @@ it("upgrades an existing database without losing user records and only applies o
       "0008",
       "0009",
       "0010",
+      "0011",
     ]);
     expect(await migrateDatabase(client)).toEqual([]);
     expect(
@@ -53,6 +54,15 @@ it("upgrades an existing database without losing user records and only applies o
     expect(row.name).toBe("Original");
     expect(row.consecutive_failures).toBe(0);
     expect(row.next_attempt_at).toBeNull();
+    expect(
+      (await client.execute("SELECT * FROM feed_refresh_state")).rows,
+    ).toEqual([{ id: "local", owner: null, expires_at: null }]);
+    await expect(
+      client.execute("INSERT INTO feed_refresh_state(id) VALUES ('other')"),
+    ).rejects.toThrow();
+    await expect(
+      client.execute("INSERT INTO feed_refresh_state(id) VALUES (NULL)"),
+    ).rejects.toThrow();
   } finally {
     client.close();
   }
@@ -114,7 +124,7 @@ it("keeps SANS hourly across successful and failed attempts even when manual ref
     const fetcher = vi.fn(async (url: string) =>
       url.includes("cisa.gov")
         ? '{"vulnerabilities":[]}'
-        : "<rss><channel/></rss>",
+        : "<rss><channel><title>Synthetic fixture</title></channel></rss>",
     );
     await ingest(database, fetcher, () => new Date(start));
     fetcher.mockClear();
@@ -131,7 +141,12 @@ it("keeps SANS hourly across successful and failed attempts even when manual ref
     const failed = vi.fn(async () => {
       throw new Error("Synthetic failure");
     });
-    await ingest(database, failed, () => new Date(start + 7200000));
+    await ingest(
+      database,
+      failed,
+      () => new Date(start + 7200000),
+      () => 0,
+    );
     const [sans] = await database
       .select()
       .from(schema.sources)

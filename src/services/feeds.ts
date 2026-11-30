@@ -1,3 +1,10 @@
+import { randomInt } from "node:crypto";
+import {
+  claimFeedRefresh,
+  renewFeedRefresh,
+  releaseFeedRefresh,
+  FeedLeaseLost,
+} from "./feed-coordination";
 import { feedMinimumMs } from "../lib/source-policy";
 import { z } from "zod";
 import { db } from "../db";
@@ -58,50 +65,72 @@ export async function ingest(
   database: typeof db = db,
   fetcher = fetchSource,
   clock = () => new Date(),
+  random = () => randomInt(0, 1001) / 1000,
 ) {
-  // Sequential fetches bound concurrency to one; cooldown bounds retries, including failures.
-  for (const source of feedSources) {
-    await database.insert(sources).values(source).onConflictDoNothing();
-    const [previous] = await database
-      .select()
-      .from(sources)
-      .where(eq(sources.id, source.id));
-    const minimumMs = feedMinimumMs(source.id);
-    if (!sourceCanRefresh(previous, clock().getTime(), minimumMs)) continue;
-    const now = clock().toISOString();
-    await database
-      .update(sources)
-      .set({
-        lastAttempt: now,
-        nextAttemptAt: new Date(Date.parse(now) + minimumMs).toISOString(),
-      })
-      .where(eq(sources.id, source.id));
-    try {
-      const text = await fetcher(source.url);
-      await persistSource(source.id, text, clock().toISOString(), database);
-    } catch (error) {
-      const message =
-        error instanceof Error &&
-        /^Source returned HTTP \d+$/.test(error.message)
-          ? error.message
-          : "Refresh failed: network, format, or size error";
-      const retryAfter =
-        error instanceof SourceHttpError && [429, 503].includes(error.status)
-          ? error.retryAfter
-          : undefined;
-      await database
-        .update(sources)
-        .set({
-          error: message,
-          ...failureSchedule(
-            previous.consecutiveFailures,
-            clock().getTime(),
-            retryAfter,
-            minimumMs,
-          ),
-        })
-        .where(eq(sources.id, source.id));
+  const owner = await claimFeedRefresh(database, clock());
+  if (!owner) return;
+  try {
+    for (const source of feedSources) {
+      const minimumMs = feedMinimumMs(source.id);
+      const previous = await database.transaction(async (tx) => {
+        const now = clock();
+        await renewFeedRefresh(tx, owner, now);
+        await tx.insert(sources).values(source).onConflictDoNothing();
+        const [state] = await tx
+          .select()
+          .from(sources)
+          .where(eq(sources.id, source.id));
+        if (!sourceCanRefresh(state, now.getTime(), minimumMs)) return;
+        await tx
+          .update(sources)
+          .set({
+            lastAttempt: now.toISOString(),
+            nextAttemptAt: new Date(now.getTime() + minimumMs).toISOString(),
+          })
+          .where(eq(sources.id, source.id));
+        return state;
+      });
+      if (!previous) continue;
+      try {
+        const text = await fetcher(source.url);
+        await persistSource(source.id, text, clock().toISOString(), database, {
+          owner,
+          clock,
+        });
+      } catch (error) {
+        if (error instanceof FeedLeaseLost) throw error;
+        const message =
+          error instanceof Error &&
+          /^Source returned HTTP \d+$/.test(error.message)
+            ? error.message
+            : "Refresh failed: network, format, or size error";
+        const retryAfter =
+          error instanceof SourceHttpError && [429, 503].includes(error.status)
+            ? error.retryAfter
+            : undefined;
+        await database.transaction(async (tx) => {
+          const now = clock();
+          await renewFeedRefresh(tx, owner, now);
+          await tx
+            .update(sources)
+            .set({
+              error: message,
+              ...failureSchedule(
+                previous.consecutiveFailures,
+                now.getTime(),
+                retryAfter,
+                minimumMs,
+                random(),
+              ),
+            })
+            .where(eq(sources.id, source.id));
+        });
+      }
     }
+  } catch (error) {
+    if (!(error instanceof FeedLeaseLost)) throw error;
+  } finally {
+    await releaseFeedRefresh(database, owner);
   }
 }
 export function refreshFeeds() {
@@ -115,8 +144,10 @@ export async function persistSource(
   text: string,
   now: string,
   database: typeof db = db,
+  lease?: { owner: string; clock: () => Date },
 ) {
   await database.transaction(async (tx) => {
+    if (lease) await renewFeedRefresh(tx, lease.owner, lease.clock());
     if (sourceId === "cisa") {
       const catalog = kevSchema.parse(JSON.parse(text));
       for (const entry of catalog.vulnerabilities) {

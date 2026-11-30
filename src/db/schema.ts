@@ -144,3 +144,9 @@ export const cveLookupState = sqliteTable("cve_lookup_state", {
   nextAttemptAt: text("next_attempt_at"),
   consecutiveFailures: integer("consecutive_failures").notNull().default(0),
 });
+
+export const feedRefreshState = sqliteTable("feed_refresh_state", {
+  id: text("id").primaryKey(),
+  owner: text("owner"),
+  expiresAt: text("expires_at"),
+});

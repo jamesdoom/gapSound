@@ -21,3 +21,5 @@ Native accessibility review has produced focus, narrow-window reflow and forced-
 ESLint 10 tooling maintenance is implemented with strict lint and configuration integration probes. Upstream plugin peer metadata remains a tracked limitation; see docs/TOOLING.md. This does not close Phase 1 manual accessibility or publisher gates.
 
 Release hardening now bounds JSON body reads by size and total time, handles aborts and closes rejected upload connections. This reduces the recorded streaming-deadline risk while leaving transport concurrency/write-rate and Phase 1 acceptance gates open.
+
+Shared feed refresh ownership, interruption recovery and persisted add-only retry jitter are implemented in migration 0011. Remaining publisher permission and native accessibility gates still prevent full Phase 1 acceptance.

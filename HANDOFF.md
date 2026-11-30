@@ -2,9 +2,17 @@
 
 ## Status
 
-Phase 1 remains in progress. Latest update: JSON mutations now have a five-second total body-read deadline, request-abort handling and rejected-upload connection cleanup; see docs/REQUEST_BODY_LIMITS.md. The ESLint 10 upgrade and documented upstream peer-range warnings remain in docs/TOOLING.md. Prior native accessibility fixes address narrow reflow, objective focus and contrast-mode progress. See docs/NATIVE_ACCESSIBILITY_2026-11-30.md for actual evidence and remaining manual checks. GS-007 configurable objective plans remain complete. Remaining acceptance gates are broader publisher reuse permissions (GS-003), native screen-reader/zoom/contrast-theme signoff (GS-002), upstream lint-plugin peer metadata and final release reconciliation (GS-008). No Phase 2 work is authorized.
+Phase 1 remains in progress. Latest update: feed refreshes now use a shared fenced SQLite lease with interruption recovery and persisted add-only retry jitter; see docs/FEED_COORDINATION.md. JSON body deadline and rejected-connection safeguards remain in docs/REQUEST_BODY_LIMITS.md. The ESLint 10 upgrade and documented upstream peer-range warnings remain in docs/TOOLING.md. Prior native accessibility fixes address narrow reflow, objective focus and contrast-mode progress. See docs/NATIVE_ACCESSIBILITY_2026-11-30.md for actual evidence and remaining manual checks. GS-007 configurable objective plans remain complete. Remaining acceptance gates are broader publisher reuse permissions (GS-003), native screen-reader/zoom/contrast-theme signoff (GS-002), upstream lint-plugin peer metadata and final release reconciliation (GS-008). No Phase 2 work is authorized.
 
 The app remains local-first, single-user and bound to 127.0.0.1:3000. The existing protected Vercel deployment remains unsupported for application use until storage/access architecture is adapted. No hosting settings, paid services, AI providers or authentication changed. Git pushes may trigger the user's existing protected build integration.
+
+## Feed coordination update — November 30
+
+Migration 0011 adds a single checked feed_refresh_state row. Refresh acquisition is atomic across processes sharing one database. Before each source, the owner is verified/renewed and source eligibility/attempt cooldown is committed transactionally. Network calls remain outside database transactions. Success/failure writes are fenced inside their transactions; expired/replaced workers stop and cannot release a successor. A killed owner becomes replaceable at two minutes while its attempted source retains the publisher floor. No background worker or immediate retry was added.
+
+Feed failure backoff now gets 0–10% add-only jitter up to the existing 24-hour local cap, with longer Retry-After winning. It is persisted, not redrawn on refresh/restart. CVE lookup scheduling is unchanged. Arbitrarily suspended workers/clock changes remain lease limitations; already-sent requests cannot be recalled, but source cooldowns and write fencing remain in force. Every process must restart on updated code; old processes ignore the lease. Do not stop the user’s port 3000 server automatically.
+
+185 unit/component tests across 32 files, typecheck, strict lint and production build passed. Coverage includes actual child-process exclusion/kill/recovery, independent SQLite claims, stale result/release fencing, persisted jitter and legacy migration preservation. A prior healthy-feed fixture was corrected because an empty channel string had actually failed normalization. All 58 Chrome browser cases passed with exit code 0 (2.1 minutes), including restart/restore and security workflows. Redacted secret scanning passed for 27 available commits and 153 non-ignored workspace files. No new hosted CI success is claimed. A verified backup was created in ignored data/backups/pre-feed-lease-0011; migration 0011 was then applied locally. No dependency, external endpoint, hosting, desktop setting or personal-record rewrite was added.
 
 ## JSON upload bounds update — November 30
 
@@ -130,7 +138,7 @@ New version-2 briefings capture up to 100 unfinished due/overdue reviews plus th
 - Backup/restore, secret scanning and dependency/security review are implemented; retain their repeatable commands and resolve the remaining GS-002/003 gates before final release acceptance.
 - Follow upstream lint-plugin peer metadata after the verified ESLint 10 upgrade; npm ci currently succeeds with documented peer warnings.
 - Automated and visual-emulation checks do not certify WCAG conformance; native manual signoff remains separate.
-- CVE and notebook reads are paginated. Feed refresh lacks a cross-process lock/retry jitter; CVE lookups use persisted leases/cooldowns but no background queue.
+- Feed coordination/jitter is implemented for updated processes sharing one database; lease clock/suspension limitations are in docs/FEED_COORDINATION.md. CVE lookups remain separate and have no background queue.
 - Private study text may appear in retained briefing snapshots and backups. No encryption at rest, undo or secure erasure is provided. Recovery of already completed sessions is not supported.
 
 ## Run and verify
@@ -139,7 +147,7 @@ Restart the dev server to load this update:
 
     npm run dev
 
-Migration 0010 has been applied locally; other updated checkouts must run npm run db:migrate before restarting. Normal development remains http://127.0.0.1:3000. For a synthetic manual review workspace, run npm run test:a11y:manual after a production build and open http://127.0.0.1:3102; stop with Ctrl+C. General checks:
+Migration 0011 has been applied locally; other updated checkouts must run npm run db:migrate before restarting. Normal development remains http://127.0.0.1:3000. For a synthetic manual review workspace, run npm run test:a11y:manual after a production build and open http://127.0.0.1:3102; stop with Ctrl+C. General checks:
 
     npm test
     npm run typecheck

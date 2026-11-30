@@ -31,7 +31,7 @@ npm run db:migrate
 npm run dev
 ```
 
-Open http://127.0.0.1:3000. Click **Refresh sources** to populate intelligence; a clean install contains no demonstration telemetry. Refresh runs automatically at the configured interval while the browser workspace remains open. SANS has a 60-minute minimum cooldown; other feeds have a 15-minute minimum. Consecutive failures double from each source floor up to 24 hours. HTTP 429/503 Retry-After delays take precedence when longer; waiting periods survive restarts. Refresh is attempted at the next manual or automatic refresh after eligibility, not by a background timer. No background daemon runs after the workspace closes.
+Open http://127.0.0.1:3000. Click **Refresh sources** to populate intelligence; a clean install contains no demonstration telemetry. Refresh runs automatically at the configured interval while the browser workspace remains open. SANS has a 60-minute minimum cooldown; other feeds have a 15-minute minimum. Consecutive failures double from each source floor, with 0–10% add-only jitter capped at 24 hours. HTTP 429/503 Retry-After delays take precedence when longer; waiting periods survive restarts. Refresh is attempted at the next manual or automatic refresh after eligibility, not by a background timer. No background daemon runs after the workspace closes.
 
 ```powershell
 npm run typecheck
@@ -96,4 +96,6 @@ Full application restart and forced-colors/reflow regressions run with npm run t
 
 Consistent SQLite backup and non-overwriting restore are available through `npm run db:backup -- <new-bundle-directory>` and `npm run db:restore -- <bundle-directory> <new-data-directory>`. Run `npm run security:secrets` for pinned, redacted history/workspace scanning. Read [release evidence and recovery instructions](docs/RELEASE_ACCEPTANCE.md) before recovery; backups contain private data.
 
-Settings → Publisher attribution and license notices provides the full reviewed CVE/CISA notices and a local JSON download. Article notices, new CVE/briefing snapshots and new backups retain applicable notice metadata. Migration 0010 is required for updated checkouts. See [notice propagation and remaining permission gates](docs/PUBLISHER_NOTICES.md).
+Settings → Publisher attribution and license notices provides the full reviewed CVE/CISA notices and a local JSON download. Article notices, new CVE/briefing snapshots and new backups retain applicable notice metadata. Run all migrations (currently through 0011) for updated checkouts. See [notice propagation and remaining permission gates](docs/PUBLISHER_NOTICES.md).
+
+Feed refresh coordination (migration 0011) uses a shared expiring database lease and fences late writes. Restart all GapSound processes after updating so they participate; old processes do not observe the lease. See [coordination and recovery limits](docs/FEED_COORDINATION.md).
