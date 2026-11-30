@@ -30,7 +30,7 @@ async function review(page: Page) {
     ),
   ).toBe(true);
   for (const region of await page
-    .locator(".markdown-body pre, details[open], fieldset, progress")
+    .locator(".markdown-body pre, details[open], fieldset, .study-progress")
     .all())
     expect(
       await region.evaluate(
@@ -177,11 +177,25 @@ for (const width of [1280, 640, 320, 240])
               .getByLabel("Actual session end (local time)")
               .fill("2026-11-30T12:00");
             const progress = page.getByRole("progressbar");
-            await expect(progress).toHaveAttribute("value", "450");
+            await expect(progress).toHaveAttribute("aria-valuenow", "450");
             await expect(progress).toHaveAttribute(
               "aria-valuetext",
               /450 of \d+ minutes/,
             );
+            const painted = await progress.evaluate((track) => {
+              const fill = track.firstElementChild!;
+              return {
+                fraction:
+                  fill.getBoundingClientRect().width / track.clientWidth,
+                expected:
+                  Number(track.getAttribute("aria-valuenow")) /
+                  Number(track.getAttribute("aria-valuemax")),
+                track: getComputedStyle(track).backgroundColor,
+                fill: getComputedStyle(fill).backgroundColor,
+              };
+            });
+            expect(painted.fraction).toBeCloseTo(painted.expected, 2);
+            expect(painted.fill).not.toBe(painted.track);
             await progress.screenshot({
               path: testInfo.outputPath("progress.png"),
             });

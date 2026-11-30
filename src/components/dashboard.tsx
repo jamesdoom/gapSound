@@ -644,12 +644,22 @@ export function Dashboard() {
           {studyMinutes} / {goal} min
         </strong>
       </div>
-      <progress
+      <div
+        className="study-progress"
+        role="progressbar"
         aria-label="Completed study minutes toward weekly goal"
         aria-valuetext={`${studyMinutes} of ${goal} minutes`}
-        value={studyMinutes}
-        max={goal}
-      />
+        aria-valuemin={0}
+        aria-valuenow={Math.min(goal, Math.max(0, studyMinutes))}
+        aria-valuemax={goal}
+      >
+        <span
+          aria-hidden="true"
+          style={{
+            width: `${Math.min(100, Math.max(0, (studyMinutes / goal) * 100))}%`,
+          }}
+        />
+      </div>
       <p className="small muted">
         Completed time overlapping the last seven days. Weekly goal:{" "}
         {data?.settings?.weeklyHours ?? 15} hours.

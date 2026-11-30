@@ -61,3 +61,7 @@ Record browser/Windows/screen-reader versions, viewport/DPI, chosen contrast the
 5. With a native Windows contrast theme, check active/current navigation, focused/disabled buttons, links, input borders, checkbox state and progress in light and dark variants. Restore the prior theme afterward.
 
 No credentials, privileged installation, public deployment or security relaxation is required. Record any actual barrier instead of marking an unchecked item passed. Backup/restore and final release security review remain separate tasks.
+
+## Native progress correction — November 30
+
+Native Desert exposed a missing fill that earlier emulation did not reproduce. The final named ARIA progressbar has explicit min/now/max and minutes value text, with a clamped proportional aria-hidden fill. Canvas/CanvasText styling remains subject to automatic forced-color adjustment. Native Desert/Night sky, normal palette and final 200%/400% views were checked; None/100% were restored. Browser regressions assert accessible value, painted geometry and distinct fill/track colors across profiles. Representative visual N02 is complete; actual speech of the changed progressbar remains N01 work. See the detailed native record for scope and failed prototypes.

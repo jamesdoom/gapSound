@@ -1,5 +1,11 @@
 # Changelog
 
+## Native progress visibility — 2026-11-30
+
+- Fixed the progress fill disappearing under the native Desert theme with a system-color visual bar and explicit ARIA progress values.
+- Verified the final half-fill in Desert/Night sky and native 200%/400%; restored None and 100% zoom.
+- Completed representative native visual acceptance while leaving listening checks deferred.
+
 ## Training action reflow — 2026-11-30
 
 - Kept the short Add label on one line by sizing the training input and button independently, with wrapping at narrow widths.
