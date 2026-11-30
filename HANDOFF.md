@@ -2,9 +2,17 @@
 
 ## Status
 
-Phase 1 remains in progress. Latest update: expanded-content accessibility regressions now cover long forms/details, nonzero progress and objective focus transitions; panel containment and system-color styles were corrected. See docs/ACCESSIBILITY.md. Feed coordination and persisted retry jitter remain in docs/FEED_COORDINATION.md. JSON body deadline and rejected-connection safeguards remain in docs/REQUEST_BODY_LIMITS.md. The ESLint 10 upgrade and documented upstream peer-range warnings remain in docs/TOOLING.md. Prior native accessibility fixes address narrow reflow, objective focus and contrast-mode progress. See docs/NATIVE_ACCESSIBILITY_2026-11-30.md for actual evidence and remaining manual checks. GS-007 configurable objective plans remain complete. Remaining acceptance gates are broader publisher reuse permissions (GS-003), native screen-reader/zoom/contrast-theme signoff (GS-002), upstream lint-plugin peer metadata and final release reconciliation (GS-008). No Phase 2 work is authorized.
+Phase 1 remains in progress. Latest update: a requirement-by-requirement local-MVP acceptance checklist is in docs/PHASE_1_ACCEPTANCE.md. The functional minimum is implemented; remaining native N01/N02 checks, explicit D01/D02 limitation/publisher-material decisions and final hosted-CI/completion review remain open. Public hosting/republication work is separately outside scope, not a silently added MVP feature. No waiver or Phase 2 approval has been inferred.
 
 The app remains local-first, single-user and bound to 127.0.0.1:3000. The existing protected Vercel deployment remains unsupported for application use until storage/access architecture is adapted. No hosting settings, paid services, AI providers or authentication changed. Git pushes may trigger the user's existing protected build integration.
+
+## Acceptance reconciliation — November 30
+
+Mapped all 17 minimum Phase 1 roadmap bullets to code/tests/evidence, distinguished them from module wishlists and later phases, and retained the user-requested native/backup/security acceptance work. Updated TASKS/ROADMAP/release record and stale architecture descriptions of process-local refresh, missing pagination/retention/export and old scheduling. No runtime code, schema, settings, private records or live feed ingestion changed. Native checks remain unverified where recorded; Narrator is still off.
+
+Source-policy recheck keeps D02 open for current retained briefing material, rather than treating every rights question as public-only. D01 requires a real decision on the tested lint peer-metadata mismatch; it is not automatically waived. Broader public/commercial rights and hosting architecture remain separate restrictions. The authoritative checklist gives concrete completion conditions; no existing unmet requirement was marked complete.
+
+Application evidence is bound to 157c0dc6a36d77f829d31f2216c199ed9494712a: 186 local unit/component tests, 83 browser/HTTP cases, typecheck, strict lint, build and secret scanning passed in the preceding update. This documentation-only reconciliation reuses that evidence honestly. Hosted Quality checks run 46469282468 passed for that exact application commit: verify job 142026444721, zero annotations, all verification steps successful (failure-artifact upload skipped). The post-push documentation revision CI result will be reported separately without a self-referential evidence commit. Documentation format and 33 relative-link checks passed. A current redacted scan passed for all 29 available commits and 155 non-ignored files. No local application test rerun is claimed for this documentation-only change; the unchanged application revision and its hosted CI provide that evidence.
 
 ## Expanded accessibility update — November 30
 
@@ -140,14 +148,14 @@ New version-2 briefings capture up to 100 unfinished due/overdue reviews plus th
 
 ## Remaining limitations and next actions
 
-- GS-007 configurable objective plans and notebook/training workflows are implemented; proceed with broader publisher reuse permissions, native accessibility signoff and upstream lint-plugin compatibility metadata before final release acceptance.
-- Full reviewed CVE/CISA notice packaging is implemented. Resolve the remaining broader publisher reuse permissions in docs/SOURCE_POLICIES.md before claiming GS-003 complete or distributing publisher data.
-- Finish the unchecked native cases in docs/NATIVE_ACCESSIBILITY_2026-11-30.md. Limited native evidence is now recorded; GS-002 remains open. Keep Narrator off unless the user requests otherwise.
-- Backup/restore, secret scanning and dependency/security review are implemented; retain their repeatable commands and resolve the remaining GS-002/003 gates before final release acceptance.
-- Follow upstream lint-plugin peer metadata after the verified ESLint 10 upgrade; npm ci currently succeeds with documented peer warnings.
-- Automated and visual-emulation checks do not certify WCAG conformance; native manual signoff remains separate.
-- Feed coordination/jitter is implemented for updated processes sharing one database; lease clock/suspension limitations are in docs/FEED_COORDINATION.md. CVE lookups remain separate and have no background queue.
-- Private study text may appear in retained briefing snapshots and backups. No encryption at rest, undo or secure erasure is provided. Recovery of already completed sessions is not supported.
+Use docs/PHASE_1_ACCEPTANCE.md as the current acceptance source of truth:
+
+- N01/N02: remaining actual speech and expanded native zoom/theme/progress observations. Narrator stays off unless the user explicitly asks to use it again.
+- D01: resolve or explicitly accept/track the tested lint-plugin peer metadata limitation.
+- D02: resolve the policy for retained publisher material in the current private briefing workflow; no license grant or outreach is inferred.
+- A01: confirm final hosted CI and completion review after the above are resolved/scoped. No Phase 2 work is authorized.
+- Public/commercial redistribution, hosted/multi-user architecture and packaging rights stay separately restricted outside this release scope.
+- Security residuals (unencrypted data/backups, inline bootstrap CSP, pre-route socket/header deadlines, rate/concurrency limits, lease suspension/clock limits) remain documented in SECURITY.md.
 
 ## Run and verify
 

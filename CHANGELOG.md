@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 1 acceptance reconciliation — 2026-11-30
+
+- Mapped the functional MVP roadmap to implementation and executed evidence in a single acceptance checklist.
+- Separated outstanding native checks and explicit limitation decisions from public-release/later-phase restrictions without granting waivers.
+- Rechecked current publisher policy scope, refreshed stale architecture/learning notes and tied hosted CI evidence to the reviewed application revision.
+
 ## Expanded accessibility coverage — 2026-11-30
 
 - Added desktop/tablet/narrow checks for long drafts, expanded CVE/notices/recovery and nonzero progress, retaining default axe rules.

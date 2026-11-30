@@ -22,13 +22,13 @@ Sources own articles by foreign key; article URLs are unique and hashes stable. 
 - Modular monolith, single-user, local-only. No public deployment or authentication yet.
 - libSQL local SQLite driver avoids native compiler setup on Windows. Drizzle keeps persistence typed; migrations deliberately remain plain reviewed SQL.
 - Initial feed category assignment uses explicit keywords, not unsupported AI claims. No fabricated CVSS/EPSS data.
-- Ingestion concurrency is one with in-process refresh deduplication and per-source persistent 15-minute attempt cooldown. Browser interval is configurable. No unbounded retry loop.
+- Updated processes sharing one database coordinate ingestion with an expiring, fenced SQLite lease; persistent floors are 60 minutes for SANS and 15 minutes for other feeds. Browser interval is configurable. No unbounded retry loop.
 - Tailwind pipeline is available; centralized CSS tokens define the initial design. Heavy table/chart/UI packages are deferred until justified.
 - AI architecture is reserved for Phase 2; no paid requests or unused provider abstractions are introduced now.
 
 ## Known tradeoffs
 
-The first workspace fetch returns several bounded datasets together. Separate routes and pagination should follow as usage grows. Each source import now commits its content and successful-refresh timestamp in one transaction. Refresh coordination is process-local; run one server. Data retention, full export and source policy checks need further work. No automatic source fetching happens during production builds.
+The workspace fetch still combines bounded datasets; article/CVE/notebook reads now paginate and dedicated routes handle other workflows. Source imports and success metadata commit together. Migration 0011 coordinates updated processes sharing one database, with expiry/clock limitations documented in docs/FEED_COORDINATION.md. Confirmed metadata retention, bounded notebook exports and whole-workspace backup/restore are implemented. Publisher-use decisions remain open in docs/PHASE_1_ACCEPTANCE.md. Builds do not fetch sources.
 
 Outbound feed requests use native HTTPS with a custom socket lookup. Every resolved address must be public; the socket receives a validated address without a second DNS lookup. New connections do not reuse pooled sockets. TLS verifies the configured hostname. No redirects or compressed responses are accepted; a total 15-second deadline covers DNS, TLS and response streaming. This transport intentionally does not use an outbound proxy or the framework fetch cache.
 
@@ -42,7 +42,7 @@ Settings uses a dedicated same-origin POST endpoint for preview and confirmed cl
 
 ## Article browsing
 
-The workspace delegates article queries to src/services/intelligence.ts. A shared Zod query schema validates dates and page bounds; SQL remains parameterized. Matching counts and 25-row pages are read together in a transaction. Results use descending publication date and ID, with unknown dates last when unfiltered. Inclusive UTC bounds are applied to publication time only. Pages beyond the remaining result set clamp to its last page. Pagination affects article browsing only; CVE/notes retain their current 100-row bounds. Offset paging is capped at 10,000 pages; large datasets and concurrent ingestion would benefit from keyset pagination later.
+The workspace delegates article queries to src/services/intelligence.ts. A shared Zod query schema validates dates and page bounds; SQL remains parameterized. Matching counts and 25-row pages are read together in a transaction. Results use descending publication date and ID, with unknown dates last when unfiltered. Inclusive UTC bounds are applied to publication time only. Pages beyond the remaining result set clamp to its last page. CVE research and notebook browsing now have their own paginated services; notebook exports have separate count/byte limits. Offset paging is capped at 10,000 pages; large datasets and concurrent ingestion would benefit from keyset pagination later.
 
 ## CVE mentions and watchlists
 
@@ -57,3 +57,7 @@ Pure normalization lives in src/services/feed-normalization.ts, separately from 
 ## Persistent daily briefings
 
 A dedicated local API generates or archives validated versioned snapshots, and GET only reads current/history records. Migration 0005 enforces one active snapshot per calendar day. Generation takes a bounded seven-day metadata view, applies explicit watchlist/bookmark relevance, captures source freshness and recorded learning objectives, archives the prior active version and inserts its replacement atomically. Snapshot references are copied rather than joined back to mutable articles, preserving history through refresh and retention. History is paginated. The browser component loads independently of workspace filters and rolls over with the local calendar day. See docs/DAILY_BRIEFINGS.md for selection rules and limitations.
+
+## Acceptance and current boundaries
+
+The current traceability record is docs/PHASE_1_ACCEPTANCE.md. Reviewed schema migrations are current through 0011. Network work remains outside database transactions; result writes are owner-fenced. Feed failures add persisted 0–10% delay within the 24-hour local cap, with longer Retry-After winning. JSON reads have a 32 KiB streamed limit and five-second total deadline/abort handling; rejected body connections close on the supported local HTTP/1.1 server. Remaining native verification and decision items are not inferred complete from architecture or automated tests.

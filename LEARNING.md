@@ -1,3 +1,5 @@
+> Historical exercises below describe their implementation at the time. Current controls and residual risks are in SECURITY.md, ARCHITECTURE.md and HANDOFF.md; older “not implemented yet” notes are not current acceptance findings.
+
 # Security learning notes
 
 ## Preserve the evidence behind a daily briefing
@@ -105,3 +107,25 @@ Implemented in `src/lib/security.ts` and `src/app/api/workspace/route.ts`. A mal
 `migrations/0001_foundation.sql` makes article URLs unique and permits only one active session. The API uses parameterized Drizzle operations. `tests/database.test.ts` verifies migration setup, active-session uniqueness, preservation of bookmark state on content updates, and setting constraints. This protects data integrity independently of whether a button is disabled in the browser.
 
 **Question:** Why should a database enforce one active session even if the UI prevents double clicks?
+
+## Acceptance evidence is not feature code — November 30, 2026
+
+The checklist in docs/PHASE_1_ACCEPTANCE.md separates implemented functionality, executed verification, unresolved decisions and work outside the approved release scope. A green test cannot prove actual spoken announcements, grant a publisher license or approve a public deployment. An explicitly documented limitation is also different from a user-approved exception. Review the F/V/N/D rows and the exact Git revision attached to evidence.
+
+**Question:** Why does a successful synthetic browser test fail to prove a screen reader actually spoke an error message?
+
+## Bounding the entire JSON read
+
+src/lib/security.ts now combines the 32 KiB byte cap with a five-second total deadline and request-abort handling. Slow trickled chunks cannot reset the deadline. Cleanup does not await an uncooperative stream cancellation; rejected-body responses close their HTTP/1.1 connection. tests/request-body.test.ts and e2e/request-body.spec.ts check stalled/cancelled uploads, preserved data and a subsequent valid mutation. Pre-route header/socket deadlines and concurrency/rate limits remain distinct protections.
+
+**Question:** How could awaiting cancellation in finally undo an otherwise correct read timeout?
+
+**Independent exercise:** In a separate pure test fixture, compare a total deadline with a timeout that restarts after every chunk.
+
+## Ownership fencing after interruption
+
+src/services/feed-coordination.ts atomically claims an expiring SQLite owner token. src/services/feeds.ts verifies ownership within source/result transactions and conditionally releases only its own token. tests/feed-coordination.test.ts kills a test-owned process and checks recovery/cooldowns; late-result tests prove a former worker cannot overwrite a successor. Jitter only lengthens feed backoff. Already-sent requests, arbitrary suspension/clock changes and old unupdated processes remain limitations.
+
+**Question:** Why does an expiring lease need an owner check at commit time and again at release time?
+
+**Independent exercise:** Reproduce the stale-release race with two fake owners, then make release a conditional database update.

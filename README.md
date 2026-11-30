@@ -2,7 +2,7 @@
 
 **Know the threat. Protect the gap.**
 
-A local cybersecurity intelligence and training workspace. The name reflects defensive discipline: understand threats, account for responsibilities and close vulnerabilities. This is an initial Phase 1 implementation, with remaining acceptance criteria tracked in TASKS.md.
+A local cybersecurity intelligence and training workspace. The name reflects defensive discipline: understand threats, account for responsibilities and close vulnerabilities. This is an initial Phase 1 implementation, with remaining acceptance criteria tracked in [the Phase 1 checklist](docs/PHASE_1_ACCEPTANCE.md) and TASKS.md.
 
 ## Available now
 

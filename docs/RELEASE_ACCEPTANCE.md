@@ -1,6 +1,8 @@
-# Phase 1 release acceptance — November 25, 2026
+# Phase 1 release acceptance — November 30, 2026
 
-This is a local development acceptance record, not approval for public deployment or redistribution. Phase 1 remains incomplete: broader publisher reuse permissions and native screen-reader/zoom/contrast-theme signoff remain open. Full reviewed CVE/CISA notice packaging was added in migration 0010; see PUBLISHER_NOTICES.md. Configurable objective plans were completed in the subsequent migration-0009 update; see HANDOFF.md for current checks. See TASKS.md and docs/SOURCE_POLICIES.md.
+**Acceptance remains open.** The authoritative current [Phase 1 checklist](PHASE_1_ACCEPTANCE.md) maps the roadmap to implementation/evidence and separates remaining native checks, explicit limitation decisions and public-release restrictions. The functional MVP is implemented; no unverified check or waiver has been marked complete.
+
+The sections below retain recovery procedures and dated engineering evidence. Older dependency counts/results describe the November 25 baseline; current tooling is in TOOLING.md and current verification is in HANDOFF.md. This record does not approve public hosting or redistribution.
 
 ## Backup and recovery
 
@@ -41,7 +43,7 @@ Downloads official Gitleaks 8.30.1 for Windows/Linux x64, checks a hard-coded re
 
 Local history and workspace scans passed with no findings. A generated high-entropy synthetic credential was detected in an isolated negative-control file, and its value was absent from captured output. An initial repeated-character probe was below scanner entropy criteria; it was replaced with the high-entropy probe. Pattern scanners do not prove absence of every secret.
 
-## Dependency review
+## Dependency review — November 25 baseline
 
 Top-level dependencies are pinned to the exact versions already resolved in the lockfile; no package versions were upgraded. Of 682 lockfile package entries, 676 have registry.npmjs.org resolution URLs and integrity metadata. The other six are explicitly bundled within the integrity-pinned optional Tailwind oxide WASI archive; they have no separate download. Platform-specific optional packages account for the difference from the 558 packages reported by the Windows install audit. The two lockfile install-script declarations are esbuild 0.28.2 (platform binary setup) and optional macOS fsevents 2.3.3; isolated installation used `npm ci --ignore-scripts`. Build/tests subsequently exercise the installed Windows toolchain. CI retains ordinary `npm ci` for cross-platform package setup.
 
