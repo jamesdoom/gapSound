@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 2 local/mocked acceptance review — 2026-12-01
+
+- Reconciled implemented features, verification and remaining live-AI gates without claiming full Phase 2 completion.
+- Recorded representative user-operated native checks and restoration, with explicit attribution and sampling limits.
+- Extended restart/backup/restored-app coverage to confirmed saved-analysis ATT&CK mappings.
+- Added the December 2 continuation roadmap; no runtime, schema, dependency or personal-data change.
+
 ## Optional briefing analysis local/mocked slice — 2026-12-01
 
 - Added explicit saved-snapshot previews and temporary non-AI defensive/study checklists, independent of deterministic generation/history.

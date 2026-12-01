@@ -283,6 +283,33 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     const threatBefore = await (
       await context.request.get("/api/threatlens?id=" + threatSaved.id)
     ).json();
+    const analysisTargetUrl =
+      "/api/attack?targetKind=analysis&targetId=" + threatSaved.id;
+    const analysisContext = await (
+      await context.request.get(analysisTargetUrl)
+    ).json();
+    expect(
+      (
+        await context.request.post("/api/attack", {
+          headers: { Origin: baseURL },
+          data: {
+            action: "link",
+            targetKind: "analysis",
+            targetId: threatSaved.id,
+            attackId: "T1059.001",
+            sourceToken: analysisContext.sourceToken,
+            revision: 0,
+            assessment: "hypothesis",
+            rationale: "Synthetic saved-analysis restart reference",
+            confirmed: true,
+          },
+        })
+      ).ok(),
+    ).toBe(true);
+    const analysisLinksBefore = await (
+      await context.request.get(analysisTargetUrl)
+    ).json();
+    expect(analysisLinksBefore.items).toHaveLength(1);
     const attackTargetUrl =
       "/api/attack?targetKind=cve&targetId=CVE-2099-99999";
     const attackContext = await (
@@ -373,6 +400,9 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         await context.request.get("/api/threatlens?id=" + threatSaved.id)
       ).json(),
     ).toEqual(threatBefore);
+    expect(await (await context.request.get(analysisTargetUrl)).json()).toEqual(
+      analysisLinksBefore,
+    );
     expect(await (await context.request.get("/api/ai")).json()).toEqual(
       aiBefore,
     );
@@ -535,6 +565,9 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         await context.request.get("/api/threatlens?id=" + threatSaved.id)
       ).json(),
     ).toEqual(threatBefore);
+    expect(await (await context.request.get(analysisTargetUrl)).json()).toEqual(
+      analysisLinksBefore,
+    );
     expect(await (await context.request.get(attackTargetUrl)).json()).toEqual(
       attackBefore,
     );

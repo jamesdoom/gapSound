@@ -6,6 +6,8 @@ A local cybersecurity intelligence and training workspace. The name reflects def
 
 ## Available now
 
+Phase 2's local/mocked acceptance review and representative user-operated native checks are recorded in [the acceptance matrix](docs/PHASE_2_ACCEPTANCE.md). Full Phase 2 remains open for live-AI work; see [the next-session roadmap](docs/NEXT_SESSION_ROADMAP.md).
+
 - Saved briefings include an optional explicit preview and temporary local review checklist. Private study text is opt-in; publisher news is excluded even from legacy analysis projections. The structured AI contract is mock-tested, while live generation remains unavailable. See [optional briefing analysis](docs/BRIEFING_ANALYSIS.md).
 
 - Command Center daily briefings are saved snapshots with generation, regeneration, archiving and history. New briefings include KEV additions, source freshness, recorded objectives and rule-based learning/review prompts. Publisher news is excluded from new snapshots pending reuse permission; existing history remains readable. Article filters do not change saved content. See [daily briefing behavior and limits](docs/DAILY_BRIEFINGS.md). No AI key is required.

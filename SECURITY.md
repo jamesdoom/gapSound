@@ -1,5 +1,7 @@
 # Security policy and threat model
 
+Update 8 reconciles the implemented Phase 2 local/mocked boundaries and tests in docs/PHASE_2_ACCEPTANCE.md. Representative native checks were user-operated and user-reported after the browser URL-verification stop; no broader native or real-model verification is inferred. Live provider, spending, outbound scope and result acceptance remain open. This review introduces no runtime or trust-boundary change.
+
 Optional briefing analysis (GS-207) is a read-only allowlisted projection of one existing snapshot. Publisher news/notices and unrelated feed metadata are excluded, including from legacy snapshots; private study text requires explicit selection. Strict actions, SQL/read/projection bounds, source hashes and selected-evidence references prevent client overrides and stale inputs. Temporary local checklists and mocked outputs remain inert and unpersisted; deterministic snapshots are untouched. The shared runner still refuses live providers. No provider, SDK, credential, network request or migration was introduced. See docs/BRIEFING_ANALYSIS.md.
 
 ## Current retained briefing boundary

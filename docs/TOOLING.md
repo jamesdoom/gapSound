@@ -2,6 +2,8 @@
 
 ## Accepted local-MVP limitation — November 30
 
+Update 8 rechecked official registry metadata December 1: react 7.37.5, import 2.32.0 and jsx-a11y 6.10.2 remain latest and still exclude ESLint 10. The installed tree still reports ELSPROBLEMS; the existing user-approved D01 limitation remains visible. Current npm audit returned zero vulnerabilities. No dependency, override or rule change was made for this acceptance review.
+
 The user explicitly accepted D01 if no compatible update exists. A fresh official npm registry check still returned react 7.37.5, import 2.32.0 and jsx-a11y 6.10.2 with peer ranges excluding ESLint 10. The tested Next integration is therefore accepted for this local MVP, with warnings and ELSPROBLEMS disclosed and upstream support tracked. No dependency override or disabled rule was added. This acceptance does not make the peer tree clean.
 
 ESLint is pinned to 10.16.0, replacing unsupported 9.39.5. The existing eslint-config-next 16.4.6 and all runtime dependencies retain their versions. The flat configuration, enabled rules and private/generated-file ignores are unchanged. npm run lint now uses --max-warnings=0 so warnings fail both local and CI lint checks.
