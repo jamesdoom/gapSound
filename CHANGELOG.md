@@ -1,5 +1,11 @@
 # Changelog
 
+## Optional AI service foundation — 2026-12-01
+
+- Added a server-side provider contract, versioned prompts, strict structured output, total deadlines, cancellation and bounded retries; live execution remains disabled.
+- Added fixed zero-network mock diagnostics and revision-checked limits in Settings, with atomic persisted usage reservations and conservative recovery/fencing.
+- Added metadata-only migration 0016 and synthetic service/UI/browser/restart coverage; no prompts, research text, generated outputs or credentials are retained.
+
 ## MITRE ATT&CK® reference catalog — 2026-12-01
 
 - Added explicit checksum-verified Enterprise 20.1 import, a dedicated local catalog, safe original links, filters, paging, provenance and inactive-state handling.

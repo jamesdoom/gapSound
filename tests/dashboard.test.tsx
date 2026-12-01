@@ -9,6 +9,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { Dashboard } from "../src/components/dashboard";
+import { demonstrationAiStatus } from "./fixtures/ai";
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
@@ -34,6 +35,11 @@ it("keeps cleanup results when preferences finish loading during a request", asy
   });
   let reads = 0;
   const fetcher = vi.fn((url: string, options?: RequestInit) => {
+    if (url === "/api/ai")
+      return Promise.resolve({
+        ok: true,
+        json: async () => demonstrationAiStatus,
+      });
     if (url.startsWith("/api/workspace"))
       return ++reads === 1
         ? initial

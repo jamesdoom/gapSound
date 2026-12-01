@@ -30,3 +30,7 @@ CVE research (November 25, 2026): the official CVE Services public GET /cve/{id}
 ## MITRE ATT&CK® — December 1, 2026
 
 Explicit Enterprise 20.1 import is implemented with a fixed official commit and SHA-256, 60-second/64 MiB bounds, persisted 24-hour attempt floor/longer backoff, lease fencing and atomic preservation on failure. No TAXII, automatic refresh or live AI integration is used. See [catalog review and local research mappings](ATTACK_CATALOG.md).
+
+## Optional AI foundation — December 1, 2026
+
+The central contract, prompt/schema validation, bounded retry/timeout/cancellation, policy/accounting and mock diagnostic are implemented. Live providers/models remain disabled and no provider SDK, key or paid request was added. Provider/model, spending and outbound data scope remain separate decisions before live work. See [foundation and activation gate](AI_FOUNDATION.md).

@@ -7,6 +7,7 @@ import { ReviewPanel } from "./review-panel";
 import { ObjectivePanel } from "./objective-panel";
 import { CvePanel } from "./cve-panel";
 import { AttackPanel } from "./attack-panel";
+import { AiPanel } from "./ai-panel";
 import { CveMonitorPanel } from "./cve-monitor-panel";
 import { NotebookPanel } from "./notebook-panel";
 import { BriefingPanel } from "./briefing-panel";
@@ -955,6 +956,7 @@ export function Dashboard() {
           {page === "Settings" && (
             <section className="panel settings-panel">
               <h2>Workspace preferences</h2>
+              <AiPanel />
               <form
                 key={`${data?.settings?.weeklyHours}-${data?.settings?.refreshMinutes}`}
                 className="stack"

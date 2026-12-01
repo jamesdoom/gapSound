@@ -77,3 +77,7 @@ A pure versioned policy separates CVSS severity, KEV exploitation evidence, usab
 ## MITRE ATT&CK® catalog (Phase 2 update 4)
 
 A dedicated local catalog uses fixed checksum-verified Enterprise 20.1 STIX ingestion, versioned bounded projections and separate persisted import coordination. Explicit confirmed CVE/notebook mappings retain release, rationale, assessment state, source token and revision independently of source records. Read-only catalog and mapping APIs retain notices; native safe links are generated from validated IDs. Catalog and mappings survive full database backups/restores. See docs/ATTACK_CATALOG.md.
+
+## Optional AI foundation (Phase 2 update 5)
+
+A server-only provider/model contract and versioned prompt/output boundary centralize AI execution. The production resolver returns unavailable; the fixed synthetic diagnostic injects the only executable local mock. A persisted policy, daily UTC usage and global owner lease reserve worst-case attempt units atomically, reconcile known/uncertain usage and fence late completions. Request-independent timeout/cancellation bounds waiting without trusting adapter cooperation. Settings preserve policy drafts and expose honest disabled/simulated states. Only accounting/configuration metadata persists, with no prompt/output cache. See docs/AI_FOUNDATION.md.

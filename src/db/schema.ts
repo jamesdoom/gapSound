@@ -266,3 +266,33 @@ export const attackLinks = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.targetKind, t.targetId, t.attackId] })],
 );
+
+export const aiPolicy = sqliteTable("ai_policy", {
+  id: text("id").primaryKey(),
+  revision: integer("revision").notNull().default(0),
+  maxInputTokens: integer("max_input_tokens").notNull().default(4096),
+  maxOutputTokens: integer("max_output_tokens").notNull().default(1024),
+  timeoutMs: integer("timeout_ms").notNull().default(5000),
+  maxAttempts: integer("max_attempts").notNull().default(1),
+  dailyTokens: integer("daily_tokens").notNull().default(50000),
+  dailyRequests: integer("daily_requests").notNull().default(20),
+  updatedAt: text("updated_at"),
+});
+export const aiUsage = sqliteTable("ai_usage", {
+  day: text("day").primaryKey(),
+  requests: integer("requests").notNull().default(0),
+  attempts: integer("attempts").notNull().default(0),
+  chargedTokens: integer("charged_tokens").notNull().default(0),
+  reservedTokens: integer("reserved_tokens").notNull().default(0),
+  inputTokens: integer("input_tokens").notNull().default(0),
+  outputTokens: integer("output_tokens").notNull().default(0),
+  succeeded: integer("succeeded").notNull().default(0),
+  failed: integer("failed").notNull().default(0),
+});
+export const aiRunState = sqliteTable("ai_run_state", {
+  id: text("id").primaryKey(),
+  owner: text("owner"),
+  expiresAt: text("expires_at"),
+  day: text("day"),
+  reservedTokens: integer("reserved_tokens").notNull().default(0),
+});

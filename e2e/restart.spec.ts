@@ -226,6 +226,26 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     );
     expect(assessmentResponse.ok()).toBe(true);
     const assessmentBefore = await assessmentResponse.json();
+    const initialAi = await (await context.request.get("/api/ai")).json();
+    expect(
+      (
+        await context.request.post("/api/ai", {
+          headers: { Origin: baseURL },
+          data: { action: "policy", ...initialAi.policy, dailyTokens: 42000 },
+        })
+      ).ok(),
+    ).toBe(true);
+    expect(
+      (
+        await (
+          await context.request.post("/api/ai", {
+            headers: { Origin: baseURL },
+            data: { action: "self-test" },
+          })
+        ).json()
+      ).status,
+    ).toBe("ok");
+    const aiBefore = await (await context.request.get("/api/ai")).json();
     const attackTargetUrl =
       "/api/attack?targetKind=cve&targetId=CVE-2099-99999";
     const attackContext = await (
@@ -288,6 +308,9 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       .toBe(true);
     const secondPid = await start();
     expect(secondPid).not.toBe(firstPid);
+    expect(await (await context.request.get("/api/ai")).json()).toEqual(
+      aiBefore,
+    );
     const epssAfterRestart = await (
       await context.request.get("/api/cves?q=CVE-2099-99999")
     ).json();
@@ -429,6 +452,9 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     const epssRestored = await (
       await context.request.get("/api/cves?q=CVE-2099-99999")
     ).json();
+    expect(await (await context.request.get("/api/ai")).json()).toEqual(
+      aiBefore,
+    );
     expect(epssRestored.items[0].epss).toEqual(epssAfterRestart.items[0].epss);
     expect(epssRestored.items[0].context).toEqual(assessmentBefore);
     expect(await (await context.request.get(attackTargetUrl)).json()).toEqual(
