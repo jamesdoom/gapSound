@@ -26,3 +26,7 @@ HTTP 429/503 now preserve Retry-After and persist the next eligible fetch time. 
 Normalization verification (November 25, 2026): hardened read-only requests returned source shapes matching the synthetic fixtures. The completed normalizer accepted 10 SANS entries (4 summaries), 10 Krebs entries (10 summaries), and 15 BleepingComputer entries (15 summaries), with all 35 publication timestamps valid. No database writes were performed. WordPress full-content fields were intentionally ignored. See FEED_NORMALIZATION.md; source terms/rate-policy review remains open.
 
 CVE research (November 25, 2026): the official CVE Services public GET /cve/{id} contract, CVE 5.x format and CNA/ADP containers were reviewed. The app constructs only https://cveawg.mitre.org/api/cve/{validated-ID}. A bounded read-only production-transport request for CVE-2021-44228 parsed successfully without database writes. Manual lookups use a 24-hour cache, 15-minute per-ID attempt cooldown, global lease and persisted failure/Retry-After backoff; there is no automatic CVE polling. These are application limits, not asserted provider quotas. Full terms/rate-policy release review remains open; see CVE_RESEARCH.md.
+
+## MITRE ATT&CK® — December 1, 2026
+
+Explicit Enterprise 20.1 import is implemented with a fixed official commit and SHA-256, 60-second/64 MiB bounds, persisted 24-hour attempt floor/longer backoff, lease fencing and atomic preservation on failure. No TAXII, automatic refresh or live AI integration is used. See [catalog review and local research mappings](ATTACK_CATALOG.md).

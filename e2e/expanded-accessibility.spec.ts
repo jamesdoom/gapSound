@@ -217,11 +217,15 @@ for (const width of [1280, 640, 320, 240])
             await expect(
               article.getByRole("link", { name: reference }),
             ).toBeVisible();
-            const notice = page.locator(".publisher-notices summary").first();
+            const notices = page.getByRole("region", {
+              name: "Publisher attribution and license notices",
+              exact: true,
+            });
+            const notice = notices.locator("summary").first();
             await notice.focus();
             await notice.press("Enter");
             await expect(
-              page.locator(".publisher-notices details[open]").first(),
+              notices.locator("details[open]").first(),
             ).toBeVisible();
           }
           await testInfo.attach("palette.json", {

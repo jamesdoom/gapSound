@@ -50,3 +50,7 @@ A future public-use license is not an extra feature requirement for the approved
 ## FIRST EPSS — December 1, 2026
 
 A separate on-demand endpoint is now integrated for stored identifiers, with a dated FIRST notice, fixed URL construction, conservative cache/lease/backoff and no bulk synchronization. See [EPSS source contract review](EPSS.md) for the authoritative links, implementation policy and interpretation. This does not change publisher-news retention or authorize public hosting.
+
+## MITRE ATT&CK® review — December 1, 2026
+
+Reviewed the official STIX 2.1 repository/index, Enterprise 20.1 release, terms, full pinned license and branding guidance. The catalog preserves copyright/license/disclaimers in packaged/stored notices and backups, with canonical source links and explicit version/provenance. No numeric MITRE download rate is asserted; the app chooses a 24-hour explicit-attempt floor and honors longer Retry-After. Public hosting and other publisher policies remain unchanged. See [exact source, digest, rights and ingestion bounds](ATTACK_CATALOG.md).

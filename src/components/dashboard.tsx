@@ -6,6 +6,7 @@ import { WatchlistPanel } from "./watchlist-panel";
 import { ReviewPanel } from "./review-panel";
 import { ObjectivePanel } from "./objective-panel";
 import { CvePanel } from "./cve-panel";
+import { AttackPanel } from "./attack-panel";
 import { CveMonitorPanel } from "./cve-monitor-panel";
 import { NotebookPanel } from "./notebook-panel";
 import { BriefingPanel } from "./briefing-panel";
@@ -37,6 +38,7 @@ const nav = [
   { title: "Command Center", icon: LayoutDashboard },
   { title: "Threat Intelligence", icon: Radio },
   { title: "CVE Watchtower", icon: ShieldAlert },
+  { title: "MITRE ATT&CK®", icon: Shield },
   { title: "Daily Training", icon: Target },
   { title: "Research Notebook", icon: FileText },
   { title: "Settings", icon: Settings },
@@ -775,11 +777,13 @@ export function Dashboard() {
                     ? "Signals that matter. Context you can act on."
                     : page === "CVE Watchtower"
                       ? "Authoritative records, severity and exploitation evidence."
-                      : page === "Daily Training"
-                        ? "Small, deliberate steps. Stronger defenses."
-                        : page === "Research Notebook"
-                          ? "Turn your investigations into lasting knowledge."
-                          : "Make this workspace your own."}
+                      : page === "MITRE ATT&CK®"
+                        ? "Versioned references for adversary tactics and techniques."
+                        : page === "Daily Training"
+                          ? "Small, deliberate steps. Stronger defenses."
+                          : page === "Research Notebook"
+                            ? "Turn your investigations into lasting knowledge."
+                            : "Make this workspace your own."}
               </p>
             </div>
             <div className="heading-actions">
@@ -947,6 +951,7 @@ export function Dashboard() {
             </div>
           )}
           {page === "Research Notebook" && <NotebookPanel query={query} />}
+          {page === "MITRE ATT&CK®" && <AttackPanel />}
           {page === "Settings" && (
             <section className="panel settings-panel">
               <h2>Workspace preferences</h2>

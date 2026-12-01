@@ -3,6 +3,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { listNotes, exportNotes } from "@/services/notebook";
 import { splitTags } from "@/lib/notebook";
 import { SafeMarkdown } from "./safe-markdown";
+import { AttackLinks } from "./attack-links";
 type Data = Awaited<ReturnType<typeof listNotes>>;
 type Note = Data["items"][number];
 function download(name: string, content: string, type: string) {
@@ -307,6 +308,7 @@ export const NotebookPanel = memo(function NotebookPanel({
               ))}
             </div>
             <h3>{note.title}</h3>
+            <AttackLinks targetKind="note" targetId={note.id} />
             <SafeMarkdown body={note.body} />
             <div className="article-footer">
               <span>

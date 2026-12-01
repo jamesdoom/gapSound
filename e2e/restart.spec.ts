@@ -226,6 +226,32 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     );
     expect(assessmentResponse.ok()).toBe(true);
     const assessmentBefore = await assessmentResponse.json();
+    const attackTargetUrl =
+      "/api/attack?targetKind=cve&targetId=CVE-2099-99999";
+    const attackContext = await (
+      await context.request.get(attackTargetUrl)
+    ).json();
+    expect(
+      (
+        await context.request.post("/api/attack", {
+          headers: { Origin: baseURL },
+          data: {
+            action: "link",
+            targetKind: "cve",
+            targetId: "CVE-2099-99999",
+            attackId: "T1059.001",
+            sourceToken: attackContext.sourceToken,
+            revision: 0,
+            assessment: "hypothesis",
+            rationale: "Synthetic restart reference",
+            confirmed: true,
+          },
+        })
+      ).ok(),
+    ).toBe(true);
+    const attackBefore = await (
+      await context.request.get(attackTargetUrl)
+    ).json();
     const brief = await context.request.post("/api/briefings", {
       headers: { Origin: baseURL },
       data: { action: "generate", day, timeZone },
@@ -267,6 +293,13 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     ).json();
     expect(epssAfterRestart.items[0].epss.probability).toBe(0.125);
     expect(epssAfterRestart.items[0].context).toEqual(assessmentBefore);
+    expect(await (await context.request.get(attackTargetUrl)).json()).toEqual(
+      attackBefore,
+    );
+    expect(
+      (await (await context.request.get("/api/attack?q=T1059.001")).json())
+        .items[0].name,
+    ).toBe("Synthetic PowerShell reference");
     const epssCached = await context.request.post("/api/epss", {
       headers: { Origin: baseURL },
       data: { action: "lookup", id: "CVE-2099-99999" },
@@ -398,6 +431,13 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     ).json();
     expect(epssRestored.items[0].epss).toEqual(epssAfterRestart.items[0].epss);
     expect(epssRestored.items[0].context).toEqual(assessmentBefore);
+    expect(await (await context.request.get(attackTargetUrl)).json()).toEqual(
+      attackBefore,
+    );
+    expect(
+      (await (await context.request.get("/api/attack?q=T1059.001")).json())
+        .items[0].name,
+    ).toBe("Synthetic PowerShell reference");
     expect(
       await (await context.request.get("/api/monitoring?changes=false")).json(),
     ).toEqual(reviewedMonitor);

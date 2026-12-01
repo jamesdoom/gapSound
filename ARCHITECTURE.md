@@ -73,3 +73,7 @@ Separate EPSS rows join bounded CVE reads without external requests. Explicit sa
 ## Transparent review priorities (Phase 2 update 3)
 
 A pure versioned policy separates CVSS severity, KEV exploitation evidence, usable EPSS, current literal watchlist relevance and optional local exposure/remediation. CVE reads rank all matching records before pagination in a bounded consistent transaction. Shared field/matching helpers keep monitoring semantics aligned without depending on its derived index. Additive assessment rows have revision-fenced updates and remain separate from source records and monitoring receipts. The client keeps drafts across same-card source reloads and focuses the research heading after order-changing saves. See docs/VULNERABILITY_PRIORITY.md.
+
+## MITRE ATT&CK® catalog (Phase 2 update 4)
+
+A dedicated local catalog uses fixed checksum-verified Enterprise 20.1 STIX ingestion, versioned bounded projections and separate persisted import coordination. Explicit confirmed CVE/notebook mappings retain release, rationale, assessment state, source token and revision independently of source records. Read-only catalog and mapping APIs retain notices; native safe links are generated from validated IDs. Catalog and mappings survive full database backups/restores. See docs/ATTACK_CATALOG.md.

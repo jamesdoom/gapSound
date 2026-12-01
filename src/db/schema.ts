@@ -216,3 +216,53 @@ export const vulnerabilityContext = sqliteTable("vulnerability_context", {
   note: text("note").notNull(),
   updatedAt: text("updated_at").notNull(),
 });
+export const attackCatalogState = sqliteTable("attack_catalog_state", {
+  id: text("id").primaryKey(),
+  release: text("release"),
+  sourceUrl: text("source_url"),
+  sha256: text("sha256"),
+  bundleId: text("bundle_id"),
+  modifiedAt: text("modified_at"),
+  importedAt: text("imported_at"),
+  total: integer("total").notNull().default(0),
+  owner: text("owner"),
+  expiresAt: text("expires_at"),
+  lastAttempt: text("last_attempt"),
+  nextAttemptAt: text("next_attempt_at"),
+  consecutiveFailures: integer("consecutive_failures").notNull().default(0),
+  error: text("error"),
+});
+export const attackEntries = sqliteTable("attack_entries", {
+  id: text("id").primaryKey(),
+  stixId: text("stix_id").notNull().unique(),
+  release: text("release").notNull(),
+  kind: text("kind").notNull(),
+  name: text("name").notNull(),
+  description: text("description").notNull(),
+  objectVersion: text("object_version").notNull(),
+  modifiedAt: text("modified_at").notNull(),
+  revoked: integer("revoked", { mode: "boolean" }).notNull(),
+  deprecated: integer("deprecated", { mode: "boolean" }).notNull(),
+  slug: text("slug"),
+  parentId: text("parent_id"),
+  platforms: text("platforms").notNull(),
+  tactics: text("tactics").notNull(),
+  url: text("url").notNull(),
+});
+export const attackLinks = sqliteTable(
+  "attack_links",
+  {
+    targetKind: text("target_kind").notNull(),
+    targetId: text("target_id").notNull(),
+    attackId: text("attack_id")
+      .notNull()
+      .references(() => attackEntries.id),
+    revision: integer("revision").notNull(),
+    assessment: text("assessment").notNull(),
+    rationale: text("rationale").notNull(),
+    sourceToken: text("source_token").notNull(),
+    release: text("release").notNull(),
+    updatedAt: text("updated_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.targetKind, t.targetId, t.attackId] })],
+);

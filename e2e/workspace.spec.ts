@@ -95,8 +95,13 @@ test("notes treat malicious markup as text and remain after reload", async ({
   const payload = '<img src=x onerror="window.__xss=true"> **Evidence**';
   await page.getByLabel("Research note", { exact: true }).fill(payload);
   await page.getByRole("button", { name: "Save note", exact: true }).click();
-  await expect(page.locator(".markdown-body strong")).toHaveText("Evidence");
-  await expect(page.locator("article .markdown-body")).toContainText(
+  const originNote = page.locator("article").filter({
+    has: page.getByRole("heading", { name: "Origin research", exact: true }),
+  });
+  await expect(originNote.locator(".markdown-body strong")).toHaveText(
+    "Evidence",
+  );
+  await expect(originNote.locator(".markdown-body")).toContainText(
     '<img src=x onerror="window.__xss=true">',
   );
   await expect(page.locator("main img")).toHaveCount(0);
@@ -109,7 +114,7 @@ test("notes treat malicious markup as text and remain after reload", async ({
     page.getByRole("heading", { name: "Origin research", exact: true }),
   ).toBeVisible();
   const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Export Markdown" }).click();
+  await originNote.getByRole("button", { name: "Export Markdown" }).click();
   expect((await download).suggestedFilename()).toMatch(/\.md$/);
 });
 test("settings persist and mobile navigation fits the viewport", async ({

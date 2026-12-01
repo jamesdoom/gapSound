@@ -44,6 +44,13 @@
       "attribution": "Copyright © 2015–2026 by Forum of Incident Response and Security Teams, Inc. All Rights Reserved. FIRST® is a registered trademark of FIRST.",
       "termsUrl": "https://www.first.org/about/policies/terms",
       "text": "EPSS data supplied by FIRST (https://www.first.org/epss/). Reviewed December 1, 2026 for this private preventative-cybersecurity application. FIRST provides a limited, revocable, nontransferable license for vulnerability disclosure, cybersecurity incident response and preventative cybersecurity uses, subject to applicable law and preservation of proprietary notices. Other purposes may require permission. FIRST retains its trademarks and disclaims guarantees of accuracy, completeness and timeliness. This summary does not replace the linked Services Terms of Use or grant additional rights. Data and API guidance: https://www.first.org/epss/data and https://api.first.org/epss/."
+    },
+    {
+      "id": "attack",
+      "name": "MITRE ATT&CK®",
+      "attribution": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+      "termsUrl": "https://attack.mitre.org/resources/legal-and-branding/terms-of-use/",
+      "text": "License\n-------\nThe MITRE Corporation (MITRE) hereby grants you a non-exclusive, royalty-free license to use ATT&CK® for research,\ndevelopment, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce\nMITRE's copyright designation and this license in any such copy.\n\n\"© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.\"\n\nDisclaimers\n-----------\nMITRE does not claim ATT&CK enumerates all possibilities for the types of actions and behaviors documented as part\nof its adversary model and framework of techniques. Using the information contained within ATT&CK to address or cover\nfull categories of techniques will not guarantee full defensive coverage as there may be undisclosed techniques or\nvariations on existing techniques not documented by ATT&CK.\n\nALL DOCUMENTS AND THE INFORMATION CONTAINED THEREIN ARE PROVIDED ON AN \"AS IS\" BASIS AND THE CONTRIBUTOR, THE\nORGANIZATION HE/SHE REPRESENTS OR IS SPONSORED BY (IF ANY), THE MITRE CORPORATION, ITS BOARD OF TRUSTEES, OFFICERS,\nAGENTS, AND EMPLOYEES, DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT\nTHE USE OF THE INFORMATION THEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR\nFITNESS FOR A PARTICULAR PURPOSE."
     }
   ]
 }

@@ -4,6 +4,7 @@ const screens = [
   "Command Center",
   "Threat Intelligence",
   "CVE Watchtower",
+  "MITRE ATT&CK®",
   "Daily Training",
   "Research Notebook",
   "Settings",

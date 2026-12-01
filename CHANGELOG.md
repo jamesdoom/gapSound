@@ -1,5 +1,11 @@
 # Changelog
 
+## MITRE ATT&CK® reference catalog — 2026-12-01
+
+- Added explicit checksum-verified Enterprise 20.1 import, a dedicated local catalog, safe original links, filters, paging, provenance and inactive-state handling.
+- Added confirmed CVE/notebook research mappings with hypotheses versus user evidence-backed assessments, bounded rationale and stale-source/revision protection.
+- Added migration 0015, full MITRE license retention, unique notice landmarks, stable save focus and synthetic workflow/restart/restore regressions.
+
 ## Transparent vulnerability prioritization — 2026-12-01
 
 - Added versioned, explained attention bands and stable global ordering across filtered/paginated research, with explicit unknown/stale/rejected handling.

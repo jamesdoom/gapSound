@@ -31,7 +31,9 @@ test("publisher notices accompany API data, render offline and download without 
   ).toBeVisible();
   await notices.getByText("CVE Program — full notice", { exact: true }).click();
   await expect(
-    notices.getByText(/Any copy you make for such purposes is authorized/),
+    notices
+      .locator("details[open]")
+      .getByText(/Any copy you make for such purposes is authorized/),
   ).toBeVisible();
   await page.setViewportSize({ width: 320, height: 900 });
   await expect

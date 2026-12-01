@@ -197,6 +197,23 @@ if (process.env.GAPSOUND_MANUAL_REVIEW === "1") {
     args: [deadline],
   });
 }
+// Synthetic catalog only; persisted cooldown prevents routine browser tests making a live import.
+const { drizzle } = await import("drizzle-orm/libsql");
+const schema = await import("../src/db/schema");
+const { normalizeAttack } =
+  await import("../src/services/attack-normalization");
+const { demonstrationAttack } = await import("../tests/fixtures/attack");
+const attackDb = drizzle(db, { schema });
+const attackFixture = normalizeAttack(demonstrationAttack());
+await attackDb.insert(schema.attackEntries).values(attackFixture.rows);
+await db.execute({
+  sql: "UPDATE attack_catalog_state SET release='20.1', total=3, imported_at=?, modified_at=?, next_attempt_at=? WHERE id='enterprise'",
+  args: [
+    new Date().toISOString(),
+    attackFixture.modifiedAt,
+    new Date(Date.now() + 2 * 86400000).toISOString(),
+  ],
+});
 db.close();
 
 export {};

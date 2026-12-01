@@ -6,15 +6,14 @@ import {
 export function PublisherNotices({
   ids,
   bundle = publisherNotices,
+  label = "Publisher attribution and license notices",
 }: {
   ids?: readonly string[];
   bundle?: PublisherNoticeBundle;
+  label?: string;
 }) {
   return (
-    <section
-      className="publisher-notices"
-      aria-label="Publisher attribution and license notices"
-    >
+    <section className="publisher-notices" aria-label={label}>
       <p className="small muted">{bundle.scope}</p>
       {bundle.items
         .filter((notice) => !ids || ids.includes(notice.id))

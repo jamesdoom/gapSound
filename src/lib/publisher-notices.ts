@@ -9,6 +9,7 @@ export const noticeId = z.enum([
   "krebs",
   "bleeping",
   "epss",
+  "attack",
 ]);
 export const publisherNoticeSchema = z.object({
   version: z.literal(1),
@@ -28,7 +29,7 @@ export const publisherNoticeSchema = z.object({
       }),
     )
     .min(1)
-    .max(6)
+    .max(7)
     .refine(
       (items) => new Set(items.map((item) => item.id)).size === items.length,
     ),

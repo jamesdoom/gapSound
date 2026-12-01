@@ -39,3 +39,7 @@ Verification uses synthetic feeds/data, exact notice fingerprints, database/migr
 ## FIRST EPSS addition — December 1
 
 Migration 0013 appends the reviewed FIRST EPSS notice to the current dataset bundle, retaining prior entries and historical snapshot JSON. The validator accepts historical five-entry and current six-entry bundles. CVE/CISA text hashes are unchanged. FIRST copyright/trademark attribution accompanies the enrichment and links its terms; the entry summarizes that source review. See [EPSS review](EPSS.md).
+
+## MITRE ATT&CK® extension — December 1, 2026
+
+Migration 0015 appends the complete reviewed MITRE ATT&CK license/disclaimers and required copyright designation to the existing notice bundle without rewriting historical snapshots or previous publisher texts. The bounded version-1 schema accepts up to seven distinct sources and remains compatible with earlier bundles. Catalog/mapping responses, dedicated uniquely named notice regions, Settings/download and new database backups retain the notice. See [catalog source/rights review](ATTACK_CATALOG.md).
