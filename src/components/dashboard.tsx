@@ -6,6 +6,7 @@ import { WatchlistPanel } from "./watchlist-panel";
 import { ReviewPanel } from "./review-panel";
 import { ObjectivePanel } from "./objective-panel";
 import { CvePanel } from "./cve-panel";
+import { CveMonitorPanel } from "./cve-monitor-panel";
 import { NotebookPanel } from "./notebook-panel";
 import { BriefingPanel } from "./briefing-panel";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -909,7 +910,10 @@ export function Dashboard() {
             </div>
           )}
           {page === "CVE Watchtower" && (
-            <CvePanel query={query} onQueryChange={setQuery} />
+            <div className="stack">
+              <CvePanel query={query} onQueryChange={setQuery} />
+              <CveMonitorPanel onOpen={setQuery} onWatchlistsChange={load} />
+            </div>
           )}
           {page === "Daily Training" && (
             <div className="training-layout">

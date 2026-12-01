@@ -15,7 +15,7 @@ Browser React workspace → same-origin JSON route → Zod input boundary → se
 
 ## Data design
 
-Sources own articles by foreign key; article URLs are unique and hashes stable. Upserts preserve read/bookmark state. KEV records use authoritative CVE IDs. Daily tasks use local calendar date; event timestamps use UTC ISO strings. A partial unique index enforces at most one active session. Settings validate ranges in both API and database. Queries cap results (100 per content view, 1000 sessions). Separate migrations table records applied versions.
+Sources own articles by foreign key; article URLs are unique and hashes stable. Upserts preserve read/bookmark state. KEV records use authoritative CVE IDs. Daily tasks use local calendar date; event timestamps use UTC ISO strings. A partial unique index enforces at most one active session. Settings validate ranges in both API and database. Content queries are bounded and paginated; sessions are capped at 1,000. Separate migrations table records applied versions.
 
 ## Decisions
 
@@ -61,3 +61,7 @@ A dedicated local API generates or archives validated versioned snapshots, and G
 ## Acceptance and current boundaries
 
 The current traceability record is docs/PHASE_1_ACCEPTANCE.md. Reviewed schema migrations are current through 0011. Network work remains outside database transactions; result writes are owner-fenced. Feed failures add persisted 0–10% delay within the 24-hour local cap, with longer Retry-After winning. JSON reads have a 32 KiB streamed limit and five-second total deadline/abort handling; rejected body connections close on the supported local HTTP/1.1 server. Remaining native verification and decision items are not inferred complete from architecture or automated tests.
+
+## Stored vulnerability monitoring (Phase 2 update 1)
+
+The existing watchlist/term tables now carry opt-in CVE settings. Explicit same-origin check POSTs build a bounded, atomic derived index from validated stored CVE/KEV facts; monitoring GETs do not mutate or fetch. Content and rule hashes fence review receipts, which survive restart/backup/restore. Index batches are 20, the identifier cap is 10,000, and pages contain 20 stable IDs. A check time is separate from source freshness. See docs/CVE_MONITORING.md for semantics and limits.

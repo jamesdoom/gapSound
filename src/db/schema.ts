@@ -15,6 +15,10 @@ export const watchlists = sqliteTable("watchlists", {
   id: text("id").primaryKey(),
   name: text("name").notNull().unique(),
   createdAt: text("created_at").notNull(),
+  monitorCves: integer("monitor_cves", { mode: "boolean" })
+    .notNull()
+    .default(false),
+  cveField: text("cve_field").notNull().default("any"),
 });
 export const watchlistTerms = sqliteTable(
   "watchlist_terms",
@@ -150,3 +154,34 @@ export const feedRefreshState = sqliteTable("feed_refresh_state", {
   owner: text("owner"),
   expiresAt: text("expires_at"),
 });
+
+export const cveMonitorRecords = sqliteTable("cve_monitor_records", {
+  id: text("id").primaryKey(),
+  fingerprint: text("fingerprint").notNull(),
+  title: text("title").notNull(),
+  vendorText: text("vendor_text").notNull(),
+  productText: text("product_text").notNull(),
+  searchText: text("search_text").notNull(),
+  evidence: text("evidence").notNull(),
+});
+export const cveMonitorState = sqliteTable("cve_monitor_state", {
+  id: text("id").primaryKey(),
+  checkedAt: text("checked_at").notNull(),
+  total: integer("total").notNull(),
+  invalidRecords: integer("invalid_records").notNull(),
+});
+export const cveMonitorReviews = sqliteTable(
+  "cve_monitor_reviews",
+  {
+    watchlistId: text("watchlist_id")
+      .notNull()
+      .references(() => watchlists.id, { onDelete: "cascade" }),
+    cveId: text("cve_id")
+      .notNull()
+      .references(() => cveMonitorRecords.id, { onDelete: "cascade" }),
+    fingerprint: text("fingerprint").notNull(),
+    ruleFingerprint: text("rule_fingerprint").notNull(),
+    reviewedAt: text("reviewed_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.watchlistId, t.cveId] })],
+);

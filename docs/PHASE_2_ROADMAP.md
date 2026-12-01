@@ -1,10 +1,14 @@
-# Phase 2 roadmap — planned November 30, 2026
+# Phase 2 roadmap — planned November 30, updated December 1, 2026
 
 The user requested this roadmap today and intends to begin in the next session, Tuesday, December 1. Phase 1 is complete. No Phase 2 implementation starts in this planning update, and no unattended start or reminder is scheduled.
 
 Scope comes from MASTER_SPECIFICATION.md §13 Phase 2, ThreatLens and CVE Watchtower requirements, and §11 AI architecture. The order below is eight reviewable updates, not an estimate of eight days. Each update preserves the working local MVP and ends with appropriate tests, production build, documentation, commit and push. Scope can be adjusted from evidence found during implementation.
 
-## Planned updates
+## Current status
+
+The user authorized update 1 on December 1. GS-201 is complete with verified migration, matching/review, restart/restore and security/accessibility regressions; see [behavior and limits](CVE_MONITORING.md). GS-202–GS-208 remain planned/unstarted. The dated planning paragraphs below record the original plan; the current status supersedes their no-implementation-today wording.
+
+## Update sequence
 
 | Order / ID | Deliverable                                               | Completion criteria                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Dependencies                                                                   |
 | ---------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -17,7 +21,7 @@ Scope comes from MASTER_SPECIFICATION.md §13 Phase 2, ThreatLens and CVE Watcht
 | 7 / GS-207 | Optional AI-enhanced daily briefings                      | Add an explicitly requested analysis layer to eligible CISA/CVE/training content while keeping deterministic briefing generation usable without AI. Label generated analysis, provenance, limitations and creation time; preserve existing snapshot versions and the approved exclusion of publisher news from new saved briefings. Provider failure/cancellation must preserve deterministic output. Any changed publisher-material policy needs a separate decision.                                                                                                                                                                         | GS-203, GS-206; existing briefing policy                                       |
 | 8 / GS-208 | Phase 2 acceptance                                        | Reconcile the implemented scope against this roadmap. Verify migrations and backup/restore, actual process restart, provider-disabled behavior, limits/cancellation, malicious source/prompt-injection handling, stale/unknown evidence, provenance, keyboard/native accessibility for new flows, secret scanning, dependency review and final hosted CI. Live AI acceptance is separate from mocked tests; an unconfigured provider is not represented as live-verified. Close only completed criteria or explicit scoped decisions.                                                                                                          | GS-201 through GS-207                                                          |
 
-## Tomorrow's first update
+## First update
 
 Start GS-201 with a complete local slice: define technology interests, persist them with a reviewed additive migration, match them against existing stored CVE metadata, show why each match exists, and let the user review relevant changes. Reuse current pagination, local request validation, notices and literal matching. Preserve existing watchlists, saved vulnerabilities and research records. Back up before any personal-database migration.
 
@@ -32,4 +36,4 @@ First inspect the existing watchlist/CVE services and tests, then settle the sma
 - Keep the app single-user, local-first and bound to 127.0.0.1:3000. Public hosting, auth/multi-user redesign, executable labs, autonomous actions and broader publisher redistribution remain outside this phase's approved scope.
 - Academy, flashcards, adaptive spaced repetition, simulators and executable labs remain later-phase work. ATT&CK references and ThreatLens assessment questions do not expand into those modules.
 
-Phase 2 is ready to begin when the user returns. It is not implemented or accepted by this roadmap.
+Phase 2 began with the user-authorized GS-201 update on December 1. GS-202–GS-208 remain planned; this does not imply full Phase 2 acceptance.

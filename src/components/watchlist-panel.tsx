@@ -1,6 +1,12 @@
 "use client";
 import { useState } from "react";
-type List = { id: string; name: string; terms: string[] };
+type List = {
+  id: string;
+  name: string;
+  terms: string[];
+  monitorCves?: boolean;
+  cveField?: string;
+};
 export function WatchlistPanel({
   lists,
   onChange,
@@ -11,6 +17,8 @@ export function WatchlistPanel({
   const [editing, setEditing] = useState<string>();
   const [name, setName] = useState("");
   const [terms, setTerms] = useState("");
+  const [monitorCves, setMonitorCves] = useState(false);
+  const [cveField, setCveField] = useState("any");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -19,6 +27,8 @@ export function WatchlistPanel({
     setEditing(undefined);
     setName("");
     setTerms("");
+    setMonitorCves(false);
+    setCveField("any");
     setDeleting(undefined);
   }
   async function send(remove?: string) {
@@ -36,6 +46,8 @@ export function WatchlistPanel({
                 action: "save",
                 id: editing,
                 name,
+                monitorCves,
+                cveField,
                 terms: terms
                   .split(/\r?\n/)
                   .map((value) => value.trim())
@@ -69,7 +81,8 @@ export function WatchlistPanel({
       <p className="muted">
         Match any term literally in article titles or summaries. English letter
         case is ignored. Matches are relevance hints, not evidence of exposure.
-        No extra network requests or alerts are sent.
+        Optionally use these terms to monitor stored CVEs by vendor, product or
+        descriptive fields. No extra network requests or alerts are sent.
       </p>
       <form
         className="stack"
@@ -104,6 +117,31 @@ export function WatchlistPanel({
         <p id="watchlist-limits" className="small muted">
           1–10 terms, up to 60 characters each. Up to 50 watchlists.
         </p>
+        <label>
+          <input
+            type="checkbox"
+            checked={monitorCves}
+            disabled={pending}
+            onChange={(event) => setMonitorCves(event.target.checked)}
+          />{" "}
+          Monitor stored CVEs
+        </label>
+        {monitorCves && (
+          <label>
+            CVE match field
+            <select
+              value={cveField}
+              disabled={pending}
+              onChange={(event) => setCveField(event.target.value)}
+            >
+              <option value="any">
+                Identifier, title, description, vendor or product
+              </option>
+              <option value="vendor">Vendor only</option>
+              <option value="product">Product only</option>
+            </select>
+          </label>
+        )}
         <div className="input-row">
           <button className="primary" disabled={pending}>
             {editing ? "Save watchlist changes" : "Create watchlist"}
@@ -126,6 +164,14 @@ export function WatchlistPanel({
           <li key={list.id}>
             <strong>{list.name}</strong>
             <p className="small muted">{list.terms.join(" · ")}</p>
+            {list.monitorCves && (
+              <p className="small muted">
+                Stored CVE monitoring enabled ·{" "}
+                {list.cveField === "any"
+                  ? "All descriptive fields"
+                  : list.cveField + " only"}
+              </p>
+            )}
             <div className="input-row">
               <button
                 type="button"
@@ -135,6 +181,8 @@ export function WatchlistPanel({
                   setEditing(list.id);
                   setName(list.name);
                   setTerms(list.terms.join("\n"));
+                  setMonitorCves(list.monitorCves ?? false);
+                  setCveField(list.cveField ?? "any");
                   setDeleting(undefined);
                   setMessage("");
                 }}

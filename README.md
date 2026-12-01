@@ -2,7 +2,7 @@
 
 **Know the threat. Protect the gap.**
 
-A local cybersecurity intelligence and training workspace. The name reflects defensive discipline: understand threats, account for responsibilities and close vulnerabilities. This is an initial Phase 1 implementation, with remaining acceptance criteria tracked in [the Phase 1 checklist](docs/PHASE_1_ACCEPTANCE.md) and TASKS.md.
+A local cybersecurity intelligence and training workspace. The name reflects defensive discipline: understand threats, account for responsibilities and close vulnerabilities. Phase 1 is complete within the [local-MVP acceptance scope](docs/PHASE_1_ACCEPTANCE.md). Phase 2 is underway; update 1 adds technology watchlists and stored CVE review. See TASKS.md.
 
 ## Available now
 
@@ -16,7 +16,7 @@ A local cybersecurity intelligence and training workspace. The name reflects def
 - Dark responsive command center with actual persisted counts and persisted rule-based daily briefings.
 - RSS metadata from SANS ISC, KrebsOnSecurity and BleepingComputer, plus CISA KEV catalog ingestion.
 - Article search, source/category filters, bookmarks, read state and source refresh health.
-- KEV search by CVE, vendor and product, with remediation and provenance. CVSS/EPSS are not yet integrated.
+- KEV search by CVE, vendor and product, with remediation and provenance. CVE Program CVSS assessments are available; EPSS remains planned.
 - Daily training objectives, persistent session start/stop and rolling seven-day study totals.
 - Research notes with tags, text search and Markdown/JSON exports.
 - Persisted study goals and refresh interval. Future modules are labeled planned.
@@ -96,6 +96,8 @@ Full application restart and forced-colors/reflow regressions run with npm run t
 
 Consistent SQLite backup and non-overwriting restore are available through `npm run db:backup -- <new-bundle-directory>` and `npm run db:restore -- <bundle-directory> <new-data-directory>`. Run `npm run security:secrets` for pinned, redacted history/workspace scanning. Read [release evidence and recovery instructions](docs/RELEASE_ACCEPTANCE.md) before recovery; backups contain private data.
 
-Settings → Publisher attribution and license notices provides the full reviewed CVE/CISA notices and a local JSON download. Article notices, new CVE/briefing snapshots and new backups retain applicable notice metadata. Run all migrations (currently through 0011) for updated checkouts. See [notice propagation and remaining permission gates](docs/PUBLISHER_NOTICES.md).
+Settings → Publisher attribution and license notices provides the full reviewed CVE/CISA notices and a local JSON download. Article notices, new CVE/briefing snapshots and new backups retain applicable notice metadata. Run all migrations (currently through 0012) for updated checkouts. See [notice propagation and remaining permission gates](docs/PUBLISHER_NOTICES.md).
 
 Feed refresh coordination (migration 0011) uses a shared expiring database lease and fences late writes. Restart all GapSound processes after updating so they participate; old processes do not observe the lease. See [coordination and recovery limits](docs/FEED_COORDINATION.md).
+
+Technology watchlists can now opt into CVE Watchtower monitoring by vendor, product or descriptive fields. An explicit local check provides paginated, explainable matches and persistent review receipts; it does not refresh sources or infer exposure. See [monitoring behavior and limits](docs/CVE_MONITORING.md).

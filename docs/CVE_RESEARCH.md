@@ -34,3 +34,7 @@ Migration 0008 adds cve_records, vulnerability_saves, cve_lookup_state and a sev
 Tests inject provider fixtures for success, 404, 429/Retry-After, malformed/mismatched records, missing fields, zero scores, rejected records, provenance/selection, projection limits, rollback, reconnect persistence and combined paging/filtering beyond 100 records. Browser tests use labeled synthetic fixtures and a real cached API lookup, with no live provider calls. A separate read-only smoke request successfully fetched/normalized CVE-2021-44228 through the production transport without database writes; it was not saved as a user lookup.
 
 Publisher notices: migration 0010 stores the full reviewed CVE/CISA notice bundle alongside local data. New normalized CVE snapshots embed the full CVE copyright/license/disclaimers within the existing projection-size bound; trimming preserves that notice. Older snapshots remain unchanged and API reads provide supplemental notices. Vulnerability views show attribution, full notice disclosures and a local JSON notice download. See [notice propagation and remaining rights gates](PUBLISHER_NOTICES.md).
+
+## Technology watchlists
+
+Phase 2 update 1 adds opt-in monitoring of existing stored records, using the existing named literal watchlists. Check stored CVEs explicitly to build the local review snapshot, then review new/changed matches with field-level reasons. This does not fetch a provider or evaluate installed versions. See [technology monitoring](CVE_MONITORING.md).

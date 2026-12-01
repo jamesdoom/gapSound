@@ -164,9 +164,43 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(edit.ok()).toBe(true);
     const watch = await context.request.post("/api/watchlists", {
       headers: { Origin: baseURL },
-      data: { action: "save", name: "Restart watchlist", terms: ["phishing"] },
+      data: {
+        action: "save",
+        name: "Restart watchlist",
+        terms: ["demo product"],
+        monitorCves: true,
+        cveField: "product",
+      },
     });
     expect(watch.ok()).toBe(true);
+    expect(
+      (
+        await context.request.post("/api/monitoring", {
+          headers: { Origin: baseURL },
+          data: { action: "check" },
+        })
+      ).ok(),
+    ).toBe(true);
+    const monitor = await (await context.request.get("/api/monitoring")).json();
+    expect(monitor.items).toHaveLength(1);
+    expect(
+      (
+        await context.request.post("/api/monitoring", {
+          headers: { Origin: baseURL },
+          data: {
+            action: "review",
+            watchlistId: monitor.selectedId,
+            id: monitor.items[0].id,
+            fingerprint: monitor.items[0].fingerprint,
+            ruleFingerprint: monitor.ruleFingerprint,
+          },
+        })
+      ).ok(),
+    ).toBe(true);
+    const reviewedMonitor = await (
+      await context.request.get("/api/monitoring?changes=false")
+    ).json();
+    expect(reviewedMonitor.items[0].status).toBe("reviewed");
     const review = await context.request.post("/api/reviews", {
       headers: { Origin: baseURL },
       data: { action: "create", title: "Restart review", dueDay: day },
@@ -213,6 +247,9 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       .toBe(true);
     const secondPid = await start();
     expect(secondPid).not.toBe(firstPid);
+    expect(
+      await (await context.request.get("/api/monitoring?changes=false")).json(),
+    ).toEqual(reviewedMonitor);
     await page.reload();
     await expect(
       page.getByRole("button", { name: "Stop session", exact: true }),
@@ -331,6 +368,9 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     await restoreDatabase(bundle, restored);
     env.GAPSOUND_DATA_DIR = restored;
     await start();
+    expect(
+      await (await context.request.get("/api/monitoring?changes=false")).json(),
+    ).toEqual(reviewedMonitor);
     const final = await (
       await context.request.get("/api/workspace?day=" + day)
     ).json();

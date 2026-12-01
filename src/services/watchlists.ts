@@ -1,14 +1,16 @@
 import { asc, eq, sql } from "drizzle-orm";
 import { db } from "../db";
-import { watchlists, watchlistTerms } from "../db/schema";
+import { watchlists, watchlistTerms, cveMonitorReviews } from "../db/schema";
 import { deleteWatchlistInput, saveWatchlistInput } from "../lib/watchlists";
 export class WatchlistError extends Error {}
-export async function listWatchlists(database: typeof db = db) {
+export async function listWatchlists(database: Pick<typeof db, "select"> = db) {
   const rows = await database
     .select({
       id: watchlists.id,
       name: watchlists.name,
       term: watchlistTerms.term,
+      monitorCves: watchlists.monitorCves,
+      cveField: watchlists.cveField,
     })
     .from(watchlists)
     .leftJoin(watchlistTerms, eq(watchlists.id, watchlistTerms.watchlistId))
@@ -16,13 +18,21 @@ export async function listWatchlists(database: typeof db = db) {
     .limit(500);
   const groups = new Map<
     string,
-    { id: string; name: string; terms: string[] }
+    {
+      id: string;
+      name: string;
+      terms: string[];
+      monitorCves: boolean;
+      cveField: string;
+    }
   >();
   for (const row of rows) {
     const group = groups.get(row.id) ?? {
       id: row.id,
       name: row.name,
       terms: [],
+      monitorCves: row.monitorCves,
+      cveField: row.cveField,
     };
     if (row.term) group.terms.push(row.term);
     groups.set(row.id, group);
@@ -43,7 +53,11 @@ export async function saveWatchlist(input: unknown, database: typeof db = db) {
     if (value.id) {
       const updated = await tx
         .update(watchlists)
-        .set({ name: value.name })
+        .set({
+          name: value.name,
+          monitorCves: value.monitorCves,
+          cveField: value.cveField,
+        })
         .where(eq(watchlists.id, id))
         .returning({ id: watchlists.id });
       if (!updated.length)
@@ -57,9 +71,13 @@ export async function saveWatchlist(input: unknown, database: typeof db = db) {
         .from(watchlists);
       if (count.total >= 50)
         throw new WatchlistError("The workspace supports up to 50 watchlists.");
-      await tx
-        .insert(watchlists)
-        .values({ id, name: value.name, createdAt: new Date().toISOString() });
+      await tx.insert(watchlists).values({
+        id,
+        name: value.name,
+        monitorCves: value.monitorCves,
+        cveField: value.cveField,
+        createdAt: new Date().toISOString(),
+      });
     }
     await tx
       .insert(watchlistTerms)
@@ -74,6 +92,9 @@ export async function deleteWatchlist(
   const value = deleteWatchlistInput.parse(input);
   await database.transaction(async (tx) => {
     // Delete children explicitly as well as declaring FK cascade.
+    await tx
+      .delete(cveMonitorReviews)
+      .where(eq(cveMonitorReviews.watchlistId, value.id));
     await tx
       .delete(watchlistTerms)
       .where(eq(watchlistTerms.watchlistId, value.id));

@@ -51,7 +51,13 @@ it("creates, edits and deletes persistent literal watchlists without deleting ar
       db,
     );
     expect(await listWatchlists(db)).toEqual([
-      { id, name: "Web stack", terms: ["react"] },
+      {
+        id,
+        name: "Web stack",
+        terms: ["react"],
+        monitorCves: false,
+        cveField: "any",
+      },
     ]);
     let result = await listArticles({ watchlistId: id }, db);
     expect(result.items.map((item) => item.id)).toEqual(["one"]);
