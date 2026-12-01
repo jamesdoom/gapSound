@@ -1,5 +1,6 @@
 "use client";
 import { PublisherNotices } from "./publisher-notices";
+import { BriefingAnalysis } from "./briefing-analysis";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { readBriefings } from "@/services/briefings";
 type Data = Awaited<ReturnType<typeof readBriefings>>;
@@ -325,6 +326,7 @@ export function BriefingPanel({
               </li>
             ))}
           </ul>
+          <BriefingAnalysis key={view.id} id={view.id} />
         </div>
       )}
       {snapshot && (

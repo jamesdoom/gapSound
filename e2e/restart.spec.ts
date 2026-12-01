@@ -332,6 +332,29 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     const briefingBefore = await (
       await context.request.get("/api/briefings?day=" + day)
     ).json();
+    const analysisSelection = {
+      action: "preview",
+      id: briefing.id,
+      includeTraining: true,
+    };
+    const analysisBefore = await (
+      await context.request.post("/api/briefing-analysis", {
+        headers: { Origin: baseURL },
+        data: analysisSelection,
+      })
+    ).json();
+    expect(analysisBefore.evidence[1].text).toContain("Restart objective");
+    const checklist = await context.request.post("/api/briefing-analysis", {
+      headers: { Origin: baseURL },
+      data: {
+        ...analysisSelection,
+        action: "review",
+        previewToken: analysisBefore.previewToken,
+        engine: "local",
+        confirmed: true,
+      },
+    });
+    expect((await checklist.json()).document.engine).toBe("local-checklist");
     await stop();
     await expect
       .poll(async () => {
@@ -465,6 +488,14 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       ).text,
     ).toContain("MITRE hereby grants");
     expect(briefAfter.view.snapshot).toEqual(briefingBefore.view.snapshot);
+    expect(
+      await (
+        await context.request.post("/api/briefing-analysis", {
+          headers: { Origin: baseURL },
+          data: analysisSelection,
+        })
+      ).json(),
+    ).toEqual(analysisBefore);
     await page
       .getByRole("navigation")
       .getByRole("button", { name: "Research Notebook" })
@@ -543,6 +574,14 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       ).completedAt,
     ).not.toBeNull();
     expect(archived.view.snapshot).toEqual(briefingBefore.view.snapshot);
+    expect(
+      await (
+        await context.request.post("/api/briefing-analysis", {
+          headers: { Origin: baseURL },
+          data: analysisSelection,
+        })
+      ).json(),
+    ).toEqual(analysisBefore);
   } finally {
     await context.close();
     await stop();

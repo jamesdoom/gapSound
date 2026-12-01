@@ -38,3 +38,7 @@ The central contract, prompt/schema validation, bounded retry/timeout/cancellati
 ## ThreatLens — December 1, 2026
 
 Local worksheets/history, explicit source preview/save/export and analysis-target ATT&CK research links are implemented. The full model-output schema and reference/identifier validation are exercised with mocks through the shared budget/deadline runner. Production live AI analysis remains unavailable; no provider, model, key or paid request was added. See [retention and live limitations](THREATLENS.md).
+
+## Optional briefing analysis — December 1, 2026
+
+Explicit snapshot previews/local checklists and a full mock-tested model contract are implemented separately from deterministic briefing persistence. Publisher news remains excluded; private study text is opt-in. Results are temporary, with no live adapter, key, outbound request or paid service. See [scope and live limitations](BRIEFING_ANALYSIS.md).

@@ -1,5 +1,7 @@
 # Architecture
 
+GS-207 separates optional briefing review from deterministic persistence: `src/services/briefing-analysis.ts` projects one saved snapshot, excludes news, fences its preview and constructs a static checklist or invokes the gated runner with a strict mock-tested contract. `src/components/briefing-analysis.tsx` keeps the layer in transient memory keyed by snapshot ID, with explicit selection, abort cleanup and plain text output. See [briefing analysis](docs/BRIEFING_ANALYSIS.md); no migration or live adapter is added.
+
 ## Boundaries and data flow
 
 Browser React workspace → same-origin JSON route → Zod input boundary → service/repository queries → Drizzle → local SQLite. Refresh action → fixed source allowlist → bounded fetch → XML/JSON validation → normalized metadata upserts. Query strings never form SQL; Drizzle parameterizes values. External articles are never executed or rendered as HTML.

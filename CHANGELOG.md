@@ -1,5 +1,12 @@
 # Changelog
 
+## Optional briefing analysis local/mocked slice — 2026-12-01
+
+- Added explicit saved-snapshot previews and temporary non-AI defensive/study checklists, independent of deterministic generation/history.
+- Excluded publisher news and unrelated metadata, with private study text opt-in, byte bounds, source-token fencing and inert output.
+- Added a strict versioned model contract on the disabled-live bounded runner, tested with synthetic mocks for invalid output, failure, cancellation, timeout and limits.
+- Added API, UI, reflow/accessibility and restart/restore regressions; no migration, dependency or live-provider change.
+
 ## ThreatLens local review and history — 2026-12-01
 
 - Added stored-CVE/sanitized-text previews, an explicitly non-AI structured worksheet, explanation levels and bounded local follow-up checklists.

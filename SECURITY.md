@@ -1,5 +1,7 @@
 # Security policy and threat model
 
+Optional briefing analysis (GS-207) is a read-only allowlisted projection of one existing snapshot. Publisher news/notices and unrelated feed metadata are excluded, including from legacy snapshots; private study text requires explicit selection. Strict actions, SQL/read/projection bounds, source hashes and selected-evidence references prevent client overrides and stale inputs. Temporary local checklists and mocked outputs remain inert and unpersisted; deterministic snapshots are untouched. The shared runner still refuses live providers. No provider, SDK, credential, network request or migration was introduced. See docs/BRIEFING_ANALYSIS.md.
+
 ## Current retained briefing boundary
 
 Version-3 generation does not read/copy publisher article news into new snapshots. Its schema rejects nonempty news arrays and unknown policy values. Historical version-1/2 snapshots remain readable without rewrites; no rights clearance or automatic erasure is inferred. CISA/CVE notices, local request validation and retention/backup boundaries remain in force.

@@ -1,5 +1,7 @@
 # Saved daily briefings
 
+Update 7 adds a temporary preview/local checklist and mock-tested analysis contract, independent of these saved snapshots. Live AI remains unavailable. See [briefing analysis scope and boundaries](BRIEFING_ANALYSIS.md).
+
 ## Current retained-news policy — November 30
 
 The user approved excluding publisher news from new saved briefings while retaining CISA/CVE and training functionality. New version-3 snapshots enforce an empty news array and an explicit excluded-pending-permission policy. Generation does not read/copy article titles, summaries, URLs, notices or watchlist matches. Unknown sources are excluded too. No source is currently approved for retained news snapshots. The original top-three-news selection below describes legacy versions 1/2, not current generation. This is an explicitly approved scope adjustment to the Phase 1 briefing requirement.

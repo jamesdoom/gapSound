@@ -440,7 +440,7 @@ test("daily briefings persist across reload and filters, retain versions and arc
   ).toBeVisible();
   const second = await (await request.get("/api/briefings?day=" + day)).json();
   expect(second.currentId).not.toBe(first.currentId);
-  expect(second.pagination.total).toBe(2);
+  expect(second.pagination.total).toBe(first.pagination.total + 1);
   await panel
     .getByRole("button", { name: "Archive briefing", exact: true })
     .click();
