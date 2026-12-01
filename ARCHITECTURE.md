@@ -81,3 +81,7 @@ A dedicated local catalog uses fixed checksum-verified Enterprise 20.1 STIX inge
 ## Optional AI foundation (Phase 2 update 5)
 
 A server-only provider/model contract and versioned prompt/output boundary centralize AI execution. The production resolver returns unavailable; the fixed synthetic diagnostic injects the only executable local mock. A persisted policy, daily UTC usage and global owner lease reserve worst-case attempt units atomically, reconcile known/uncertain usage and fence late completions. Request-independent timeout/cancellation bounds waiting without trusting adapter cooperation. Settings preserve policy drafts and expose honest disabled/simulated states. Only accounting/configuration metadata persists, with no prompt/output cache. See docs/AI_FOUNDATION.md.
+
+## ThreatLens local workflow and structured contract (Phase 2 update 6)
+
+Source selection produces a bounded local snapshot plus a preview fingerprint. Deterministic worksheets preserve unknowns; an independent full structured model contract uses the central bounded runner with server-owned prompts/validation and retains the disabled live gate. Only explicit saves persist versioned local documents; subsequent writes append follow-ups without rewriting source/output/prior answers. History uses paged metadata reads and validated bounded single-record exports. Generic ATT&CK receipts gain analysis targets through a data-preserving constraint migration. User-approved selected input/result/history is included in complete backups. See docs/THREATLENS.md.

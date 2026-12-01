@@ -7,6 +7,8 @@ import {
   aiPolicyInput,
   type AiPolicy,
   type AiResult,
+  type StructuredAiResult,
+  type AiEvidence,
 } from "../../lib/ai/contracts";
 import {
   aiMessages,
@@ -28,7 +30,7 @@ export class AiServiceError extends Error {
     super(message);
   }
 }
-const unavailable = (): AiResult => ({
+const unavailable = (): Exclude<AiResult, { status: "ok" }> => ({
   status: "unavailable",
   message:
     "AI assistance is disabled. No live provider is configured or approved. Local research and deterministic briefings remain available.",
@@ -211,15 +213,20 @@ async function retryDelay(signal: AbortSignal) {
     if (signal.aborted) abort();
   });
 }
-export async function executeAi(
+export async function executeStructuredAi<T>(
   input: unknown,
+  contract: {
+    version: string;
+    messages: (input: AiEvidence) => ReturnType<typeof aiMessages>;
+    validate: (raw: unknown, input: AiEvidence) => T | Promise<T>;
+  },
   options: {
     database?: typeof db;
     provider?: AiProvider | null;
     signal?: AbortSignal;
     clock?: () => Date;
   } = {},
-): Promise<AiResult> {
+): Promise<StructuredAiResult<T>> {
   const provider =
     options.provider === undefined ? configuredAiProvider() : options.provider;
   // Hard gate: this release contains no executable live adapter, even with injected flags/keys.
@@ -246,7 +253,7 @@ export async function executeAi(
     };
   const database = options.database ?? db,
     clock = options.clock ?? (() => new Date()),
-    messages = aiMessages(parsed.data),
+    messages = contract.messages(parsed.data),
     owner = crypto.randomUUID();
   let inputTokens: number;
   try {
@@ -357,7 +364,7 @@ export async function executeAi(
     charged = 0,
     knownInput = 0,
     knownOutput = 0,
-    result: AiResult = {
+    result: StructuredAiResult<T> = {
       status: "error",
       message: "AI request failed. No analysis was saved.",
     };
@@ -394,19 +401,18 @@ export async function executeAi(
           Buffer.byteLength(response.text, "utf8") > 32768
         )
           throw new Error("Invalid output size");
-        const output = aiOutputSchema.parse(JSON.parse(response.text));
-        if (
-          output.reportedFacts.some(
-            (fact) =>
-              !parsed.data.evidence.some((e) => e.id === fact.evidenceId),
-          )
-        )
-          throw new Error("Unsupported evidence reference");
+        const output = await bounded(
+          () =>
+            Promise.resolve(
+              contract.validate(JSON.parse(response.text), parsed.data),
+            ),
+          controller.signal,
+        );
         result = {
           status: "ok",
           provider: "local-mock",
           model: provider.model,
-          promptVersion: AI_PROMPT_VERSION,
+          promptVersion: contract.version,
           simulated: true,
           output,
         };
@@ -496,6 +502,29 @@ export async function executeAi(
     };
   }
   return result;
+}
+export function executeAi(
+  input: unknown,
+  options: Parameters<typeof executeStructuredAi>[2] = {},
+): Promise<AiResult> {
+  return executeStructuredAi(
+    input,
+    {
+      version: AI_PROMPT_VERSION,
+      messages: aiMessages,
+      validate(raw, input) {
+        const output = aiOutputSchema.parse(raw);
+        if (
+          output.reportedFacts.some(
+            (fact) => !input.evidence.some((e) => e.id === fact.evidenceId),
+          )
+        )
+          throw new Error("Unsupported evidence reference");
+        return output;
+      },
+    },
+    options,
+  );
 }
 export async function runAiSelfTest(
   database: typeof db = db,

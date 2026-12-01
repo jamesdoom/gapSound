@@ -9,6 +9,7 @@ import {
   cveRecords,
   vulnerabilities,
   notes,
+  threatlensAnalyses,
 } from "../db/schema";
 import {
   ATTACK_RELEASE,
@@ -238,6 +239,19 @@ async function targetToken(
       .where(eq(notes.id, target.targetId));
     if (!note) throw new AttackError("Research note no longer exists.", 404);
     source = { kind: "note", id: target.targetId, revision: note.revision };
+  } else if (target.targetKind === "analysis") {
+    z.uuid().parse(target.targetId);
+    const [analysis] = await database
+      .select({ revision: threatlensAnalyses.revision })
+      .from(threatlensAnalyses)
+      .where(eq(threatlensAnalyses.id, target.targetId));
+    if (!analysis)
+      throw new AttackError("Saved analysis no longer exists.", 404);
+    source = {
+      kind: "analysis",
+      id: target.targetId,
+      revision: analysis.revision,
+    };
   } else {
     cveId.parse(target.targetId);
     const [cve] = await database

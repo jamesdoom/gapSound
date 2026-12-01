@@ -96,7 +96,7 @@ Full application restart and forced-colors/reflow regressions run with npm run t
 
 Consistent SQLite backup and non-overwriting restore are available through `npm run db:backup -- <new-bundle-directory>` and `npm run db:restore -- <bundle-directory> <new-data-directory>`. Run `npm run security:secrets` for pinned, redacted history/workspace scanning. Read [release evidence and recovery instructions](docs/RELEASE_ACCEPTANCE.md) before recovery; backups contain private data.
 
-Settings → Publisher attribution and license notices provides the full reviewed CVE/CISA notices and a local JSON download. Article notices, new CVE/briefing snapshots and new backups retain applicable notice metadata. Run all migrations (currently through 0016) for updated checkouts. See [notice propagation and remaining permission gates](docs/PUBLISHER_NOTICES.md).
+Settings → Publisher attribution and license notices provides the full reviewed CVE/CISA notices and a local JSON download. Article notices, new CVE/briefing snapshots and new backups retain applicable notice metadata. Run all migrations (currently through 0017) for updated checkouts. See [notice propagation and remaining permission gates](docs/PUBLISHER_NOTICES.md).
 
 Feed refresh coordination (migration 0011) uses a shared expiring database lease and fences late writes. Restart all GapSound processes after updating so they participate; old processes do not observe the lease. See [coordination and recovery limits](docs/FEED_COORDINATION.md).
 
@@ -109,3 +109,5 @@ CVE Watchtower supports transparent review priorities and optional local exposur
 The **MITRE ATT&CK®** navigation tab provides explicit import of the pinned Enterprise 20.1 catalog, local search and source provenance. Open **ATT&CK research links** on CVE cards or saved notebook notes to confirm a hypothesis or user evidence-backed assessment. No mappings are inferred. See [catalog/source review, limits and mapping behavior](docs/ATTACK_CATALOG.md).
 
 **Settings → Optional AI assistance** now provides saved limits, metadata-only usage accounting and a fixed local mock diagnostic. Live AI remains disabled; no provider/model, paid request or research upload is enabled. See [foundation behavior and the live activation gate](docs/AI_FOUNDATION.md).
+
+**ThreatLens** now supports selected-source previews, a clearly labeled local review worksheet, three explanation levels, bounded local follow-up checklists, explicit save-on-request history and JSON exports. Live AI analysis is unavailable; the structured model contract is verified with mocks. See [retention, evidence validation and current limits](docs/THREATLENS.md).

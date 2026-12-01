@@ -20,7 +20,7 @@ export const attackQuery = z.object({
   page: z.coerce.number().int().min(1).max(1000).default(1),
 });
 export const attackTarget = z.object({
-  targetKind: z.enum(["cve", "note"]),
+  targetKind: z.enum(["cve", "note", "analysis"]),
   targetId: z.string().min(1).max(64),
 });
 export const attackLinkInput = attackTarget.extend({

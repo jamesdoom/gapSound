@@ -296,3 +296,14 @@ export const aiRunState = sqliteTable("ai_run_state", {
   day: text("day"),
   reservedTokens: integer("reserved_tokens").notNull().default(0),
 });
+export const threatlensAnalyses = sqliteTable("threatlens_analyses", {
+  id: text("id").primaryKey(),
+  title: text("title").notNull(),
+  sourceKind: text("source_kind").notNull(),
+  cveId: text("cve_id"),
+  engine: text("engine").notNull(),
+  revision: integer("revision").notNull().default(1),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+  document: text("document").notNull(),
+});

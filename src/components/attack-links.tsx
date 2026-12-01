@@ -7,7 +7,7 @@ export function AttackLinks({
   targetKind,
   targetId,
 }: {
-  targetKind: "cve" | "note";
+  targetKind: "cve" | "note" | "analysis";
   targetId: string;
 }) {
   const summary = useRef<HTMLElement>(null);

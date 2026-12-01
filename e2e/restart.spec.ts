@@ -246,6 +246,43 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       ).status,
     ).toBe("ok");
     const aiBefore = await (await context.request.get("/api/ai")).json();
+    const threatPreview = await (
+      await context.request.post("/api/threatlens", {
+        headers: { Origin: baseURL },
+        data: {
+          action: "preview",
+          source: {
+            kind: "text",
+            title: "Synthetic restart worksheet",
+            text: "Private synthetic restart evidence",
+          },
+          level: "intermediate",
+        },
+      })
+    ).json();
+    const threatSaved = await (
+      await context.request.post("/api/threatlens", {
+        headers: { Origin: baseURL },
+        data: {
+          action: "save",
+          source: {
+            kind: "text",
+            title: "Synthetic restart worksheet",
+            text: "Private synthetic restart evidence",
+          },
+          level: "intermediate",
+          previewToken: threatPreview.previewToken,
+          saveId: crypto.randomUUID(),
+          questions: [
+            { focus: "learning", question: "Synthetic restart question" },
+          ],
+          confirmed: true,
+        },
+      })
+    ).json();
+    const threatBefore = await (
+      await context.request.get("/api/threatlens?id=" + threatSaved.id)
+    ).json();
     const attackTargetUrl =
       "/api/attack?targetKind=cve&targetId=CVE-2099-99999";
     const attackContext = await (
@@ -308,6 +345,11 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       .toBe(true);
     const secondPid = await start();
     expect(secondPid).not.toBe(firstPid);
+    expect(
+      await (
+        await context.request.get("/api/threatlens?id=" + threatSaved.id)
+      ).json(),
+    ).toEqual(threatBefore);
     expect(await (await context.request.get("/api/ai")).json()).toEqual(
       aiBefore,
     );
@@ -457,6 +499,11 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     );
     expect(epssRestored.items[0].epss).toEqual(epssAfterRestart.items[0].epss);
     expect(epssRestored.items[0].context).toEqual(assessmentBefore);
+    expect(
+      await (
+        await context.request.get("/api/threatlens?id=" + threatSaved.id)
+      ).json(),
+    ).toEqual(threatBefore);
     expect(await (await context.request.get(attackTargetUrl)).json()).toEqual(
       attackBefore,
     );

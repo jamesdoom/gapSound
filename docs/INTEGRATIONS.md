@@ -34,3 +34,7 @@ Explicit Enterprise 20.1 import is implemented with a fixed official commit and 
 ## Optional AI foundation — December 1, 2026
 
 The central contract, prompt/schema validation, bounded retry/timeout/cancellation, policy/accounting and mock diagnostic are implemented. Live providers/models remain disabled and no provider SDK, key or paid request was added. Provider/model, spending and outbound data scope remain separate decisions before live work. See [foundation and activation gate](AI_FOUNDATION.md).
+
+## ThreatLens — December 1, 2026
+
+Local worksheets/history, explicit source preview/save/export and analysis-target ATT&CK research links are implemented. The full model-output schema and reference/identifier validation are exercised with mocks through the shared budget/deadline runner. Production live AI analysis remains unavailable; no provider, model, key or paid request was added. See [retention and live limitations](THREATLENS.md).

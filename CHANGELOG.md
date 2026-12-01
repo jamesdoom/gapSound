@@ -1,5 +1,12 @@
 # Changelog
 
+## ThreatLens local review and history — 2026-12-01
+
+- Added stored-CVE/sanitized-text previews, an explicitly non-AI structured worksheet, explanation levels and bounded local follow-up checklists.
+- Implemented the user-selected explicit full-content save/JSON export policy, immutable source/results, append-only revision-fenced history and confirmed ATT&CK analysis links.
+- Added a full structured model contract on the shared bounded runner with mocked validation; production live AI remains unavailable.
+- Added data-preserving migration 0017 and regression coverage for mapping/history, resource limits and real restart/restore.
+
 ## Optional AI service foundation — 2026-12-01
 
 - Added a server-side provider contract, versioned prompts, strict structured output, total deadlines, cancellation and bounded retries; live execution remains disabled.

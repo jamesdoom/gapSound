@@ -6,7 +6,7 @@ Scope comes from MASTER_SPECIFICATION.md §13 Phase 2, ThreatLens and CVE Watcht
 
 ## Current status
 
-The user authorized updates 1–5 on December 1. GS-201 is complete with verified migration, matching/review, restart/restore and security/accessibility regressions; see [behavior and limits](CVE_MONITORING.md). GS-202 EPSS enrichment is complete; see [source review and behavior](EPSS.md). GS-203 prioritization is complete; see [policy and assessment behavior](VULNERABILITY_PRIORITY.md). GS-204 ATT&CK catalog is complete; see [catalog and mapping behavior](ATTACK_CATALOG.md). GS-205 AI foundation is complete with live execution disabled; see [disabled defaults, limits and activation gate](AI_FOUNDATION.md). GS-206–GS-208 remain planned/unstarted. The dated planning paragraphs below record the original plan; the current status supersedes their no-implementation-today wording.
+The user authorized updates 1–6 on December 1. GS-201 is complete with verified migration, matching/review, restart/restore and security/accessibility regressions; see [behavior and limits](CVE_MONITORING.md). GS-202 EPSS enrichment is complete; see [source review and behavior](EPSS.md). GS-203 prioritization is complete; see [policy and assessment behavior](VULNERABILITY_PRIORITY.md). GS-204 ATT&CK catalog is complete; see [catalog and mapping behavior](ATTACK_CATALOG.md). GS-205 AI foundation is complete with live execution disabled; see [disabled defaults, limits and activation gate](AI_FOUNDATION.md). GS-206 local/mocked ThreatLens slice is implemented; live analysis and model-result persistence remain unconfigured; see [scope, retention and live limitations](THREATLENS.md). Actual live AI remains unavailable. GS-207–GS-208 remain planned/unstarted. The dated planning paragraphs below record the original plan; the current status supersedes their no-implementation-today wording.
 
 ## Update sequence
 
@@ -31,9 +31,9 @@ First inspect the existing watchlist/CVE services and tests, then settle the sma
 
 - Tomorrow's return starts the implementation session; today's work is planning only. Do not request Phase 1 signoff again or repeat native speech testing without a change that warrants it.
 - Select the live AI provider/model, maximum request/session cost and outbound data scope when GS-205 is concrete. Planning an optional provider does not authorize paid services, AI calls or uploading notes. No provider is chosen by this plan.
-- Confirm retention/export behavior for analysis inputs, outputs and follow-up history before persisting them. Preserve existing records; avoid retaining sensitive source text unnecessarily.
+- Resolved December 1 for local ThreatLens: the user chose explicit save-on-request of selected input, result and follow-ups, JSON export and no automatic deletion; complete backups retain that content. Provider-side retention and actual live transmission remain separate. Preserve existing records.
 - Recheck FIRST/MITRE contracts and notices from authoritative sources during their updates. This plan does not claim their current rates, terms, API versions or availability have been verified today.
 - Keep the app single-user, local-first and bound to 127.0.0.1:3000. Public hosting, auth/multi-user redesign, executable labs, autonomous actions and broader publisher redistribution remain outside this phase's approved scope.
 - Academy, flashcards, adaptive spaced repetition, simulators and executable labs remain later-phase work. ATT&CK references and ThreatLens assessment questions do not expand into those modules.
 
-Phase 2 began with the user-authorized GS-201 update on December 1. GS-201–GS-205 are complete and GS-206–GS-208 remain planned; this does not imply full Phase 2 acceptance.
+Phase 2 began with the user-authorized GS-201 update on December 1. GS-201–GS-205 are complete, GS-206 local/mocked slice is implemented; live analysis and model-result persistence remain unconfigured and GS-207–GS-208 remain planned; this does not imply full Phase 2 acceptance.

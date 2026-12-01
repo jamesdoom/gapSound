@@ -38,7 +38,7 @@ The server rejects nonexistent, revoked or deprecated catalog IDs for saved asse
 
 Use **Reload ATT&CK links**, then choose the saved mapping's **Edit** button to reassess it against current research. Reload preserves draft text but resets edit selection/confirmation; choosing an existing mapping explicitly loads its saved rationale. Editing or changing a draft resets confirmation. Saving announces the outcome and focuses its stable disclosure summary. Drafts are component-local; changing page/filter/navigation can unmount them. Save before navigating. At most **50 mappings per target / 10,000 overall** are allowed. Existing links are retained; no deletion endpoint was introduced.
 
-Links and rationale remain local and are included in complete SQLite backups/restores. Existing notebook JSON/Markdown exports contain notes, not these separate mappings; the UI states this distinction. GET `/api/attack?targetKind=note|cve&targetId=…` supplies saved mappings, notices and source-change state. Analysis targets can be added only when GS-206 introduces real persisted analysis records.
+Links and rationale remain local and are included in complete SQLite backups/restores. Existing notebook JSON/Markdown exports contain notes, not these separate mappings; the UI states this distinction. GET `/api/attack?targetKind=note|cve&targetId=…` supplies saved mappings, notices and source-change state. GS-206 now adds explicitly saved ThreatLens worksheet targets (`targetKind=analysis`); their revision-based receipts are separate from worksheet JSON exports.
 
 ## Migration, requests and verification
 

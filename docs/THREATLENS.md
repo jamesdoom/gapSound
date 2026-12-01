@@ -1,0 +1,57 @@
+# ThreatLens — local review and structured model contract
+
+GS-206 provides a working **local worksheet/history workflow** plus a model-output contract tested through the bounded mock runner. **Live AI analysis remains unavailable.** No provider/model, paid request, private upload or environment enable path was added. The local worksheet is not presented as an AI-generated interpretation, and arbitrary follow-up questions receive an explicitly static evidence checklist rather than a fabricated AI answer. Actual live model analysis/acceptance remains unconfigured pending the agreed provider, spending, outbound preview/consent and secret-handling decisions.
+
+## Retention decision — December 1, 2026
+
+The user explicitly selected: **save only on request; retain selected input, result and follow-up history; allow JSON export; no automatic deletion**. Saved content stays in the local unencrypted SQLite database and complete backups. Results/follow-ups may quote selected input. This resolves the GS-206 local analysis retention/export decision; provider-side retention and live transmission remain separate.
+
+Preview, worksheet creation, opening history, explanation-level changes and adding a follow-up do not save analysis content. **Save input, worksheet and follow-ups** is the explicit mutation. Changing selection, opening another saved record or navigating away can replace a component-local unsaved draft; save or export first. No draft is placed in localStorage. No automatic history erasure, deletion endpoint or hidden background save was introduced.
+
+## Workflow
+
+1. Open **ThreatLens** in navigation. Choose a stored CVE/KEV identifier or paste a sanitized text selection with a title. The server does not fetch pasted URLs, perform a new CVE lookup or read unrelated notes/news automatically.
+2. Choose beginner, intermediate or advanced, then **Preview selected material**. Review the exact local text selection and any clipping notice. Nothing leaves the machine. The current preview is not a live-provider outbound-consent screen; future live activation must expose its complete evidence/metadata/follow-up payload separately.
+3. **Create local worksheet** organizes source-reported information and unknowns. CVSS severity does not establish exploitation or local exposure. Rejected identifiers remain explicit; rejected-CVE/KEV conflicts require source review. Unknown impact, initial vector, prerequisites, indicators, detection opportunities and technique relevance stay unknown. Pasted content is not semantically classified by keyword heuristics.
+4. Choose **Explanation level** to switch educational wording without mutating saved content. These are static review explanations, not audience-specific AI analysis. The nineteen requested areas are represented: summary; beginner/technical explanations; affected technologies; initial vector; classification; prerequisites; impact; ATT&CK; CWE; indicators; detection; mitigation; coding lessons; terminology; learning references; assessment questions; supporting references; uncertainties. Separate source statements, inferences and unverified claims are also visible. Generic study prompts are not scored quizzes or a new learning-platform module.
+5. Add a bounded question with evidence, impact, mitigation or learning focus. The response explicitly states that no AI interpreted it, then provides a static checklist. **Adding** changes only the draft. **Saving** appends questions while preserving the stored source, prior result and prior answers verbatim.
+6. Save explicitly, export a draft JSON if desired, or reopen saved history. Exports include selected input, worksheet, follow-ups, provenance and publisher notices. Saved exports also retain their saved ID/revision; an unsaved export is not labeled as a saved database revision. The saved-file download is read-only.
+
+Initial saves are idempotent under a client-generated UUID: retrying the same document does not create duplicate history. The server regenerates a new local document from validated selection/questions rather than trusting caller-supplied result/provider claims. Preview fingerprints reject changed sources before review/save, and CVE content is checked again in the save transaction. Source snapshots remain frozen after saving even if the current CVE/catalog later changes. Saved follow-ups require the exact revision, reject removed/rewritten history and never silently overwrite a stale view. Error paths preserve current drafts.
+
+## Evidence, identifiers and provenance
+
+CVE selections read only validated local CVE Program projections and stored CISA KEV entries. Missing/corrupt data is an explicit error or unknown, never an invented live record. Captures retain source state, fetch date where available, a content fingerprint, a bounded text projection, up to three source-reported technologies, supported primary CVSS, source-reported CWE IDs, stored KEV action and up to six deduplicated safe original references. KEV guidance includes its original catalog reference. Bounded excerpts are not complete records; clipping is labeled and original references remain available. Source fetch dates can be stale. No installed-version/applicability, patch availability, attack path or confirmed compromise is inferred.
+
+References are limited to safe HTTPS links in the selected source projection; neither references nor embedded media are fetched by the server. CWE IDs must satisfy the identifier grammar and come from the selected authoritative CVE projection. They remain **source-reported, not independently validated against a complete CWE catalog**; no full CWE catalog integration is claimed. Proposed model ATT&CK IDs/names must exist and be active in the stored Enterprise catalog. That checks identity, not relevance. Indicator strings require selected-text support and remain unverified source data. Schema/reference checks cannot prove factual or semantic truth.
+
+Local worksheets infer no ATT&CK techniques. After saving, **ATT&CK research links** supports explicit confirmed manual hypotheses or user evidence-backed assessments against the stored catalog, using the existing revision/source-token boundary. The analysis target token changes when saved follow-ups change; older mapping receipts then require reassessment. These manual mappings are separate from the immutable captured worksheet result and are not model assertions. Complete database backups and the mapping API retain them; the worksheet JSON export contains the worksheet, not the separate manual mapping table. Existing [mapping bounds and notices](ATTACK_CATALOG.md) apply.
+
+Each saved document is version 1, engine `local-worksheet`, with null provider/model and template `threatlens-local-v1`. This is honest provenance, not a hidden mock/live identity. It captures the complete relevant publisher notice bundle without rewriting historical source snapshots. User-supplied text is not a grant of publisher rights; no existing retained-news briefing policy changed.
+
+## Structured AI boundary and current limitation
+
+The AI foundation now exposes a typed server-owned structured contract while preserving the original diagnostic wrapper and its tests. ThreatLens's versioned `threatlens-analysis-v1` prompt requests the complete structured analysis and separates untrusted evidence/follow-ups from system instructions. Model output uses a strict bounded schema; unknown action/tool fields, unsafe or unsupported references, ungrounded CWE/indicator claims and unavailable/inactive/mismatched ATT&CK identifiers fail validation. Output is inert escaped data and cannot invoke tools or privileged actions.
+
+Mock tests exercise the full ThreatLens contract through the existing timeout, cancellation, retry, accounting and ownership runner. Async output validation is also bounded by the same total deadline. No SDK/model API was assumed from memory or installed. Production requests for engine `ai` still resolve to the foundation's unavailable state before any provider call, with no provider/model/body/secret override accepted from HTTP. Public history persistence is for current local worksheets; live model execution and model-result persistence/acceptance are not claimed implemented or verified. They require the later approved adapter, complete outbound preview/consent and versioned result extension. Mock success is not live acceptance.
+
+## Resource and request limits
+
+| Boundary                                 | Limit                                                                   |
+| ---------------------------------------- | ----------------------------------------------------------------------- |
+| Pasted selection                         | 8,000 characters and 12,000 serialized UTF-8 bytes including title/kind |
+| Stored CVE raw projection before parsing | 1 MiB                                                                   |
+| CVE selected review text                 | 8,000 UTF-8 bytes; clipped with notice                                  |
+| Follow-ups                               | 10 questions; 1,000 characters each; 10,000 serialized bytes total      |
+| Saved document                           | 128 KiB UTF-8 JSON                                                      |
+| Saved history                            | 1,000 worksheets; pages of 20                                           |
+| History search                           | 200-character literal title/CVE substring; no regex or SQL fragments    |
+| Public JSON action                       | Existing 32 KiB / five-second body boundary                             |
+
+`/api/threatlens` uses exact local Host/Origin/Fetch Metadata validation, strict actions, parameterized operations and no-store responses. GET list/read/export is read-only. POST preview/review/follow-up is content-nonpersistent; explicit save actions require confirmation and revision rules. The AI attempt route remains gated; no local run consumes AI usage or makes a provider call. Internal mock contract tests account simulated usage in isolated databases. Drafts/history limits and unsupported data fail visibly rather than silently omitting history or claiming safety.
+
+## Migration and verification
+
+Reviewed migration **0017** creates `threatlens_analyses` and widens the ATT&CK target constraint through a transactional table copy/rename. Every existing mapping column/receipt is copied unchanged; a dedicated pre-0017 migration regression verifies preservation. A verified private backup at `data/backups/pre-threatlens-0017` preceded applying it locally. Existing source, notebook, training, priority, briefing and AI accounting data remain preserved. No personal worksheet was created by implementation tests.
+
+Tests cover nonpersistent preview/review, inert malicious text/URLs, unavailable live mode, the mocked complete structured contract, reference/identifier grounding, stale preview/revision fences, idempotent saves, append-only immutable history, 100-plus pagination, byte/context/history caps, corrupt records, legacy mapping preservation, explicit analysis mapping, exports and saved source/follow-up persistence through actual restart/backup/restored-app use. Browser checks include the new navigation page, normal/forced-color reflow, explanation switching, focus/status and malicious-content/origin/body protections. Automated emulation is not native Phase 2 speech/theme signoff; that remains in GS-208.

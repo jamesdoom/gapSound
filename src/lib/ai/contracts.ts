@@ -70,3 +70,6 @@ export type AiResult =
         | "error";
       message: string;
     };
+export type StructuredAiResult<T> =
+  | (Omit<Extract<AiResult, { status: "ok" }>, "output"> & { output: T })
+  | Exclude<AiResult, { status: "ok" }>;
