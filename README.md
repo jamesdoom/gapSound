@@ -2,7 +2,7 @@
 
 **Know the threat. Protect the gap.**
 
-A local cybersecurity intelligence and training workspace. The name reflects defensive discipline: understand threats, account for responsibilities and close vulnerabilities. Phase 1 is complete within the [local-MVP acceptance scope](docs/PHASE_1_ACCEPTANCE.md). Phase 2 is underway: technology watchlists/stored CVE review and on-demand FIRST EPSS enrichment are implemented. See TASKS.md.
+A local cybersecurity intelligence and training workspace. The name reflects defensive discipline: understand threats, account for responsibilities and close vulnerabilities. Phase 1 is complete within the [local-MVP acceptance scope](docs/PHASE_1_ACCEPTANCE.md). Phase 2 is underway: technology watchlists/stored CVE review, on-demand FIRST EPSS enrichment and transparent review priorities are implemented. See TASKS.md.
 
 ## Available now
 
@@ -96,10 +96,12 @@ Full application restart and forced-colors/reflow regressions run with npm run t
 
 Consistent SQLite backup and non-overwriting restore are available through `npm run db:backup -- <new-bundle-directory>` and `npm run db:restore -- <bundle-directory> <new-data-directory>`. Run `npm run security:secrets` for pinned, redacted history/workspace scanning. Read [release evidence and recovery instructions](docs/RELEASE_ACCEPTANCE.md) before recovery; backups contain private data.
 
-Settings → Publisher attribution and license notices provides the full reviewed CVE/CISA notices and a local JSON download. Article notices, new CVE/briefing snapshots and new backups retain applicable notice metadata. Run all migrations (currently through 0013) for updated checkouts. See [notice propagation and remaining permission gates](docs/PUBLISHER_NOTICES.md).
+Settings → Publisher attribution and license notices provides the full reviewed CVE/CISA notices and a local JSON download. Article notices, new CVE/briefing snapshots and new backups retain applicable notice metadata. Run all migrations (currently through 0014) for updated checkouts. See [notice propagation and remaining permission gates](docs/PUBLISHER_NOTICES.md).
 
 Feed refresh coordination (migration 0011) uses a shared expiring database lease and fences late writes. Restart all GapSound processes after updating so they participate; old processes do not observe the lease. See [coordination and recovery limits](docs/FEED_COORDINATION.md).
 
 Technology watchlists can now opt into CVE Watchtower monitoring by vendor, product or descriptive fields. An explicit local check provides paginated, explainable matches and persistent review receipts; it does not refresh sources or infer exposure. See [monitoring behavior and limits](docs/CVE_MONITORING.md).
 
 CVE Watchtower now offers explicit FIRST EPSS lookup/refresh, with separate score/retrieval dates, percentile rank, attribution, cooldowns and last-good retention. Missing data is unknown; EPSS does not estimate compromise of your own system. See [EPSS behavior and provider review](docs/EPSS.md).
+
+CVE Watchtower supports transparent review priorities and optional local exposure/remediation assessments. Choose **CVE order → Review priority**, optionally select **Technology relevance**, then open **Why this priority?** on a record. See [the versioned policy, unknowns and local limits](docs/VULNERABILITY_PRIORITY.md).

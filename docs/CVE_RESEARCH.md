@@ -42,3 +42,7 @@ Phase 2 update 1 adds opt-in monitoring of existing stored records, using the ex
 ## FIRST EPSS
 
 Stored CVE/KEV entries support explicit, separately cached EPSS enrichment. Local browsing is read-only; scores do not replace CVSS or KEV evidence. Source dates, stale/unknown states and independent cooldowns are visible. See [EPSS contract, interpretation and bounds](EPSS.md).
+
+## Transparent review priorities (Phase 2 update 3)
+
+**CVE order → Review priority** orders all filtered results before pagination, with separate reasons and unknowns. Optional enabled-watchlist relevance uses current stored fields and does not filter records. Per-CVE local exposure/remediation notes have revision-checked persistence. See [policy v1 and limits](VULNERABILITY_PRIORITY.md). No new provider request or automated remediation is introduced.

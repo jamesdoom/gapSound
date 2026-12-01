@@ -207,3 +207,12 @@ export const epssLookupState = sqliteTable("epss_lookup_state", {
   nextAttemptAt: text("next_attempt_at"),
   consecutiveFailures: integer("consecutive_failures").notNull().default(0),
 });
+
+export const vulnerabilityContext = sqliteTable("vulnerability_context", {
+  id: text("id").primaryKey(),
+  revision: integer("revision").notNull(),
+  exposure: text("exposure").notNull(),
+  remediation: text("remediation").notNull(),
+  note: text("note").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});

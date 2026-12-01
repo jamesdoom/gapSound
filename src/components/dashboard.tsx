@@ -911,7 +911,11 @@ export function Dashboard() {
           )}
           {page === "CVE Watchtower" && (
             <div className="stack">
-              <CvePanel query={query} onQueryChange={setQuery} />
+              <CvePanel
+                query={query}
+                onQueryChange={setQuery}
+                watchlistVersion={JSON.stringify(data?.watchlists ?? [])}
+              />
               <CveMonitorPanel onOpen={setQuery} onWatchlistsChange={load} />
             </div>
           )}

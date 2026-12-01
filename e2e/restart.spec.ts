@@ -211,6 +211,21 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       data: { action: "save", id: "CVE-2099-99999", saved: true },
     });
     expect(save.ok()).toBe(true);
+    const assessmentResponse = await context.request.post(
+      "/api/vulnerability-context",
+      {
+        headers: { Origin: baseURL },
+        data: {
+          id: "CVE-2099-99999",
+          revision: 0,
+          exposure: "affected",
+          remediation: "available",
+          note: "Synthetic restart assessment",
+        },
+      },
+    );
+    expect(assessmentResponse.ok()).toBe(true);
+    const assessmentBefore = await assessmentResponse.json();
     const brief = await context.request.post("/api/briefings", {
       headers: { Origin: baseURL },
       data: { action: "generate", day, timeZone },
@@ -251,6 +266,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       await context.request.get("/api/cves?q=CVE-2099-99999")
     ).json();
     expect(epssAfterRestart.items[0].epss.probability).toBe(0.125);
+    expect(epssAfterRestart.items[0].context).toEqual(assessmentBefore);
     const epssCached = await context.request.post("/api/epss", {
       headers: { Origin: baseURL },
       data: { action: "lookup", id: "CVE-2099-99999" },
@@ -381,6 +397,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       await context.request.get("/api/cves?q=CVE-2099-99999")
     ).json();
     expect(epssRestored.items[0].epss).toEqual(epssAfterRestart.items[0].epss);
+    expect(epssRestored.items[0].context).toEqual(assessmentBefore);
     expect(
       await (await context.request.get("/api/monitoring?changes=false")).json(),
     ).toEqual(reviewedMonitor);

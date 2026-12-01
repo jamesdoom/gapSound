@@ -69,3 +69,7 @@ The existing watchlist/term tables now carry opt-in CVE settings. Explicit same-
 ## EPSS enrichment (Phase 2 update 2)
 
 Separate EPSS rows join bounded CVE reads without external requests. Explicit same-origin POSTs claim a persisted owner-token lease, release the transaction before one bounded fixed-endpoint request, validate the source envelope and fence completion writes. Score and retrieval dates, per-record/global cooldowns, backoff and last-good values are independent of CVSS, KEV and monitoring receipts. Notices extend additively without rewriting historical briefings. See docs/EPSS.md.
+
+## Transparent review priorities (Phase 2 update 3)
+
+A pure versioned policy separates CVSS severity, KEV exploitation evidence, usable EPSS, current literal watchlist relevance and optional local exposure/remediation. CVE reads rank all matching records before pagination in a bounded consistent transaction. Shared field/matching helpers keep monitoring semantics aligned without depending on its derived index. Additive assessment rows have revision-fenced updates and remain separate from source records and monitoring receipts. The client keeps drafts across same-card source reloads and focuses the research heading after order-changing saves. See docs/VULNERABILITY_PRIORITY.md.

@@ -25,6 +25,8 @@ export async function GET(request: Request) {
     vendor: params.get("vendor") ?? "",
     severity: params.get("severity") ?? "",
     saved: params.get("saved") === "true",
+    sort: params.get("sort") ?? "identifier",
+    watchlistId: params.get("watchlistId") || undefined,
     page: params.get("page") ?? 1,
   });
   if (!input.success)
@@ -33,10 +35,15 @@ export async function GET(request: Request) {
     return NextResponse.json(await listVulnerabilities(input.data), {
       headers: { "Cache-Control": "no-store" },
     });
-  } catch {
+  } catch (error) {
     return NextResponse.json(
-      { error: "CVE research unavailable. Run npm run db:migrate and retry." },
-      { status: 503 },
+      {
+        error:
+          error instanceof CveResearchError
+            ? error.message
+            : "CVE research unavailable. Run npm run db:migrate and retry.",
+      },
+      { status: error instanceof CveResearchError ? error.status : 503 },
     );
   }
 }

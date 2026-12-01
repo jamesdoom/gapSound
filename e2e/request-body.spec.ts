@@ -79,6 +79,7 @@ test("all JSON mutation routes close rejected-body connections", async ({
     "notebook",
     "monitoring",
     "epss",
+    "vulnerability-context",
   ]) {
     const response = await request.post("/api/" + endpoint, {
       headers: {

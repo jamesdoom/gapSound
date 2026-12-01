@@ -1,5 +1,11 @@
 # Changelog
 
+## Transparent vulnerability prioritization — 2026-12-01
+
+- Added versioned, explained attention bands and stable global ordering across filtered/paginated research, with explicit unknown/stale/rejected handling.
+- Added current literal technology relevance and optional revision-checked local exposure/remediation notes, preserving source evidence and stale-tab drafts.
+- Added migration 0014, policy documentation and synthetic policy, browser, request-boundary and actual restart/restore coverage.
+
 ## Native progress visibility — 2026-11-30
 
 - Fixed the progress fill disappearing under the native Desert theme with a system-color visual bar and explicit ARIA progress values.
