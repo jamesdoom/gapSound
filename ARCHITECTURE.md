@@ -65,3 +65,7 @@ The current traceability record is docs/PHASE_1_ACCEPTANCE.md. Reviewed schema m
 ## Stored vulnerability monitoring (Phase 2 update 1)
 
 The existing watchlist/term tables now carry opt-in CVE settings. Explicit same-origin check POSTs build a bounded, atomic derived index from validated stored CVE/KEV facts; monitoring GETs do not mutate or fetch. Content and rule hashes fence review receipts, which survive restart/backup/restore. Index batches are 20, the identifier cap is 10,000, and pages contain 20 stable IDs. A check time is separate from source freshness. See docs/CVE_MONITORING.md for semantics and limits.
+
+## EPSS enrichment (Phase 2 update 2)
+
+Separate EPSS rows join bounded CVE reads without external requests. Explicit same-origin POSTs claim a persisted owner-token lease, release the transaction before one bounded fixed-endpoint request, validate the source envelope and fence completion writes. Score and retrieval dates, per-record/global cooldowns, backoff and last-good values are independent of CVSS, KEV and monitoring receipts. Notices extend additively without rewriting historical briefings. See docs/EPSS.md.

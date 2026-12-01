@@ -6,7 +6,7 @@ Scope comes from MASTER_SPECIFICATION.md §13 Phase 2, ThreatLens and CVE Watcht
 
 ## Current status
 
-The user authorized update 1 on December 1. GS-201 is complete with verified migration, matching/review, restart/restore and security/accessibility regressions; see [behavior and limits](CVE_MONITORING.md). GS-202–GS-208 remain planned/unstarted. The dated planning paragraphs below record the original plan; the current status supersedes their no-implementation-today wording.
+The user authorized updates 1 and 2 on December 1. GS-201 is complete with verified migration, matching/review, restart/restore and security/accessibility regressions; see [behavior and limits](CVE_MONITORING.md). GS-202 EPSS enrichment is complete; see [source review and behavior](EPSS.md). GS-203–GS-208 remain planned/unstarted. The dated planning paragraphs below record the original plan; the current status supersedes their no-implementation-today wording.
 
 ## Update sequence
 
@@ -36,4 +36,4 @@ First inspect the existing watchlist/CVE services and tests, then settle the sma
 - Keep the app single-user, local-first and bound to 127.0.0.1:3000. Public hosting, auth/multi-user redesign, executable labs, autonomous actions and broader publisher redistribution remain outside this phase's approved scope.
 - Academy, flashcards, adaptive spaced repetition, simulators and executable labs remain later-phase work. ATT&CK references and ThreatLens assessment questions do not expand into those modules.
 
-Phase 2 began with the user-authorized GS-201 update on December 1. GS-202–GS-208 remain planned; this does not imply full Phase 2 acceptance.
+Phase 2 began with the user-authorized GS-201 update on December 1. GS-201/GS-202 are complete and GS-203–GS-208 remain planned; this does not imply full Phase 2 acceptance.

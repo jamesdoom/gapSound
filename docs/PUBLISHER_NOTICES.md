@@ -35,3 +35,7 @@ Recognized feed notices are deduplicated and limited to 5,000 characters total p
 This retention covers recognized metadata fields, not every possible proprietary notice embedded in publisher prose, media or full article bodies. Additional provider fields and changed policies require review. Original links and attribution are retained, but attribution is not permission. Public/commercial use of SANS diary prose, BleepingComputer material or publisher-derived briefings, and broader Krebs reuse, remain unresolved. Do not declare GS-003 or Phase 1 accepted on the basis of this packaging update alone.
 
 Verification uses synthetic feeds/data, exact notice fingerprints, database/migration rollback checks, backup/restore corruption checks, and browser checks of local downloads, visible attribution, safe access, mobile wrapping and accessibility. Native assistive-technology signoff remains separate.
+
+## FIRST EPSS addition — December 1
+
+Migration 0013 appends the reviewed FIRST EPSS notice to the current dataset bundle, retaining prior entries and historical snapshot JSON. The validator accepts historical five-entry and current six-entry bundles. CVE/CISA text hashes are unchanged. FIRST copyright/trademark attribution accompanies the enrichment and links its terms; the entry summarizes that source review. See [EPSS review](EPSS.md).

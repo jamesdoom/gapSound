@@ -90,6 +90,26 @@ for (let i = 0; i < 103; i++)
       new Date().toISOString(),
     ],
   });
+// EPSS fixtures are synthetic, separately dated and held behind persisted cooldowns.
+const epssRetrievedAt = new Date().toISOString();
+await db.execute({
+  sql: "INSERT INTO epss_records(id,probability,percentile,score_date,retrieved_at,source_url,api_version,last_attempt,next_attempt_at,outcome) VALUES (?,?,?,?,?,?,?,?,?,'ok')",
+  args: [
+    "CVE-2099-99999",
+    0.125,
+    0.9876,
+    epssRetrievedAt.slice(0, 10),
+    epssRetrievedAt,
+    "https://api.first.org/data/v1/epss?cve=CVE-2099-99999&limit=1",
+    "1.0",
+    epssRetrievedAt,
+    new Date(Date.now() + 172800000).toISOString(),
+  ],
+});
+await db.execute({
+  sql: "UPDATE epss_lookup_state SET next_attempt_at=? WHERE id='local'",
+  args: [new Date(Date.now() + 172800000).toISOString()],
+});
 // Prevent unintended live CVE calls from synthetic browser fixtures; cached lookups still work.
 await db.execute({
   sql: "UPDATE cve_lookup_state SET next_attempt_at=? WHERE id='local'",

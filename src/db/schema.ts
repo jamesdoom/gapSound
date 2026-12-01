@@ -1,5 +1,6 @@
 import {
   integer,
+  real,
   primaryKey,
   sqliteTable,
   text,
@@ -185,3 +186,24 @@ export const cveMonitorReviews = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.watchlistId, t.cveId] })],
 );
+
+export const epssRecords = sqliteTable("epss_records", {
+  id: text("id").primaryKey(),
+  probability: real("probability"),
+  percentile: real("percentile"),
+  scoreDate: text("score_date"),
+  retrievedAt: text("retrieved_at"),
+  sourceUrl: text("source_url"),
+  apiVersion: text("api_version"),
+  lastAttempt: text("last_attempt"),
+  nextAttemptAt: text("next_attempt_at"),
+  outcome: text("outcome"),
+  error: text("error"),
+});
+export const epssLookupState = sqliteTable("epss_lookup_state", {
+  id: text("id").primaryKey(),
+  owner: text("owner"),
+  expiresAt: text("expires_at"),
+  nextAttemptAt: text("next_attempt_at"),
+  consecutiveFailures: integer("consecutive_failures").notNull().default(0),
+});

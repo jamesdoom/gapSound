@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedAt": "2026-11-25",
+  "reviewedAt": "2026-12-01",
   "scope": "GapSound is configured for private, local reading. These notices identify sources and grant no additional rights; the individual license terms still apply.",
   "items": [
     {
@@ -37,6 +37,13 @@
       "attribution": "Bleeping Computer LLC",
       "termsUrl": "https://www.bleepingcomputer.com/terms-of-use/",
       "text": "Publisher terms restrict storage to personal, non-commercial use and require proprietary notices to be retained. Publication and redistribution require prior written permission. Retain publisher-supplied notices and original links."
+    },
+    {
+      "id": "epss",
+      "name": "FIRST EPSS",
+      "attribution": "Copyright © 2015–2026 by Forum of Incident Response and Security Teams, Inc. All Rights Reserved. FIRST® is a registered trademark of FIRST.",
+      "termsUrl": "https://www.first.org/about/policies/terms",
+      "text": "EPSS data supplied by FIRST (https://www.first.org/epss/). Reviewed December 1, 2026 for this private preventative-cybersecurity application. FIRST provides a limited, revocable, nontransferable license for vulnerability disclosure, cybersecurity incident response and preventative cybersecurity uses, subject to applicable law and preservation of proprietary notices. Other purposes may require permission. FIRST retains its trademarks and disclaims guarantees of accuracy, completeness and timeliness. This summary does not replace the linked Services Terms of Use or grant additional rights. Data and API guidance: https://www.first.org/epss/data and https://api.first.org/epss/."
     }
   ]
 }

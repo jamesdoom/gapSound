@@ -1,7 +1,12 @@
 import { ESLint } from "eslint";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 const lint = new ESLint();
+// Load the real config/plugins once under a bounded integration setup budget.
+// Rule assertions retain the normal per-test timeout; no rule/config bypass.
+beforeAll(async () => {
+  await lint.calculateConfigForFile("src/lint-compat-probe.jsx");
+}, 20000);
 describe("ESLint 10 and the Next.js configuration", () => {
   it("still reports React, accessibility, import and Next.js violations with inline globals", async () => {
     const [result] = await lint.lintText(

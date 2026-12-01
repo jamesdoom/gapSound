@@ -2,7 +2,14 @@ import { z } from "zod";
 import packaged from "./publisher-notices.json" with { type: "json" };
 import { safeUrl } from "./security";
 
-export const noticeId = z.enum(["cve", "cisa", "sans", "krebs", "bleeping"]);
+export const noticeId = z.enum([
+  "cve",
+  "cisa",
+  "sans",
+  "krebs",
+  "bleeping",
+  "epss",
+]);
 export const publisherNoticeSchema = z.object({
   version: z.literal(1),
   reviewedAt: z.iso.date(),
@@ -21,7 +28,7 @@ export const publisherNoticeSchema = z.object({
       }),
     )
     .min(1)
-    .max(5)
+    .max(6)
     .refine(
       (items) => new Set(items.map((item) => item.id)).size === items.length,
     ),

@@ -10,7 +10,7 @@ The app validates the envelope/identifier/state and a bounded projection, not ev
 
 Supported assessments are provider-reported CVSS 4.0, 3.1 and 3.0 base scores. Selection prefers CNA over ADP, then version 4.0 → 3.1 → 3.0, then original order within a version. All retained assessments show provider/container/version and vector if supplied. This is a deterministic display choice, not a maximum-risk ranking or independent score calculation. Qualitative bands use reported scores: 0 NONE, 0.1–3.9 LOW, 4.0–6.9 MEDIUM, 7.0–8.9 HIGH, 9.0–10 CRITICAL. See FIRST's [v3.1](https://www.first.org/cvss/v3.1/specification-document) and [v4.0](https://www.first.org/cvss/v4.0/specification-document) specifications. Missing/unsupported/invalid scores are UNKNOWN, never zero. CVSS v2 is not displayed as a supported assessment.
 
-CNA affected-product/version metadata is copied with reported status/range bounds and default status. Additional version-status changes are explicitly flagged for source review. The app does not evaluate versions against an installation. CWE identifiers and source references are displayed when available. NVD and EPSS enrichment remain planned; no new Phase 2 work was added.
+CNA affected-product/version metadata is copied with reported status/range bounds and default status. Additional version-status changes are explicitly flagged for source review. The app does not evaluate versions against an installation. CWE identifiers and source references are displayed when available. NVD enrichment remains planned. Phase 2 update 2 adds separate on-demand FIRST EPSS enrichment, documented below.
 
 ## Unknowns, freshness and failure
 
@@ -38,3 +38,7 @@ Publisher notices: migration 0010 stores the full reviewed CVE/CISA notice bundl
 ## Technology watchlists
 
 Phase 2 update 1 adds opt-in monitoring of existing stored records, using the existing named literal watchlists. Check stored CVEs explicitly to build the local review snapshot, then review new/changed matches with field-level reasons. This does not fetch a provider or evaluate installed versions. See [technology monitoring](CVE_MONITORING.md).
+
+## FIRST EPSS
+
+Stored CVE/KEV entries support explicit, separately cached EPSS enrichment. Local browsing is read-only; scores do not replace CVSS or KEV evidence. Source dates, stale/unknown states and independent cooldowns are visible. See [EPSS contract, interpretation and bounds](EPSS.md).

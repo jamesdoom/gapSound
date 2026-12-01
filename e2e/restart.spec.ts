@@ -247,6 +247,15 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       .toBe(true);
     const secondPid = await start();
     expect(secondPid).not.toBe(firstPid);
+    const epssAfterRestart = await (
+      await context.request.get("/api/cves?q=CVE-2099-99999")
+    ).json();
+    expect(epssAfterRestart.items[0].epss.probability).toBe(0.125);
+    const epssCached = await context.request.post("/api/epss", {
+      headers: { Origin: baseURL },
+      data: { action: "lookup", id: "CVE-2099-99999" },
+    });
+    expect((await epssCached.json()).outcome).toBe("cached");
     expect(
       await (await context.request.get("/api/monitoring?changes=false")).json(),
     ).toEqual(reviewedMonitor);
@@ -368,6 +377,10 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     await restoreDatabase(bundle, restored);
     env.GAPSOUND_DATA_DIR = restored;
     await start();
+    const epssRestored = await (
+      await context.request.get("/api/cves?q=CVE-2099-99999")
+    ).json();
+    expect(epssRestored.items[0].epss).toEqual(epssAfterRestart.items[0].epss);
     expect(
       await (await context.request.get("/api/monitoring?changes=false")).json(),
     ).toEqual(reviewedMonitor);

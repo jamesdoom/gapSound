@@ -46,3 +46,7 @@ November 30 engineering follow-up: migration 0011 coordinates updated feed refre
 ## Local/public acceptance reconciliation — November 30
 
 A future public-use license is not an extra feature requirement for the approved local MVP. That does not establish permission for every private transformation or retained snapshot. Historical briefings copied bounded titles/summaries into a separate retained record; the subsequent approved version-3 policy resolves decision D02 in [the acceptance checklist](PHASE_1_ACCEPTANCE.md). This review supplies evidence, not legal clearance, and no publisher outreach was performed or authorized. The November 30 SANS recheck still describes DShield/static datasets rather than explicitly licensing diary prose. Previous dated findings are retained as historical evidence.
+
+## FIRST EPSS — December 1, 2026
+
+A separate on-demand endpoint is now integrated for stored identifiers, with a dated FIRST notice, fixed URL construction, conservative cache/lease/backoff and no bulk synchronization. See [EPSS source contract review](EPSS.md) for the authoritative links, implementation policy and interpretation. This does not change publisher-news retention or authorize public hosting.
