@@ -1,5 +1,11 @@
 # Changelog
 
+## AI-disabled decision — 2026-12-02
+
+- Reviewed official model, standard pricing, structured-output and data-handling documentation; prepared a concrete pilot/provider/spending/outbound proposal.
+- Recorded the user decision to keep live AI disabled; public CVE/CISA is only a future scope preference, not current upload permission. Live adapter updates are deferred; local Academy/CyberRecall planning is authorized separately.
+- No SDK, credential, runtime, paid request or database change.
+
 ## Phase 2 local/mocked acceptance review — 2026-12-01
 
 - Reconciled implemented features, verification and remaining live-AI gates without claiming full Phase 2 completion.

@@ -1,5 +1,7 @@
 # Next-session roadmap — Wednesday, December 2, 2026
 
+December 2 decision: the user chose **keep live AI disabled**. [The decision record](LIVE_AI_DECISION.md) preserves the reviewed proposal and the public-CVE/CISA-only preference for any future reconsideration; no transmission or spending is authorized. Updates 2–5 below are deferred, not silently completed. The user instead authorized planning the local Academy/CyberRecall phase; no Phase 3 implementation is authorized by that planning choice.
+
 Update 8 reconciles the implemented local/mocked Phase 2 scope and the user's representative native confirmation. Full Phase 2 remains open because live AI, real model-result persistence and their acceptance are not yet implemented. Finish these decisions and vertical slices before starting Academy/CyberRecall. The following are ordered updates, not a promise to complete all five in one day. Planning does not authorize paid calls or an unattended start.
 
 | Update                            | Work                                                                                                                                                                                                                             | Reviewable completion                                                                                                                                                                                                                                                       |

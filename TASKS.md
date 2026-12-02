@@ -15,6 +15,8 @@ Phase 1 is closed. The user authorized Phase 2 updates 1–8 on December 1. See 
 
 ## Phase 2 backlog
 
+December 2 continuation: Update 1's [decision record](docs/LIVE_AI_DECISION.md) is complete: the user chose to keep live AI disabled and expressed a public-CVE/CISA-only preference for future reconsideration. No provider/spending or transmission is approved. Updates 2–5 in the [continuation roadmap](docs/NEXT_SESSION_ROADMAP.md) are deferred. The user authorized planning local Academy/CyberRecall next; implementation remains a separate instruction. Full Phase 2 remains open.
+
 | ID     | Update                                          | Status                                                                                                                                                                                      |
 | ------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GS-201 | Technology watchlists and stored CVE monitoring | Completed December 1: migration/backup, 196 unit tests, 85 browser/HTTP cases, typecheck/lint/build, audit and secret scan verified; commit/push tracked in handoff                         |
