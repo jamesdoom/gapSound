@@ -6,6 +6,8 @@ A local cybersecurity intelligence and training workspace. The name reflects def
 
 ## Available now
 
+Live AI remains disabled by the user's December 2 decision. The [local Academy/CyberRecall roadmap](docs/PHASE_3_ROADMAP.md) is planned; those navigation modules remain labeled Planned until implemented.
+
 Phase 2's local/mocked acceptance review and representative user-operated native checks are recorded in [the acceptance matrix](docs/PHASE_2_ACCEPTANCE.md). Full Phase 2 remains open for live-AI work; see [the next-session roadmap](docs/NEXT_SESSION_ROADMAP.md).
 
 - Saved briefings include an optional explicit preview and temporary local review checklist. Private study text is opt-in; publisher news is excluded even from legacy analysis projections. The structured AI contract is mock-tested, while live generation remains unavailable. See [optional briefing analysis](docs/BRIEFING_ANALYSIS.md).

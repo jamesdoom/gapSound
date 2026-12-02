@@ -1,0 +1,65 @@
+# Phase 3 roadmap — local learning platform, December 2, 2026
+
+**Status: planning authorized; implementation not started.** The user chose to keep live AI disabled and then explicitly requested planning the local Academy/CyberRecall phase. That permits this roadmap while Phase 2 live requirements remain deferred and open; it does not waive them or authorize building every phase at once. See [the AI-disabled decision](LIVE_AI_DECISION.md) and [Phase 2 acceptance](PHASE_2_ACCEPTANCE.md).
+
+Scope follows MASTER_SPECIFICATION.md module 6, module 11 and §13 Phase 3: a PortSwigger Academy companion tracker, flashcards, spaced repetition, quizzes, adaptive review and enhanced study analytics. All features must work offline with local SQLite, without an API key or paid model. The sequence below is eight reviewable updates, not eight promised days or a commitment to finish them today.
+
+## Ordered implementation updates
+
+| Update / ID | Complete local slice                                       | Acceptance criteria                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 / GS-301  | Academy topic and lab tracker                              | Activate Academy only when functional. Provide topic search/filtering, manual lab entries, optional difficulty, explicit not-started/in-progress/completed status and verified official references. Status is self-reported, never synchronized/verified completion. Persist revision-fenced edits, pagination and archive-with-history. Back up before a reviewed additive migration; preserve all existing research and training.                                                                         |
+| 2 / GS-302  | Academy attempts, notes and study connections              | Record bounded attempt history, outcome, UTC times, optional study-session links, personal notes and concepts needing review. Link existing notebook records/manual scheduled reviews on explicit action. Show hints/guiding questions before optional user-authored solutions. Preserve past attempts when records change; avoid counting linked session time twice or claiming external-lab execution.                                                                                                    |
+| 3 / GS-303  | CyberRecall decks and flashcard authoring                  | Activate CyberRecall with local decks, prompt/answer/explanation, topic tags and provenance links. Support explicit create/edit/archive, stale-tab protection, safe Markdown and bounded paginated JSON export. Preserve reviewed content versions and history. No automatic question generation or grading is implied by basic authoring.                                                                                                                                                                  |
+| 4 / GS-304  | Adaptive spaced repetition and recoverable review sessions | Implement a documented, versioned SM-2 adaptation with explicit rating meanings, interval/easiness/lapse rules and resource caps. Snapshot a bounded due queue; reveal answers before ratings. Record review events and schedule changes atomically, reject duplicate/stale submissions and resume after reload/restart. Keep corrections auditable. Test UTC due instants, local-day/DST display, clock changes, edited cards and overdue/new-card limits. Reads never mark a card reviewed.               |
+| 5 / GS-305  | Deterministic source-to-question drafts                    | Let the user select local CVE/CISA research, training records, notebook excerpts or topics to create editable, explicitly non-AI templates/cloze drafts. Preview source/version, proposed question, answer, explanation and missing fields; require review before saving. Permit corrections and preserve provenance. No inferred facts, automatic bulk extraction or copying publisher-news content into new decks. Article-derived automatic drafts remain deferred until their reuse policy is resolved. |
+| 6 / GS-306  | Scenario quizzes, answer feedback and attempt history      | Provide original/manual versioned multiple-choice scenarios with deterministic answer keys and explanations for each choice. Include short-answer, technical-interview and static secure-code-review prompts with answer guides and explicit self-assessment; never pretend free-text understanding is automatically verified. Freeze attempt/question versions, preserve answers, resume interrupted attempts and separate objective scores from self-ratings. No code executes.                           |
+| 7 / GS-307  | Daily learning integration and measured analytics          | Show card/quiz review queues beside existing manual training without rewriting scheduled-review records. Summarize due counts in a reviewed new briefing version while preserving versions 1–3 and publisher exclusion; avoid copying private card answers/notebook text into briefing snapshots. Show recorded attempts, ratings, due/overdue counts, topic error patterns and actual completed study time with explicit denominators. No invented mastery or predicted retention percentage.              |
+| 8 / GS-308  | Learning-platform acceptance                               | Reconcile all Phase 3 criteria, migrations, existing-data preservation, full process restart, backup/restored-app use, draft/attempt recovery, scheduler math, malicious text, local-origin/resource bounds, export limits, accessibility, secret/dependency scans and hosted CI. Perform focused native checks for the new flows with permission; restore settings. Close only completed criteria or explicit scoped decisions. Phase 2's deferred live work remains tracked separately.                   |
+
+Updates 1–2 establish Academy; 3–4 establish flashcards/adaptive review; 5 depends on authoring and existing research; 6 adds quizzes; 7 connects those completed slices; 8 is acceptance. Each implementation update ends with relevant meaningful tests, typecheck, strict lint, production build, documentation/handoff, commit and push. New tables are introduced only when their slice needs them.
+
+## First implementation slice: GS-301
+
+Start with a small packaged topic reference list, a local manual lab/progress record and revision-checked API/UI. A lab entry needs a stable local identity, title, topic, official reference, optional difficulty, user-reported status and created/updated timestamps. Define concrete text/record/page/URL limits and reviewed migration constraints before coding. Keep attempts/session associations for GS-302, rather than presenting empty analytics as implemented. Personal notes remain private local data in unencrypted backups.
+
+The authoritative topic list includes SQL injection, XSS, authentication, access control, CSRF, SSRF, path traversal, command injection, API testing, business logic, web-cache vulnerabilities and web LLM attacks. Additional current official topics may be linked later after review; do not invent a complete live catalog or store changing lab totals as universal progress denominators.
+
+## Official references reviewed December 2
+
+The [official Academy](https://portswigger.net/web-security) and [topic index](https://portswigger.net/web-security/all-topics) were reviewed. The following topic pages were opened successfully; availability is dated evidence, not a promise they will never change:
+
+| Topic                | Official reference                                                 |
+| -------------------- | ------------------------------------------------------------------ |
+| SQL injection        | [Topic](https://portswigger.net/web-security/sql-injection)        |
+| Cross-site scripting | [Topic](https://portswigger.net/web-security/cross-site-scripting) |
+| Authentication       | [Topic](https://portswigger.net/web-security/authentication)       |
+| Access control       | [Topic](https://portswigger.net/web-security/access-control)       |
+| CSRF                 | [Topic](https://portswigger.net/web-security/csrf)                 |
+| SSRF                 | [Topic](https://portswigger.net/web-security/ssrf)                 |
+| Path traversal       | [Topic](https://portswigger.net/web-security/file-path-traversal)  |
+| Command injection    | [Topic](https://portswigger.net/web-security/os-command-injection) |
+| API testing          | [Topic](https://portswigger.net/web-security/api-testing)          |
+| Business logic       | [Topic](https://portswigger.net/web-security/logic-flaws)          |
+| Web cache poisoning  | [Topic](https://portswigger.net/web-security/web-cache-poisoning)  |
+| Web LLM attacks      | [Topic](https://portswigger.net/web-security/llm-attacks)          |
+
+This plan links official material; it does not mirror lessons, lab bodies, proprietary hints/solutions, branding or changing lab inventories. Review the [website terms](https://portswigger.net/web-security/certification/terms-and-conditions/website-terms-of-use) again at implementation. No reuse clearance or official affiliation is claimed. User-entered references must be validated; storing a link never makes the server fetch it. Opening an official resource is a user browser action, not an in-app lab runner. No account scraping, credentials, progress-sync API assumption, crawler or background source check is included.
+
+## Scheduler direction
+
+Use the original [SM-2 description](https://super-memory.com/english/ol/sm2.htm) as a documented starting point for GS-304. It adapts intervals using self-rated recall and an easiness factor. Write an original, versioned implementation and identify every adaptation, including bounded same-session repeats, rating corrections, interval caps and scheduling-time semantics. Pin the policy used by each review so future changes cannot silently rewrite history. This is scheduling based on user ratings, not a validated measure of cybersecurity mastery. No additional library or optimizer is selected/installed by this plan.
+
+## Data, content and scope boundaries
+
+- Reuse the existing single-user trust boundary, server-side parameterized SQLite, strict schemas, escaped/limited Markdown and UTC persistence with local date display. Do not expose arbitrary fetch/execution endpoints.
+- Preserve notebook, sessions, tasks, manual due reviews, research mappings and saved briefings. Version new learning content/attempts and reject stale edits. Prefer archiving over deletion; no automatic erasure. Exports/backups contain private study material and must be bounded and labeled.
+- Keep manually scheduled reviews distinct from adaptive card schedules. Explicitly linked attempts/session time must not inflate completed study totals. A selected quiz sample's accuracy is not a whole-topic mastery score.
+- New questions are manual/original or deterministic source-grounded drafts. User review/correction is mandatory for drafts; missing source answers remain unknown. Publisher news remains excluded from new saved briefings and automatic question-draft copying. No notes or study content leaves the app.
+- Static secure-coding questions are inert text. SOC simulation, PhishGuard, executable VulnLab, AI tutors, automatic grading of reasoning, public hosting, authentication and multi-user access remain outside this plan.
+
+## Specification coverage and honest deferrals
+
+GS-301/302 cover Academy topic/lab/difficulty/completion/notes/attempts/time/review concepts and official links. GS-303/304 cover cards, scheduling and auditable adaptive review. GS-305 covers editable local question drafts from permitted selected research/training/notes/topics; publisher article extraction and AI generation remain deferred. GS-306 covers scenarios, multiple choice, short answers, static code-review and interview prompts with explicit grading limits. GS-307 covers observable weakness/review patterns and study analytics. GS-308 must record any remaining gaps instead of claiming every module wishlist is complete.
+
+Next action, when implementation is requested: **GS-301 Academy topic and lab tracker**. No feature, schema migration, dependency or navigation change was implemented in this planning update.

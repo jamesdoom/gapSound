@@ -1,5 +1,11 @@
 # Changelog
 
+## Local learning-platform plan — 2026-12-02
+
+- Added eight proposed Academy/CyberRecall updates covering manual tracking, attempts, cards, adaptive review, editable question drafts, quizzes, measured analytics and acceptance.
+- Verified official topic references and reviewed website terms/SM-2 source for planning; no content mirroring, synchronization, live AI or executable labs are included.
+- Planning only: no runtime, schema, dependency or navigation implementation changed; Phase 2 live requirements remain deferred.
+
 ## AI-disabled decision — 2026-12-02
 
 - Reviewed official model, standard pricing, structured-output and data-handling documentation; prepared a concrete pilot/provider/spending/outbound proposal.

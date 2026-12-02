@@ -17,6 +17,23 @@ Phase 1 is closed. The user authorized Phase 2 updates 1–8 on December 1. See 
 
 December 2 continuation: Update 1's [decision record](docs/LIVE_AI_DECISION.md) is complete: the user chose to keep live AI disabled and expressed a public-CVE/CISA-only preference for future reconsideration. No provider/spending or transmission is approved. Updates 2–5 in the [continuation roadmap](docs/NEXT_SESSION_ROADMAP.md) are deferred. The user authorized planning local Academy/CyberRecall next; implementation remains a separate instruction. Full Phase 2 remains open.
 
+## Phase 3 plan — implementation not started
+
+The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) on December 2. All eight entries below are planned; none is implemented by this documentation update. Phase 2's deferred live-AI gates remain tracked separately.
+
+| ID     | Planned update                                             | Status                                    |
+| ------ | ---------------------------------------------------------- | ----------------------------------------- |
+| GS-301 | Academy topic and lab tracker                              | Planned; first implementation slice       |
+| GS-302 | Academy attempts, notes and study connections              | Planned; after GS-301                     |
+| GS-303 | CyberRecall decks and flashcard authoring                  | Planned                                   |
+| GS-304 | Adaptive spaced repetition and recoverable review sessions | Planned; after GS-303                     |
+| GS-305 | Deterministic source-to-question drafts                    | Planned; requires authoring/source review |
+| GS-306 | Scenario quizzes, feedback and attempt history             | Planned                                   |
+| GS-307 | Daily learning integration and measured analytics          | Planned; after learning slices            |
+| GS-308 | Learning-platform acceptance                               | Planned; no completion implied            |
+
+## Phase 2 implementation record
+
 | ID     | Update                                          | Status                                                                                                                                                                                      |
 | ------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GS-201 | Technology watchlists and stored CVE monitoring | Completed December 1: migration/backup, 196 unit tests, 85 browser/HTTP cases, typecheck/lint/build, audit and secret scan verified; commit/push tracked in handoff                         |
