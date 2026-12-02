@@ -27,6 +27,71 @@ export const recallVersions = sqliteTable("recall_versions", {
   revision: integer("revision").notNull(),
   snapshot: text("snapshot").notNull(),
 });
+export const reviewSessions = sqliteTable("recall_review_sessions", {
+  id: text("id").primaryKey(),
+  deckId: text("deck_id")
+    .notNull()
+    .references(() => recallRecords.id),
+  deckRevision: integer("deck_revision").notNull(),
+  policy: text("policy").notNull(),
+  revision: integer("revision").notNull(),
+  status: text("status").notNull(),
+  position: integer("position").notNull(),
+  total: integer("total").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+export const reviewItems = sqliteTable(
+  "recall_review_items",
+  {
+    sessionId: text("session_id")
+      .notNull()
+      .references(() => reviewSessions.id),
+    ordinal: integer("ordinal").notNull(),
+    cardId: text("card_id")
+      .notNull()
+      .references(() => recallRecords.id),
+    contentSeq: integer("content_seq")
+      .notNull()
+      .references(() => recallVersions.seq),
+    cardRevision: integer("card_revision").notNull(),
+    scheduleRevision: integer("schedule_revision").notNull(),
+    isNew: integer("is_new", { mode: "boolean" }).notNull(),
+    round: text("round").notNull(),
+    status: text("status").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.sessionId, t.ordinal] })],
+);
+export const reviewEvents = sqliteTable("recall_review_events", {
+  id: text("id").primaryKey(),
+  sessionId: text("session_id")
+    .notNull()
+    .references(() => reviewSessions.id),
+  ordinal: integer("ordinal").notNull(),
+  cardId: text("card_id").references(() => recallRecords.id),
+  contentSeq: integer("content_seq").references(() => recallVersions.seq),
+  kind: text("kind").notNull(),
+  policy: text("policy").notNull(),
+  payload: text("payload").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+export const reviewSchedules = sqliteTable("recall_schedules", {
+  cardId: text("card_id")
+    .primaryKey()
+    .references(() => recallRecords.id),
+  revision: integer("revision").notNull(),
+  state: text("state").notNull(),
+  lastEventId: text("last_event_id")
+    .notNull()
+    .references(() => reviewEvents.id),
+});
+export const reviewClock = sqliteTable("recall_review_clock", {
+  id: text("id").primaryKey(),
+  lastSeenAt: text("last_seen_at"),
+});
+
 export const dailyBriefings = sqliteTable("daily_briefings", {
   id: text("id").primaryKey(),
   day: text("day").notNull(),

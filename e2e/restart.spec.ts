@@ -469,6 +469,82 @@ test("full Next.js restart preserves the complete personal workspace", async ({
           })
         ).ok(),
       ).toBe(true);
+    const reviewDeck = crypto.randomUUID();
+    for (const data of [
+      {
+        action: "create",
+        id: reviewDeck,
+        deckId: null,
+        deckRevision: null,
+        document: {
+          kind: "deck",
+          title: "Restart review queue",
+          description: "",
+        },
+      },
+      ...[1, 2].map((n) => ({
+        action: "create",
+        id: crypto.randomUUID(),
+        deckId: reviewDeck,
+        deckRevision: 1,
+        document: {
+          kind: "card",
+          prompt: "Restart review prompt " + n,
+          answer: "Frozen review answer",
+          explanation: "Saved explanation",
+          tags: ["restart"],
+          provenance: [],
+        },
+      })),
+    ])
+      expect(
+        (
+          await context.request.post("/api/recall", {
+            headers: { Origin: baseURL },
+            data,
+          })
+        ).ok(),
+      ).toBe(true);
+    expect(
+      (
+        await context.request.post("/api/recall-review", {
+          headers: { Origin: baseURL },
+          data: {
+            action: "start",
+            id: crypto.randomUUID(),
+            deckId: reviewDeck,
+            deckRevision: 1,
+          },
+        })
+      ).ok(),
+    ).toBe(true);
+    const reviewStep = async (action: string, q?: number) => {
+      const view = await (
+        await context.request.get("/api/recall-review")
+      ).json();
+      expect(
+        (
+          await context.request.post("/api/recall-review", {
+            headers: { Origin: baseURL },
+            data: {
+              action,
+              id: crypto.randomUUID(),
+              sessionId: view.active.id,
+              revision: view.active.revision,
+              ordinal: view.active.position,
+              ...(q === undefined ? {} : { q }),
+            },
+          })
+        ).ok(),
+      ).toBe(true);
+    };
+    await reviewStep("reveal");
+    await reviewStep("rate", 4);
+    await reviewStep("reveal");
+    const reviewBefore = await (
+      await context.request.get("/api/recall-review")
+    ).json();
+    expect(reviewBefore.active.current.answer).toBe("Frozen review answer");
     const recallBefore = await Promise.all(
       [recallDeck, recallCard].map(async (id) =>
         (await context.request.get("/api/recall?id=" + id)).json(),
@@ -567,6 +643,14 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         await context.request.get("/api/recall?export=1&deckId=" + recallDeck)
       ).json(),
     ).toEqual(recallExportBefore);
+    expect(
+      await (await context.request.get("/api/recall-review")).json(),
+    ).toEqual(reviewBefore);
+    await reviewStep("rate", 0);
+    const reviewAfterRestart = await (
+      await context.request.get("/api/recall-review")
+    ).json();
+    expect(reviewAfterRestart.active.current.round).toBe("practice");
     const epssAfterRestart = await (
       await context.request.get("/api/cves?q=CVE-2099-99999")
     ).json();
@@ -736,6 +820,14 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         await context.request.get("/api/recall?export=1&deckId=" + recallDeck)
       ).json(),
     ).toEqual(recallExportBefore);
+    expect(
+      await (await context.request.get("/api/recall-review")).json(),
+    ).toEqual(reviewAfterRestart);
+    await reviewStep("reveal");
+    await reviewStep("practice");
+    expect(
+      (await (await context.request.get("/api/recall-review")).json()).active,
+    ).toBeNull();
     expect(await (await context.request.get("/api/ai")).json()).toEqual(
       aiBefore,
     );

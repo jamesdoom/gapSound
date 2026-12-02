@@ -1,6 +1,6 @@
 # CyberRecall authoring — GS-303, December 2, 2026
 
-CyberRecall is a local manual deck and flashcard library. It provides authored prompts, answers, explanations, topic tags and user-entered provenance references. Scheduling, ratings/review sessions, deterministic drafts, quizzes and measured analytics remain GS-304–GS-307. There is no AI generation, automatic grading, mastery claim, synchronization, executable code or paid service.
+CyberRecall is a local manual deck and flashcard library. It provides authored prompts, answers, explanations, topic tags and user-entered provenance references. GS-304 now adds [recoverable spaced repetition and auditable self-ratings](RECALL_REVIEW.md). Deterministic drafts, quizzes and measured analytics remain GS-305–GS-307. There is no AI generation, automatic grading, mastery claim, synchronization, executable code or paid service.
 
 ## Authoring and history
 

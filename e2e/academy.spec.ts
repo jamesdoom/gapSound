@@ -22,7 +22,9 @@ test("Academy records manual progress, keeps versions and drafts through conflic
     .getByRole("textbox", { name: "Official Academy reference", exact: true })
     .fill("https://portswigger.net/web-security/sql-injection/lab-synthetic");
   await panel.getByRole("button", { name: "Save lab", exact: true }).click();
-  await expect(panel.getByRole("status")).toContainText("Lab saved locally");
+  await expect(
+    panel.getByRole("status").filter({ hasText: "Lab saved locally" }),
+  ).toBeVisible();
   await expect(
     panel.getByRole("heading", { name: "Academy tracker", exact: true }),
   ).toBeFocused();
@@ -47,7 +49,9 @@ test("Academy records manual progress, keeps versions and drafts through conflic
   await panel
     .getByRole("button", { name: "Save lab changes", exact: true })
     .click();
-  await expect(panel.getByRole("status")).toContainText("Lab saved locally");
+  await expect(
+    panel.getByRole("status").filter({ hasText: "Lab saved locally" }),
+  ).toBeVisible();
   await panel
     .getByRole("button", { name: "Edit " + title, exact: true })
     .click();
@@ -131,7 +135,9 @@ test("Academy records manual progress, keeps versions and drafts through conflic
   await panel
     .getByRole("button", { name: "Archive " + title, exact: true })
     .click();
-  await expect(panel.getByRole("status")).toContainText("Lab archived");
+  await expect(
+    panel.getByRole("status").filter({ hasText: "Lab archived" }),
+  ).toBeVisible();
   await panel
     .getByRole("combobox", { name: "Show archived labs", exact: true })
     .selectOption("archived");
@@ -141,7 +147,9 @@ test("Academy records manual progress, keeps versions and drafts through conflic
   await panel
     .getByRole("button", { name: "Restore " + title, exact: true })
     .click();
-  await expect(panel.getByRole("status")).toContainText("Lab restored");
+  await expect(
+    panel.getByRole("status").filter({ hasText: "Lab restored" }),
+  ).toBeVisible();
   const history = await (
     await request.get("/api/academy?id=" + record.id)
   ).json();

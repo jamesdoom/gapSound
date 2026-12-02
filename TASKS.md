@@ -19,14 +19,14 @@ December 2 continuation: Update 1's [decision record](docs/LIVE_AI_DECISION.md) 
 
 ## Phase 3 — local learning platform
 
-The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) on December 2. The user then authorized GS-301 implementation with no costs and explicitly requested GS-302. GS-301–GS-303 are implemented and verified; GS-304–GS-308 remain planned. Phase 2's deferred live-AI gates remain tracked separately.
+The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) on December 2. The user authorized GS-301 through GS-304 as separate implementation updates under the standing no-cost constraint. GS-301–GS-304 are implemented and verified; GS-305–GS-308 remain planned. Phase 2's deferred live-AI gates remain tracked separately.
 
 | ID     | Planned update                                             | Status                                                                                                                               |
 | ------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | GS-301 | Academy topic and lab tracker                              | Completed: local manual tracker/history; migration/backup, 296 tests and 114 browser cases verified; see docs/ACADEMY.md             |
 | GS-302 | Academy attempts, notes and study connections              | Completed: bounded attempts, versioned journals, explicit notebook/session/review links; migration 0019 and restart/restore verified |
 | GS-303 | CyberRecall decks and flashcard authoring                  | Completed: local authoring/history/archive and frozen paginated exports; see docs/CYBERRECALL.md                                     |
-| GS-304 | Adaptive spaced repetition and recoverable review sessions | Planned; after GS-303                                                                                                                |
+| GS-304 | Adaptive spaced repetition and recoverable review sessions | Completed: pinned policy, saved queues, auditable corrections and UTC/resource fences; see docs/RECALL_REVIEW.md                     |
 | GS-305 | Deterministic source-to-question drafts                    | Planned; requires authoring/source review                                                                                            |
 | GS-306 | Scenario quizzes, feedback and attempt history             | Planned                                                                                                                              |
 | GS-307 | Daily learning integration and measured analytics          | Planned; after learning slices                                                                                                       |

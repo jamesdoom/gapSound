@@ -1,5 +1,12 @@
 # Changelog
 
+## GS-304 recoverable spaced repetition — 2026-12-02
+
+- Added a documented versioned SM-2 adaptation, explicit six-point self-ratings, UTC due instants and bounded practice.
+- Added saved reveal/queue recovery, atomic schedule/event updates, stale-source/session protection and idempotent action receipts.
+- Added append-only latest-rating corrections, daily/queue/history limits and conservative backward-clock handling.
+- Added migration 0021 after verified backup, algorithm/security/accessibility coverage and actual restart/restored-app review completion. No AI calls or paid services.
+
 ## GS-303 CyberRecall authoring — 2026-12-02
 
 - Activated manual local deck/card authoring with prompts, answers, explanations, topic tags and safe provenance links.

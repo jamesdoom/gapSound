@@ -4,6 +4,7 @@ import type { RecallDocument, RecallRecord } from "@/lib/recall";
 import type { listRecall, readRecall, exportRecall } from "@/services/recall";
 import { safeUrl } from "@/lib/security";
 import { SafeMarkdown } from "./safe-markdown";
+import { RecallReviewPanel } from "./recall-review-panel";
 type Kind = "deck" | "card";
 const fresh = (kind: Kind) => ({
   id: crypto.randomUUID(),
@@ -99,15 +100,20 @@ export const RecallPanel = memo(function RecallPanel() {
       </h2>
       <p>
         Manual local decks and flashcards. Prompts, answers and explanations are
-        your authored content. Adaptive scheduling, ratings and quizzes remain
-        planned; no mastery or automatic grading is claimed. Nothing is sent to
-        AI.
+        your authored content. Spaced repetition uses explicit self-ratings;
+        quizzes remain planned. No mastery or automatic grading is claimed.
+        Nothing is sent to AI.
       </p>
       <p>
         Saved versions and archived records are retained in unencrypted local
         backups. Leaving this module discards unsaved drafts.
       </p>
       {error && <p role="alert">{error}</p>}
+      <RecallReviewPanel
+        deckId={deck?.id}
+        deckRevision={deck?.revision}
+        archived={!!deck?.archivedAt}
+      />
       <Collection
         kind="deck"
         onOpen={open}

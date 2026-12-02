@@ -9,6 +9,12 @@ import {
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { RecallPanel } from "../src/components/recall-panel";
+const emptyReview = {
+  active: null,
+  availability: null,
+  history: { items: [], total: 0, page: 1, totalPages: 1 },
+  clockBlocked: false,
+};
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
@@ -28,23 +34,31 @@ it("does not reopen a closed deck when its delayed context reload completes", as
   vi.stubGlobal(
     "fetch",
     vi.fn((url: string) =>
-      url.includes("?id=")
-        ? new Promise((resolve) => {
-            finish = resolve;
-          })
-        : Promise.resolve({
-            ok: true,
-            json: async () =>
-              url.includes("kind=card")
-                ? { deck: record, items: [], total: 0, page: 1, totalPages: 1 }
-                : {
-                    deck: null,
-                    items: [record],
-                    total: 1,
-                    page: 1,
-                    totalPages: 1,
-                  },
-          }),
+      url.startsWith("/api/recall-review")
+        ? Promise.resolve({ ok: true, json: async () => emptyReview })
+        : url.includes("?id=")
+          ? new Promise((resolve) => {
+              finish = resolve;
+            })
+          : Promise.resolve({
+              ok: true,
+              json: async () =>
+                url.includes("kind=card")
+                  ? {
+                      deck: record,
+                      items: [],
+                      total: 0,
+                      page: 1,
+                      totalPages: 1,
+                    }
+                  : {
+                      deck: null,
+                      items: [record],
+                      total: 1,
+                      page: 1,
+                      totalPages: 1,
+                    },
+            }),
     ),
   );
   render(<RecallPanel />);
@@ -85,9 +99,11 @@ it("retains an editor's original revision and private draft through list reload 
   const fetcher = vi.fn(async (_url: string, init?: RequestInit) => ({
     ok: !init,
     json: async () =>
-      init
-        ? { error: "Record changed. Your draft is preserved." }
-        : { items: [record], total: 1, page: 1, totalPages: 1, deck: null },
+      _url.startsWith("/api/recall-review")
+        ? emptyReview
+        : init
+          ? { error: "Record changed. Your draft is preserved." }
+          : { items: [record], total: 1, page: 1, totalPages: 1, deck: null },
   }));
   vi.stubGlobal("fetch", fetcher);
   render(<RecallPanel />);
