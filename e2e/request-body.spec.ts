@@ -76,6 +76,7 @@ test("all JSON mutation routes close rejected-body connections", async ({
     "recall",
     "recall-review",
     "question-drafts",
+    "quizzes",
     "briefing-analysis",
     "watchlists",
     "objectives",

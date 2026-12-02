@@ -8,7 +8,7 @@ A local cybersecurity intelligence and training workspace. The name reflects def
 
 - Web Security Academy offers manual lab/topic tracking, revision history, archive/restore, personal study journals, immutable attempts, explicit notebook/completed-session links and concept reviews. Twelve official topic references are packaged; there is no account sync or lab runner. [Behavior and limits](docs/ACADEMY.md).
 
-CyberRecall supports manual decks/cards, content history, archive/restore and private paginated JSON export. [Authoring limits](docs/CYBERRECALL.md). Its [spaced-repetition policy](docs/RECALL_REVIEW.md) adds recoverable review queues, self-ratings and auditable corrections. [Local source-to-question drafts](docs/QUESTION_DRAFTS.md) provide editable quote/cloze/outline templates with required review and frozen source receipts. Quizzes remain planned.
+CyberRecall supports manual decks/cards, content history, archive/restore and private paginated JSON export. [Authoring limits](docs/CYBERRECALL.md). Its [spaced-repetition policy](docs/RECALL_REVIEW.md) adds recoverable review queues, self-ratings and auditable corrections. [Local source-to-question drafts](docs/QUESTION_DRAFTS.md) provide editable quote/cloze/outline templates with required review and frozen source receipts. [Scenario quizzes](docs/SCENARIO_QUIZZES.md) add frozen authored keys, written self-assessment and recoverable attempts.
 
 Live AI remains disabled to avoid costs for now and can be revisited after the project is established. The [local Academy/CyberRecall roadmap](docs/PHASE_3_ROADMAP.md) is underway; later slices remain planned.
 

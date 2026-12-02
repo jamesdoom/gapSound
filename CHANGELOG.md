@@ -1,5 +1,12 @@
 # Changelog
 
+## GS-306 scenario quizzes — 2026-12-02
+
+- Added reviewed versioned quiz authoring and an explicit original four-question sampler.
+- Added deterministic multiple-choice feedback, written/interview/static-code guides and separate self-assessment.
+- Added frozen recoverable attempts, saved drafts, immutable answer/action history and additive migration 0023.
+- Preserved card schedules/training data; no executable content, AI calls or costs. Daily learning remains GS-307; native acceptance remains GS-308.
+
 ## GS-305 deterministic question drafts — 2026-12-02
 
 - Added selected local CVE/CISA, notebook excerpt, completed-training and topic quote/cloze/outline templates with honest missing answers.

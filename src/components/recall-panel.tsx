@@ -7,6 +7,7 @@ import { SafeMarkdown } from "./safe-markdown";
 import { RecallReviewPanel } from "./recall-review-panel";
 import { QuestionDraftPanel } from "./question-draft-panel";
 import { DraftOrigin } from "./draft-origin";
+import { QuizPanel } from "./quiz-panel";
 type Kind = "deck" | "card";
 const fresh = (kind: Kind) => ({
   id: crypto.randomUUID(),
@@ -107,7 +108,8 @@ export const RecallPanel = memo(function RecallPanel() {
       <p>
         Manual local decks and flashcards. Prompts, answers and explanations are
         your authored content. Spaced repetition uses explicit self-ratings;
-        quizzes remain planned. No mastery or automatic grading is claimed.
+        quizzes separate authored-key multiple-choice scores from written
+        self-assessment. No mastery or automatic free-text grading is claimed.
         Nothing is sent to AI.
       </p>
       <p>
@@ -115,6 +117,7 @@ export const RecallPanel = memo(function RecallPanel() {
         backups. Leaving this module discards unsaved drafts.
       </p>
       {error && <p role="alert">{error}</p>}
+      <QuizPanel />
       <RecallReviewPanel
         deckId={deck?.id}
         deckRevision={deck?.revision}

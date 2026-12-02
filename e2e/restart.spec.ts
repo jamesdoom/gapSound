@@ -626,6 +626,77 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       sourceExportBefore.draftOrigins[1].receipt.source.notices ??
         sourceExportBefore.draftOrigins[0].receipt.source.notices,
     ).toBeTruthy();
+    const quizId = crypto.randomUUID(),
+      quizAttemptId = crypto.randomUUID();
+    expect(
+      (
+        await context.request.post("/api/quizzes", {
+          headers: { Origin: baseURL },
+          data: { mode: "author", payload: { action: "starter", id: quizId } },
+        })
+      ).ok(),
+    ).toBe(true);
+    const originalQuiz = await (
+      await context.request.get("/api/quizzes?id=" + quizId)
+    ).json();
+    expect(
+      (
+        await context.request.post("/api/quizzes", {
+          headers: { Origin: baseURL },
+          data: {
+            mode: "attempt",
+            payload: {
+              action: "start",
+              id: quizAttemptId,
+              quizId,
+              quizRevision: 1,
+            },
+          },
+        })
+      ).ok(),
+    ).toBe(true);
+    const quizStep = async (
+      action: string,
+      extra: Record<string, unknown> = {},
+    ) => {
+      const view = await (
+        await context.request.get("/api/quizzes?mode=attempts")
+      ).json();
+      expect(
+        (
+          await context.request.post("/api/quizzes", {
+            headers: { Origin: baseURL },
+            data: {
+              mode: "attempt",
+              payload: {
+                action,
+                id: crypto.randomUUID(),
+                attemptId: view.active.id,
+                revision: view.active.revision,
+                ordinal: view.active.position,
+                ...extra,
+              },
+            },
+          })
+        ).ok(),
+      ).toBe(true);
+    };
+    await quizStep("submit", {
+      answer: {
+        choiceId: originalQuiz.quiz.document.questions[0].correctChoiceId,
+        text: "",
+      },
+    });
+    await quizStep("advance");
+    await quizStep("save-answer", {
+      answer: { choiceId: null, text: "Persistent quiz response **evidence**" },
+    });
+    const quizAttemptBefore = await (
+      await context.request.get(
+        "/api/quizzes?mode=attempts&attemptId=" + quizAttemptId,
+      )
+    ).json();
+    expect(quizAttemptBefore.active.current.question.guide).toBeNull();
     const recallBefore = await Promise.all(
       [recallDeck, recallCard].map(async (id) =>
         (await context.request.get("/api/recall?id=" + id)).json(),
@@ -736,6 +807,23 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         await context.request.get("/api/recall?export=1&deckId=" + draftDeck)
       ).json(),
     ).toEqual(sourceExportBefore);
+    expect(
+      await (
+        await context.request.get(
+          "/api/quizzes?mode=attempts&attemptId=" + quizAttemptId,
+        )
+      ).json(),
+    ).toEqual(quizAttemptBefore);
+    await quizStep("submit", {
+      answer: { choiceId: null, text: "Persistent quiz response **evidence**" },
+    });
+    await quizStep("assess", { rating: "partial" });
+    await quizStep("advance");
+    const quizAfterRestart = await (
+      await context.request.get(
+        "/api/quizzes?mode=attempts&attemptId=" + quizAttemptId,
+      )
+    ).json();
     expect(
       await (await context.request.get("/api/recall-review")).json(),
     ).toEqual(reviewBefore);
@@ -925,6 +1013,30 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         await context.request.get("/api/recall?export=1&deckId=" + draftDeck)
       ).json(),
     ).toEqual(sourceExportBefore);
+    expect(
+      await (
+        await context.request.get(
+          "/api/quizzes?mode=attempts&attemptId=" + quizAttemptId,
+        )
+      ).json(),
+    ).toEqual(quizAfterRestart);
+    await quizStep("skip");
+    await quizStep("submit", {
+      answer: { choiceId: null, text: "Restored static code review response" },
+    });
+    await quizStep("assess", { rating: "needs-work" });
+    await quizStep("advance");
+    const finishedQuiz = await (
+      await context.request.get(
+        "/api/quizzes?mode=attempts&attemptId=" + quizAttemptId,
+      )
+    ).json();
+    expect(finishedQuiz.detail.attempt.status).toBe("completed");
+    expect(finishedQuiz.detail.attempt.score.choice.correct).toBe(1);
+    expect(finishedQuiz.detail.attempt.score.written.selfAssessed).toBe(2);
+    expect(finishedQuiz.detail.questions[1].answer.answer.text).toBe(
+      "Persistent quiz response **evidence**",
+    );
     expect(
       await (await context.request.get("/api/recall-review")).json(),
     ).toEqual(reviewAfterRestart);

@@ -5,6 +5,67 @@ import {
   sqliteTable,
   text,
 } from "drizzle-orm/sqlite-core";
+export const scenarioQuizzes = sqliteTable("recall_quizzes", {
+  id: text("id").primaryKey(),
+  revision: integer("revision").notNull(),
+  document: text("document").notNull(),
+  searchText: text("search_text").notNull(),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+  archivedAt: text("archived_at"),
+  initialHash: text("initial_hash").notNull(),
+});
+export const scenarioQuizVersions = sqliteTable(
+  "recall_quiz_versions",
+  {
+    quizId: text("quiz_id")
+      .notNull()
+      .references(() => scenarioQuizzes.id),
+    revision: integer("revision").notNull(),
+    document: text("document").notNull(),
+    archivedAt: text("archived_at"),
+    savedAt: text("saved_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.quizId, t.revision] })],
+);
+export const scenarioQuizAttempts = sqliteTable("recall_quiz_attempts", {
+  seq: integer("seq").primaryKey({ autoIncrement: true }),
+  id: text("id").notNull().unique(),
+  policy: text("policy").notNull(),
+  quizId: text("quiz_id")
+    .notNull()
+    .references(() => scenarioQuizzes.id),
+  quizRevision: integer("quiz_revision").notNull(),
+  revision: integer("revision").notNull(),
+  position: integer("position").notNull(),
+  status: text("status").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+export const scenarioQuizAnswers = sqliteTable(
+  "recall_quiz_answers",
+  {
+    attemptId: text("attempt_id")
+      .notNull()
+      .references(() => scenarioQuizAttempts.id),
+    ordinal: integer("ordinal").notNull(),
+    snapshot: text("snapshot").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.attemptId, t.ordinal] })],
+);
+export const scenarioQuizEvents = sqliteTable("recall_quiz_events", {
+  seq: integer("seq").primaryKey({ autoIncrement: true }),
+  id: text("id").notNull().unique(),
+  attemptId: text("attempt_id")
+    .notNull()
+    .references(() => scenarioQuizAttempts.id),
+  ordinal: integer("ordinal").notNull(),
+  kind: text("kind").notNull(),
+  payload: text("payload").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});
 export const recallRecords = sqliteTable("recall_records", {
   id: text("id").primaryKey(),
   kind: text("kind").notNull(),

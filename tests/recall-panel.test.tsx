@@ -15,6 +15,14 @@ const emptyReview = {
   history: { items: [], total: 0, page: 1, totalPages: 1 },
   clockBlocked: false,
 };
+const quizReply = (url: string) =>
+  url.includes("mode=attempts")
+    ? {
+        active: null,
+        history: { items: [], page: 1, totalPages: 1, total: 0 },
+        detail: null,
+      }
+    : { items: [], page: 1, totalPages: 1, total: 0 };
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
@@ -34,31 +42,33 @@ it("does not reopen a closed deck when its delayed context reload completes", as
   vi.stubGlobal(
     "fetch",
     vi.fn((url: string) =>
-      url.startsWith("/api/recall-review")
-        ? Promise.resolve({ ok: true, json: async () => emptyReview })
-        : url.includes("?id=")
-          ? new Promise((resolve) => {
-              finish = resolve;
-            })
-          : Promise.resolve({
-              ok: true,
-              json: async () =>
-                url.includes("kind=card")
-                  ? {
-                      deck: record,
-                      items: [],
-                      total: 0,
-                      page: 1,
-                      totalPages: 1,
-                    }
-                  : {
-                      deck: null,
-                      items: [record],
-                      total: 1,
-                      page: 1,
-                      totalPages: 1,
-                    },
-            }),
+      url.startsWith("/api/quizzes")
+        ? Promise.resolve({ ok: true, json: async () => quizReply(url) })
+        : url.startsWith("/api/recall-review")
+          ? Promise.resolve({ ok: true, json: async () => emptyReview })
+          : url.includes("?id=")
+            ? new Promise((resolve) => {
+                finish = resolve;
+              })
+            : Promise.resolve({
+                ok: true,
+                json: async () =>
+                  url.includes("kind=card")
+                    ? {
+                        deck: record,
+                        items: [],
+                        total: 0,
+                        page: 1,
+                        totalPages: 1,
+                      }
+                    : {
+                        deck: null,
+                        items: [record],
+                        total: 1,
+                        page: 1,
+                        totalPages: 1,
+                      },
+              }),
     ),
   );
   render(<RecallPanel />);
@@ -99,11 +109,13 @@ it("retains an editor's original revision and private draft through list reload 
   const fetcher = vi.fn(async (_url: string, init?: RequestInit) => ({
     ok: !init,
     json: async () =>
-      _url.startsWith("/api/recall-review")
-        ? emptyReview
-        : init
-          ? { error: "Record changed. Your draft is preserved." }
-          : { items: [record], total: 1, page: 1, totalPages: 1, deck: null },
+      _url.startsWith("/api/quizzes")
+        ? quizReply(_url)
+        : _url.startsWith("/api/recall-review")
+          ? emptyReview
+          : init
+            ? { error: "Record changed. Your draft is preserved." }
+            : { items: [record], total: 1, page: 1, totalPages: 1, deck: null },
   }));
   vi.stubGlobal("fetch", fetcher);
   render(<RecallPanel />);

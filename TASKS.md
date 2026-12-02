@@ -19,7 +19,7 @@ December 2 continuation: Update 1's [decision record](docs/LIVE_AI_DECISION.md) 
 
 ## Phase 3 — local learning platform
 
-The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) on December 2. The user authorized GS-301 through GS-305 as separate implementation updates under the standing no-cost constraint. GS-301–GS-305 are implemented and verified; GS-306–GS-308 remain planned. Phase 2's deferred live-AI gates remain tracked separately.
+The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) on December 2. The user authorized GS-301 through GS-306 as separate implementation updates under the standing no-cost constraint. GS-301–GS-306 are implemented and verified; GS-307–GS-308 remain planned. Phase 2's deferred live-AI gates remain tracked separately.
 
 | ID     | Planned update                                             | Status                                                                                                                               |
 | ------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -28,7 +28,7 @@ The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) 
 | GS-303 | CyberRecall decks and flashcard authoring                  | Completed: local authoring/history/archive and frozen paginated exports; see docs/CYBERRECALL.md                                     |
 | GS-304 | Adaptive spaced repetition and recoverable review sessions | Completed: pinned policy, saved queues, auditable corrections and UTC/resource fences; see docs/RECALL_REVIEW.md                     |
 | GS-305 | Deterministic source-to-question drafts                    | Completed: explicit local templates, reviewed saves, immutable origins and export v2; see docs/QUESTION_DRAFTS.md                    |
-| GS-306 | Scenario quizzes, feedback and attempt history             | Planned                                                                                                                              |
+| GS-306 | Scenario quizzes, feedback and attempt history             | Completed: frozen authored keys, written self-assessment, saved drafts and immutable attempts; see docs/SCENARIO_QUIZZES.md          |
 | GS-307 | Daily learning integration and measured analytics          | Planned; after learning slices                                                                                                       |
 | GS-308 | Learning-platform acceptance                               | Planned; no completion implied                                                                                                       |
 
