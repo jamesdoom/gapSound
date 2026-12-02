@@ -1,5 +1,12 @@
 # Changelog
 
+## GS-305 deterministic question drafts — 2026-12-02
+
+- Added selected local CVE/CISA, notebook excerpt, completed-training and topic quote/cloze/outline templates with honest missing answers.
+- Added an editable preview, required renewed review, source/deck change fences and atomic card/history/origin saves.
+- Preserved immutable source/version/hash, excerpts, original proposals, initial reviewed cards and applicable notices in history/backups/export v2; byte-limited pages adapt their card count.
+- Added reviewed migration 0022 after verified private backup, expanded privacy/security/browser tests and restart/restore origin/export checks. No AI calls, paid services or publisher-news extraction.
+
 ## GS-304 recoverable spaced repetition — 2026-12-02
 
 - Added a documented versioned SM-2 adaptation, explicit six-point self-ratings, UTC due instants and bounded practice.

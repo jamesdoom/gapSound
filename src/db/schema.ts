@@ -27,6 +27,14 @@ export const recallVersions = sqliteTable("recall_versions", {
   revision: integer("revision").notNull(),
   snapshot: text("snapshot").notNull(),
 });
+export const recallDraftOrigins = sqliteTable("recall_draft_origins", {
+  cardId: text("card_id")
+    .primaryKey()
+    .references(() => recallRecords.id),
+  receipt: text("receipt").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});
 export const reviewSessions = sqliteTable("recall_review_sessions", {
   id: text("id").primaryKey(),
   deckId: text("deck_id")

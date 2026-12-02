@@ -5,6 +5,8 @@ import type { listRecall, readRecall, exportRecall } from "@/services/recall";
 import { safeUrl } from "@/lib/security";
 import { SafeMarkdown } from "./safe-markdown";
 import { RecallReviewPanel } from "./recall-review-panel";
+import { QuestionDraftPanel } from "./question-draft-panel";
+import { DraftOrigin } from "./draft-origin";
 type Kind = "deck" | "card";
 const fresh = (kind: Kind) => ({
   id: crypto.randomUUID(),
@@ -56,6 +58,9 @@ function Content({ record }: { record: RecallRecord }) {
 export const RecallPanel = memo(function RecallPanel() {
   const [deck, setDeck] = useState<RecallRecord>(),
     [cardDirty, setCardDirty] = useState(false);
+  const [draftDirty, setDraftDirty] = useState(false),
+    [cardsReload, setCardsReload] = useState(0);
+  const draftSaved = useCallback(() => setCardsReload((n) => n + 1), []);
   const [error, setError] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const contextGeneration = useRef(0),
@@ -75,6 +80,7 @@ export const RecallPanel = memo(function RecallPanel() {
       invalidateContext();
       setDeck(r);
       setCardDirty(false);
+      setDraftDirty(false);
       setError("");
     },
     [invalidateContext],
@@ -118,7 +124,7 @@ export const RecallPanel = memo(function RecallPanel() {
         kind="deck"
         onOpen={open}
         locked={!!deck}
-        blockOpen={cardDirty}
+        blockOpen={cardDirty || draftDirty}
       />
       {deck && (
         <section aria-labelledby="recall-deck-title">
@@ -136,6 +142,7 @@ export const RecallPanel = memo(function RecallPanel() {
                 invalidateContext();
                 setDeck(undefined);
                 setCardDirty(false);
+                setDraftDirty(false);
                 heading.current?.focus();
               }}
             >
@@ -155,6 +162,15 @@ export const RecallPanel = memo(function RecallPanel() {
             kind="card"
             parent={deck}
             onDirty={setCardDirty}
+            reloadKey={cardsReload}
+          />
+          <QuestionDraftPanel
+            key={deck.id + "-draft"}
+            deckId={deck.id}
+            deckRevision={deck.revision}
+            archived={!!deck.archivedAt}
+            onDirty={setDraftDirty}
+            onSaved={draftSaved}
           />
           <RecallExport key={deck.id} deckId={deck.id} />
         </section>
@@ -169,6 +185,7 @@ const Collection = memo(function Collection({
   onDirty,
   locked = false,
   blockOpen = false,
+  reloadKey = 0,
 }: {
   kind: Kind;
   parent?: RecallRecord;
@@ -176,6 +193,7 @@ const Collection = memo(function Collection({
   onDirty?: (d: boolean) => void;
   locked?: boolean;
   blockOpen?: boolean;
+  reloadKey?: number;
 }) {
   const [data, setData] = useState<Awaited<ReturnType<typeof listRecall>>>(),
     [history, setHistory] = useState<Awaited<ReturnType<typeof readRecall>>>();
@@ -238,7 +256,7 @@ const Collection = memo(function Collection({
       clearTimeout(timer);
       invalidate();
     };
-  }, [load, invalidate]);
+  }, [load, invalidate, reloadKey]);
   function edit(r: RecallRecord) {
     const d = r.document;
     setDraft({
@@ -606,6 +624,9 @@ const Collection = memo(function Collection({
           <summary>
             {kind} version history for {history.record.id}
           </summary>
+          {history.origin && (
+            <DraftOrigin origin={history.origin} cardId={history.record.id} />
+          )}
           {history.history.map((v) => (
             <details key={v.seq}>
               <summary>
@@ -668,7 +689,7 @@ function RecallExport({ deckId }: { deckId: string }) {
       if (!response.ok) throw Error(value.error);
       if (!alive.current) return;
       const url = URL.createObjectURL(
-          new Blob([JSON.stringify(value, null, 2)], {
+          new Blob([JSON.stringify(value)], {
             type: "application/json",
           }),
         ),
@@ -700,9 +721,11 @@ function RecallExport({ deckId }: { deckId: string }) {
       <p>
         Includes this deck and all its cards, including archived records and
         answers, as of a fixed saved-version watermark. Filters and unsaved
-        drafts are excluded. Twenty cards per JSON page, at most 512 KiB.
-        Download every page for the complete set. This is not a backup or an
-        import file; prior content versions remain in database backups.
+        drafts are excluded. Up to twenty cards per JSON page, fewer when
+        original source receipts need space; at most 512 KiB. Format v2 includes
+        immutable draft origins and applicable captured notices. Download every
+        page for the complete set. This is not a backup or an import file; prior
+        content versions remain in database backups.
       </p>
       <div className="input-row">
         <button disabled={pending} onClick={() => void download()}>

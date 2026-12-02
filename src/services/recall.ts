@@ -1,8 +1,19 @@
-import { and, desc, eq, gt, isNull, isNotNull, lte, sql } from "drizzle-orm";
+import {
+  and,
+  desc,
+  eq,
+  gt,
+  isNull,
+  isNotNull,
+  lte,
+  sql,
+  inArray,
+} from "drizzle-orm";
 import { db } from "../db";
 import {
   recallRecords as records,
   recallVersions as versions,
+  recallDraftOrigins as origins,
 } from "../db/schema";
 import {
   recallAction,
@@ -12,6 +23,7 @@ import {
   type RecallRecord,
 } from "../lib/recall";
 import { z } from "zod";
+import { draftReceipt } from "../lib/question-drafts";
 export class RecallError extends Error {
   constructor(
     message: string,
@@ -116,6 +128,13 @@ export async function readRecall(
       .offset((currentPage - 1) * 20);
     return {
       record,
+      origin: await tx
+        .select()
+        .from(origins)
+        .where(eq(origins.cardId, id))
+        .then((rows) =>
+          rows[0] ? stored(rows[0].receipt, draftReceipt.parse) : null,
+        ),
       history: history.map((v) => ({
         seq: v.seq,
         record: stored(v.snapshot, recallRecord.parse),
@@ -130,159 +149,153 @@ export async function updateRecall(
   database: typeof db = db,
   now = new Date(),
 ) {
+  return database.transaction((tx) => writeRecall(input, tx, now));
+}
+export type RecallWriter = Parameters<Parameters<typeof db.transaction>[0]>[0];
+export async function writeRecall(
+  input: unknown,
+  tx: RecallWriter,
+  now = new Date(),
+) {
   const value = recallAction.parse(input);
-  return database.transaction(async (tx) => {
-    const [raw] = await tx
+  const [raw] = await tx.select().from(records).where(eq(records.id, value.id));
+  const current = raw ? project(raw) : null;
+  if (value.action === "create" && current) {
+    const [initial] = await tx
       .select()
-      .from(records)
-      .where(eq(records.id, value.id));
-    const current = raw ? project(raw) : null;
-    if (value.action === "create" && current) {
-      const [initial] = await tx
-        .select()
-        .from(versions)
-        .where(and(eq(versions.recordId, value.id), eq(versions.revision, 1)));
-      const original = initial
-        ? stored(initial.snapshot, recallRecord.parse)
-        : null;
-      if (
-        original &&
-        original.deckId === value.deckId &&
-        JSON.stringify(original.document) === JSON.stringify(value.document)
-      )
-        return { id: value.id };
-      throw new RecallError(
-        "Identifier already used. Inspect saved records before creating another draft.",
-      );
-    }
+      .from(versions)
+      .where(and(eq(versions.recordId, value.id), eq(versions.revision, 1)));
+    const original = initial
+      ? stored(initial.snapshot, recallRecord.parse)
+      : null;
     if (
-      value.action !== "create" &&
-      (!current || current.revision !== value.revision)
+      original &&
+      original.deckId === value.deckId &&
+      JSON.stringify(original.document) === JSON.stringify(value.document)
     )
+      return { id: value.id };
+    throw new RecallError(
+      "Identifier already used. Inspect saved records before creating another draft.",
+    );
+  }
+  if (
+    value.action !== "create" &&
+    (!current || current.revision !== value.revision)
+  )
+    throw new RecallError(
+      "Record changed in another view. Your draft is preserved; explicitly load the latest record.",
+    );
+  const document =
+    value.action === "create" || value.action === "edit"
+      ? value.document
+      : current!.document;
+  if (
+    current &&
+    (current.kind !== document.kind || current.deckId !== value.deckId)
+  )
+    throw new RecallError("Record type and deck cannot be changed.", 400);
+  if (document.kind === "deck") {
+    if (value.deckId !== null || value.deckRevision !== null)
+      throw new RecallError("Decks cannot have a parent.", 400);
+  } else {
+    if (!value.deckId || value.deckRevision === null)
       throw new RecallError(
-        "Record changed in another view. Your draft is preserved; explicitly load the latest record.",
-      );
-    const document =
-      value.action === "create" || value.action === "edit"
-        ? value.document
-        : current!.document;
-    if (
-      current &&
-      (current.kind !== document.kind || current.deckId !== value.deckId)
-    )
-      throw new RecallError("Record type and deck cannot be changed.", 400);
-    if (document.kind === "deck") {
-      if (value.deckId !== null || value.deckRevision !== null)
-        throw new RecallError("Decks cannot have a parent.", 400);
-    } else {
-      if (!value.deckId || value.deckRevision === null)
-        throw new RecallError(
-          "Choose an active deck and its current revision.",
-          400,
-        );
-      const deck = await find(tx, value.deckId);
-      if (
-        deck.kind !== "deck" ||
-        deck.archivedAt ||
-        deck.revision !== value.deckRevision
-      )
-        throw new RecallError(
-          "Deck changed or is archived. Reload the deck before saving; drafts are preserved.",
-        );
-      if (
-        new Set(document.tags).size !== document.tags.length ||
-        new Set(document.provenance).size !== document.provenance.length
-      )
-        throw new RecallError(
-          "Tags and provenance links must be distinct.",
-          400,
-        );
-    }
-    if (value.action === "edit" && current?.archivedAt)
-      throw new RecallError("Restore this record before editing.");
-    if (
-      (value.action === "archive" && current?.archivedAt) ||
-      (value.action === "restore" && !current?.archivedAt)
-    )
-      throw new RecallError(
-        "Archive state changed. Reload before trying again.",
-      );
-    const [count] = await tx
-      .select({ total: sql<number>`count(*)` })
-      .from(versions);
-    if (count.total >= 20000 || (current?.revision ?? 0) >= 500)
-      throw new RecallError(
-        "Content history limit reached (500 versions per record / 20,000 total). History is retained.",
-        429,
-      );
-    if (!current) {
-      const [count] = await tx
-        .select({ total: sql<number>`count(*)` })
-        .from(records)
-        .where(eq(records.kind, document.kind));
-      if (count.total >= (document.kind === "deck" ? 1000 : 10000))
-        throw new RecallError(
-          "CyberRecall record limit reached. Archive retains records and does not free capacity.",
-          429,
-        );
-    }
-    const timestamp = now.toISOString(),
-      record: RecallRecord = {
-        id: value.id,
-        kind: document.kind,
-        deckId: value.deckId,
-        revision: (current?.revision ?? 0) + 1,
-        document,
-        createdAt: current?.createdAt ?? timestamp,
-        updatedAt: timestamp,
-        archivedAt:
-          value.action === "archive"
-            ? timestamp
-            : value.action === "restore"
-              ? null
-              : (current?.archivedAt ?? null),
-      };
-    const serialized = JSON.stringify(document),
-      snapshot = JSON.stringify(record);
-    if (
-      Buffer.byteLength(serialized) > 24000 ||
-      Buffer.byteLength(snapshot) > 26000
-    )
-      throw new RecallError(
-        "Content exceeds its UTF-8 byte limit. Shorten the draft.",
+        "Choose an active deck and its current revision.",
         400,
       );
-    const row = {
-      ...record,
-      document: serialized,
-      searchText:
-        document.kind === "deck"
-          ? document.title + " " + document.description
-          : document.prompt +
-            " " +
-            document.answer +
-            " " +
-            document.explanation,
-      tagText:
-        document.kind === "card" ? "|" + document.tags.join("|") + "|" : "",
-    };
-    if (current)
-      await tx
-        .update(records)
-        .set(row)
-        .where(
-          and(eq(records.id, value.id), eq(records.revision, current.revision)),
-        );
-    else await tx.insert(records).values(row);
-    await tx.insert(versions).values({
-      recordId: value.id,
-      deckId: value.deckId,
+    const deck = await find(tx, value.deckId);
+    if (
+      deck.kind !== "deck" ||
+      deck.archivedAt ||
+      deck.revision !== value.deckRevision
+    )
+      throw new RecallError(
+        "Deck changed or is archived. Reload the deck before saving; drafts are preserved.",
+      );
+    if (
+      new Set(document.tags).size !== document.tags.length ||
+      new Set(document.provenance).size !== document.provenance.length
+    )
+      throw new RecallError("Tags and provenance links must be distinct.", 400);
+  }
+  if (value.action === "edit" && current?.archivedAt)
+    throw new RecallError("Restore this record before editing.");
+  if (
+    (value.action === "archive" && current?.archivedAt) ||
+    (value.action === "restore" && !current?.archivedAt)
+  )
+    throw new RecallError("Archive state changed. Reload before trying again.");
+  const [count] = await tx
+    .select({ total: sql<number>`count(*)` })
+    .from(versions);
+  if (count.total >= 20000 || (current?.revision ?? 0) >= 500)
+    throw new RecallError(
+      "Content history limit reached (500 versions per record / 20,000 total). History is retained.",
+      429,
+    );
+  if (!current) {
+    const [count] = await tx
+      .select({ total: sql<number>`count(*)` })
+      .from(records)
+      .where(eq(records.kind, document.kind));
+    if (count.total >= (document.kind === "deck" ? 1000 : 10000))
+      throw new RecallError(
+        "CyberRecall record limit reached. Archive retains records and does not free capacity.",
+        429,
+      );
+  }
+  const timestamp = now.toISOString(),
+    record: RecallRecord = {
+      id: value.id,
       kind: document.kind,
-      revision: record.revision,
-      snapshot,
-    });
-    return { id: value.id };
+      deckId: value.deckId,
+      revision: (current?.revision ?? 0) + 1,
+      document,
+      createdAt: current?.createdAt ?? timestamp,
+      updatedAt: timestamp,
+      archivedAt:
+        value.action === "archive"
+          ? timestamp
+          : value.action === "restore"
+            ? null
+            : (current?.archivedAt ?? null),
+    };
+  const serialized = JSON.stringify(document),
+    snapshot = JSON.stringify(record);
+  if (
+    Buffer.byteLength(serialized) > 24000 ||
+    Buffer.byteLength(snapshot) > 26000
+  )
+    throw new RecallError(
+      "Content exceeds its UTF-8 byte limit. Shorten the draft.",
+      400,
+    );
+  const row = {
+    ...record,
+    document: serialized,
+    searchText:
+      document.kind === "deck"
+        ? document.title + " " + document.description
+        : document.prompt + " " + document.answer + " " + document.explanation,
+    tagText:
+      document.kind === "card" ? "|" + document.tags.join("|") + "|" : "",
+  };
+  if (current)
+    await tx
+      .update(records)
+      .set(row)
+      .where(
+        and(eq(records.id, value.id), eq(records.revision, current.revision)),
+      );
+  else await tx.insert(records).values(row);
+  await tx.insert(versions).values({
+    recordId: value.id,
+    deckId: value.deckId,
+    kind: document.kind,
+    revision: record.revision,
+    snapshot,
   });
+  return { id: value.id };
 }
 export async function exportRecall(
   deckId: string,
@@ -339,24 +352,56 @@ export async function exportRecall(
       )
       .orderBy(versions.recordId)
       .limit(21);
-    const items = rows
-        .slice(0, 20)
-        .map((v) => stored(v.snapshot, recallRecord.parse)),
-      nextCursor =
-        rows.length > 20
-          ? Buffer.from(
-              JSON.stringify({ deckId, cutoff, after: items.at(-1)!.id }),
-            ).toString("base64url")
-          : null;
+    const candidates = rows
+      .slice(0, 20)
+      .map((v) => stored(v.snapshot, recallRecord.parse));
+    const receipts = candidates.length
+      ? await tx
+          .select()
+          .from(origins)
+          .where(
+            inArray(
+              origins.cardId,
+              candidates.map((c) => c.id),
+            ),
+          )
+      : [];
     const result = {
-      format: "gapsound-cyberrecall-v1",
+      format: "gapsound-cyberrecall-v2",
       privacy:
         "Private local prompts, answers and provenance; unencrypted export. Not a backup or import file.",
       watermark: cutoff,
       deck,
-      cards: items,
-      nextCursor,
+      cards: [] as typeof candidates,
+      draftOrigins: [] as {
+        cardId: string;
+        receipt: ReturnType<typeof draftReceipt.parse>;
+      }[],
+      nextCursor: null as string | null,
     };
+    for (const candidate of candidates) {
+      const origin = receipts.find((r) => r.cardId === candidate.id);
+      const receipt = origin
+        ? {
+            cardId: origin.cardId,
+            receipt: stored(origin.receipt, draftReceipt.parse),
+          }
+        : null;
+      result.cards.push(candidate);
+      if (receipt) result.draftOrigins.push(receipt);
+      if (Buffer.byteLength(JSON.stringify(result)) > 523000) {
+        result.cards.pop();
+        if (receipt) result.draftOrigins.pop();
+        break;
+      }
+    }
+    if (rows.length > result.cards.length) {
+      if (!result.cards.length)
+        throw new RecallError("Export page exceeds its byte limit.", 503);
+      result.nextCursor = Buffer.from(
+        JSON.stringify({ deckId, cutoff, after: result.cards.at(-1)!.id }),
+      ).toString("base64url");
+    }
     if (Buffer.byteLength(JSON.stringify(result)) > 524288)
       throw new RecallError("Export page exceeds 512 KiB.", 503);
     return result;

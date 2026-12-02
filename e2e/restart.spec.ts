@@ -545,6 +545,87 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       await context.request.get("/api/recall-review")
     ).json();
     expect(reviewBefore.active.current.answer).toBe("Frozen review answer");
+    const draftDeck = crypto.randomUUID();
+    expect(
+      (
+        await context.request.post("/api/recall", {
+          headers: { Origin: baseURL },
+          data: {
+            action: "create",
+            id: draftDeck,
+            deckId: null,
+            deckRevision: null,
+            document: {
+              kind: "deck",
+              title: "Restart source drafts",
+              description: "",
+            },
+          },
+        })
+      ).ok(),
+    ).toBe(true);
+    const originIds: string[] = [];
+    for (const selection of [
+      {
+        kind: "note",
+        id: note.id,
+        topic: "",
+        field: "primary",
+        start: 0,
+        length: 100,
+        template: "source-question",
+        cloze: "",
+      },
+      {
+        kind: "cisa",
+        id: "CVE-2099-99999",
+        topic: "",
+        field: "action",
+        start: 0,
+        length: 100,
+        template: "source-question",
+        cloze: "",
+      },
+    ]) {
+      const prepared = await context.request.post("/api/question-drafts", {
+        headers: { Origin: baseURL },
+        data: { action: "preview", selection },
+      });
+      expect(prepared.ok()).toBe(true);
+      const p = await prepared.json(),
+        id = crypto.randomUUID();
+      expect(
+        (
+          await context.request.post("/api/question-drafts", {
+            headers: { Origin: baseURL },
+            data: {
+              action: "save",
+              id,
+              deckId: draftDeck,
+              deckRevision: 1,
+              selection,
+              previewToken: p.previewToken,
+              document: { ...p.proposed, answer: "Reviewed restart answer" },
+              reviewed: true,
+            },
+          })
+        ).ok(),
+      ).toBe(true);
+      originIds.push(id);
+    }
+    const originsBefore = await Promise.all(
+      originIds.map(async (id) =>
+        (await context.request.get("/api/recall?id=" + id)).json(),
+      ),
+    );
+    const sourceExportBefore = await (
+      await context.request.get("/api/recall?export=1&deckId=" + draftDeck)
+    ).json();
+    expect(sourceExportBefore.draftOrigins).toHaveLength(2);
+    expect(
+      sourceExportBefore.draftOrigins[1].receipt.source.notices ??
+        sourceExportBefore.draftOrigins[0].receipt.source.notices,
+    ).toBeTruthy();
     const recallBefore = await Promise.all(
       [recallDeck, recallCard].map(async (id) =>
         (await context.request.get("/api/recall?id=" + id)).json(),
@@ -643,6 +724,18 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         await context.request.get("/api/recall?export=1&deckId=" + recallDeck)
       ).json(),
     ).toEqual(recallExportBefore);
+    expect(
+      await Promise.all(
+        originIds.map(async (id) =>
+          (await context.request.get("/api/recall?id=" + id)).json(),
+        ),
+      ),
+    ).toEqual(originsBefore);
+    expect(
+      await (
+        await context.request.get("/api/recall?export=1&deckId=" + draftDeck)
+      ).json(),
+    ).toEqual(sourceExportBefore);
     expect(
       await (await context.request.get("/api/recall-review")).json(),
     ).toEqual(reviewBefore);
@@ -820,6 +913,18 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         await context.request.get("/api/recall?export=1&deckId=" + recallDeck)
       ).json(),
     ).toEqual(recallExportBefore);
+    expect(
+      await Promise.all(
+        originIds.map(async (id) =>
+          (await context.request.get("/api/recall?id=" + id)).json(),
+        ),
+      ),
+    ).toEqual(originsBefore);
+    expect(
+      await (
+        await context.request.get("/api/recall?export=1&deckId=" + draftDeck)
+      ).json(),
+    ).toEqual(sourceExportBefore);
     expect(
       await (await context.request.get("/api/recall-review")).json(),
     ).toEqual(reviewAfterRestart);
