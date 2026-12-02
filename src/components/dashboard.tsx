@@ -13,6 +13,7 @@ import { CveMonitorPanel } from "./cve-monitor-panel";
 import { NotebookPanel } from "./notebook-panel";
 import { BriefingPanel } from "./briefing-panel";
 import { AcademyPanel } from "./academy-panel";
+import { LearningPanel } from "./learning-panel";
 import { RecallPanel } from "./recall-panel";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -48,15 +49,10 @@ const nav = [
   { title: "Web Security Academy", icon: Target },
   { title: "CyberRecall", icon: Target },
   { title: "Research Notebook", icon: FileText },
+  { title: "Analytics", icon: Target },
   { title: "Settings", icon: Settings },
 ];
-const planned = [
-  "SOC Simulator",
-  "VulnLab",
-  "PhishGuard",
-  "LLM Sentinel",
-  "Analytics",
-];
+const planned = ["SOC Simulator", "VulnLab", "PhishGuard", "LLM Sentinel"];
 function localDay(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
@@ -74,6 +70,8 @@ export function Dashboard() {
     setPage("Research Notebook");
   }, []);
   const openAcademyTraining = useCallback(() => setPage("Daily Training"), []);
+  const openRecall = useCallback(() => setPage("CyberRecall"), []);
+  const openAnalytics = useCallback(() => setPage("Analytics"), []);
   const [source, setSource] = useState("");
   const [category, setCategory] = useState("");
   const [saved, setSaved] = useState(false);
@@ -940,6 +938,11 @@ export function Dashboard() {
             <div className="training-layout">
               <ObjectivePanel day={trainingDay} onApplied={load} />
               <ReviewPanel day={trainingDay} />
+              <LearningPanel
+                day={trainingDay}
+                onRecall={openRecall}
+                onAnalytics={openAnalytics}
+              />
               {trainingPanel}
               <section className="panel">
                 <h2>Session history</h2>
@@ -964,6 +967,9 @@ export function Dashboard() {
             </div>
           )}
           {page === "Research Notebook" && <NotebookPanel query={query} />}
+          {page === "Analytics" && (
+            <LearningPanel day={trainingDay} analytics onRecall={openRecall} />
+          )}
           {page === "CyberRecall" && <RecallPanel />}
           {page === "MITRE ATT&CK®" && <AttackPanel />}
           {page === "ThreatLens" && <ThreatLensPanel />}

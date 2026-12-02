@@ -1,6 +1,6 @@
 # Recoverable CyberRecall review — GS-304, December 2, 2026
 
-CyberRecall now provides local self-rated spaced repetition with a saved queue and immutable review/correction events. It does not automatically grade reasoning, measure mastery, predict retention or add time to Daily Training. [Source drafts](QUESTION_DRAFTS.md) and [scenario quizzes](SCENARIO_QUIZZES.md) are implemented separately; daily-learning/briefing integration remains GS-307. No AI call, paid service, SDK or dependency was introduced.
+CyberRecall now provides local self-rated spaced repetition with a saved queue and immutable review/correction events. It does not automatically grade reasoning, measure mastery, predict retention or add time to Daily Training. [Source drafts](QUESTION_DRAFTS.md) and [scenario quizzes](SCENARIO_QUIZZES.md) are implemented separately; [daily-learning/briefing integration](DAILY_LEARNING.md) is implemented in GS-307. No AI call, paid service, SDK or dependency was introduced.
 
 ## Policy: `gapsound-sm2-v1`
 

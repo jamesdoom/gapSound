@@ -402,7 +402,11 @@ test("daily briefings persist across reload and filters, retain versions and arc
     );
   });
   const first = await (await request.get("/api/briefings?day=" + day)).json();
-  expect(first.view.snapshot.version).toBe(3);
+  expect(first.view.snapshot.version).toBe(4);
+  expect(first.view.snapshot.learningCounts.newCards).toBeGreaterThanOrEqual(0);
+  await expect(
+    panel.getByRole("heading", { name: "Learning queues at generation" }),
+  ).toBeVisible();
   expect(first.view.snapshot.news).toEqual([]);
   await expect(
     panel.getByText(

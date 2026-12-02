@@ -1,5 +1,7 @@
 # GAPSOUND
 
+[Daily learning and Analytics](docs/DAILY_LEARNING.md) now show current queues, recorded ratings/attempts, frozen-tag observations and completed seven-day study time. New version-4 briefings retain learning counts; earlier snapshots are preserved.
+
 **Know the threat. Protect the gap.**
 
 A local cybersecurity intelligence and training workspace. The name reflects defensive discipline: understand threats, account for responsibilities and close vulnerabilities. Phase 1 is complete within the [local-MVP acceptance scope](docs/PHASE_1_ACCEPTANCE.md). Phase 2 is underway: technology watchlists/stored CVE review, on-demand FIRST EPSS enrichment, transparent review priorities and a MITRE ATT&CK® reference catalog are implemented. See TASKS.md.

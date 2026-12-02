@@ -1,5 +1,12 @@
 # Changelog
 
+## GS-307 daily learning and measured analytics — 2026-12-02
+
+- Added read-only Daily Training learning queues and active Analytics navigation.
+- Added corrected card-rating distributions, separate quiz assessment counts, frozen-tag observations, Academy totals and completed seven-day study time.
+- Added count-only briefing v4 while preserving versions 1–3 and publisher exclusion.
+- No migration, paid service or AI calls; learning-platform acceptance remains GS-308.
+
 ## GS-306 scenario quizzes — 2026-12-02
 
 - Added reviewed versioned quiz authoring and an explicit original four-question sampler.

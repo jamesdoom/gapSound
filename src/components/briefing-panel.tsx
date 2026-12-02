@@ -139,7 +139,7 @@ export function BriefingPanel({
             {view.archivedAt ? " · Archived snapshot" : ""}
           </p>
           <h3>Recent intelligence</h3>
-          {snapshot.version === 3 ? (
+          {snapshot.version === 3 || snapshot.version === 4 ? (
             <p>
               Publisher news is excluded from this saved briefing pending reuse
               permission. Refreshing sources will not add it.
@@ -264,6 +264,25 @@ export function BriefingPanel({
             <summary>Show assessment answer</summary>
             <p>{snapshot.learning.answer}</p>
           </details>
+          {snapshot.version === 4 && (
+            <>
+              <h3>Learning queues at generation</h3>
+              <p>
+                {snapshot.learningCounts.dueCards} due cards (
+                {snapshot.learningCounts.overdueCards} strictly overdue),{" "}
+                {snapshot.learningCounts.newCards} new cards,{" "}
+                {snapshot.learningCounts.activeCards} cards in active decks;{" "}
+                {snapshot.learningCounts.activeQuizzes} active quizzes and{" "}
+                {snapshot.learningCounts.unfinishedQuizAttempts} unfinished quiz
+                attempts.
+              </p>
+              <p>
+                Counts only: no card prompts, answers, quiz responses or
+                notebook excerpts are copied. Quizzes have no automatic due
+                schedule. Open Daily Training for current queues.
+              </p>
+            </>
+          )}
           <h3>Study objectives at generation</h3>
           {snapshot.objectives.length ? (
             <ul>
@@ -301,8 +320,8 @@ export function BriefingPanel({
           <h3>Review prompts</h3>
           <p className="small muted">
             Completed objectives from the previous seven days to revisit. These
-            are suggestions, not scheduled due dates; spaced repetition is not
-            implemented.
+            are suggestions, not scheduled due dates. Adaptive card schedules
+            remain separate in CyberRecall.
           </p>
           {snapshot.reviewPrompts.length ? (
             <ul>

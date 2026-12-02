@@ -1,3 +1,4 @@
+import { readLearningCounts } from "./learning";
 import { and, desc, eq, gte, isNull, lt, lte, sql } from "drizzle-orm";
 import { db } from "../db";
 import {
@@ -113,7 +114,8 @@ export async function generateBriefing(
       .where(dueCondition);
     const snapshot = briefingSnapshot.parse({
       publisherNotices,
-      version: 3,
+      version: 4,
+      learningCounts: await readLearningCounts(tx, now),
       newsPolicy: "excluded-pending-permission",
       dueReviews,
       dueReviewCount: dueCount.total,

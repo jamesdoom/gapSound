@@ -42,7 +42,12 @@ export type BriefingAnalysisOutput = z.infer<typeof briefingAnalysisOutput>;
 export const briefingAnalysisPreview = z.object({
   id: z.uuid(),
   day: z.iso.date(),
-  snapshotVersion: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  snapshotVersion: z.union([
+    z.literal(1),
+    z.literal(2),
+    z.literal(3),
+    z.literal(4),
+  ]),
   snapshotCreatedAt: z.iso.datetime(),
   previewToken: z.string(),
   includeTraining: z.boolean(),

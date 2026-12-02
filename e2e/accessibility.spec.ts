@@ -10,6 +10,7 @@ const screens = [
   "Web Security Academy",
   "CyberRecall",
   "Research Notebook",
+  "Analytics",
   "Settings",
 ];
 for (const width of [1280, 640, 320, 240])

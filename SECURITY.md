@@ -1,5 +1,7 @@
 # Security policy and threat model
 
+GS-307 adds only a same-origin/no-store metadata GET with strict date/page validation, parameterized transactional aggregates, twenty-row pages and a 64 KiB response guard. No read grades or writes. Analytics separates authored-key results, self-assessment and recorded time. Briefing v4 adds numeric learning counts without card/quiz answers, prompts or notebook text; publisher exclusion and existing snapshot history are preserved. No network/model call or dependency is added.
+
 GS-306 quiz input is bounded and strictly validated, stored server-side with parameterized transactions and rendered through safe Markdown/literal code. Attempt projections omit unrevealed keys and guides; authoring intentionally exposes them in this single-user workspace. No response code executes. Answers, earlier drafts and events persist in private unencrypted backups. Scores follow frozen authored keys; written reasoning is explicitly self-assessed. No model call, external reference fetch or paid service is added.
 
 Question drafts (0022) accept only explicit CVE/CISA/note/completed-training/topic selections, bounded excerpts and known deterministic templates. No article, arbitrary URL, network/model call, executable expression or bulk notebook projection is supported. Stored-source byte guards, full-record fingerprints and server reconstruction reject stale/forged source context. Explicit review plus existing card/deck constraints precede atomic card/history/origin persistence; exact receipt hashes protect retries without retroactive manual-card attachment. Original excerpts/proposals/notices persist privately even if edited out of the current card. Saved links/notices/Markdown remain validated/inert. Export v2 includes immutable origins with compact JSON and adaptive byte-bounded pages. Existing review schedules, training time and source records are unchanged. See docs/QUESTION_DRAFTS.md.
@@ -16,7 +18,7 @@ Optional briefing analysis (GS-207) is a read-only allowlisted projection of one
 
 ## Current retained briefing boundary
 
-Version-3 generation does not read/copy publisher article news into new snapshots. Its schema rejects nonempty news arrays and unknown policy values. Historical version-1/2 snapshots remain readable without rewrites; no rights clearance or automatic erasure is inferred. CISA/CVE notices, local request validation and retention/backup boundaries remain in force.
+Version-4 generation does not read/copy publisher article news into new snapshots. Its schema rejects nonempty news arrays and unknown policy values. Historical version-1/2/3 snapshots remain readable without rewrites; no rights clearance or automatic erasure is inferred. CISA/CVE notices, local request validation and retention/backup boundaries remain in force.
 
 This development version is for one trusted user on localhost only. Report issues privately to the repository owner; no dedicated disclosure address has been configured. Do not submit sensitive data in public issues.
 

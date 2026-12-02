@@ -1,3 +1,4 @@
+import { learningCounts } from "./learning";
 import { z } from "zod";
 import { safeUrl } from "./security";
 import { publisherNoticeSchema } from "./publisher-notices";
@@ -77,6 +78,12 @@ export const briefingSnapshot = z.discriminatedUnion("version", [
     version: z.literal(3),
     newsPolicy: z.literal("excluded-pending-permission"),
     news: legacySnapshot.shape.news.max(0),
+  }),
+  scheduledSnapshot.extend({
+    version: z.literal(4),
+    newsPolicy: z.literal("excluded-pending-permission"),
+    news: legacySnapshot.shape.news.max(0),
+    learningCounts,
   }),
 ]);
 export type BriefingSnapshot = z.infer<typeof briefingSnapshot>;

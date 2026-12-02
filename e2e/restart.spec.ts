@@ -725,6 +725,9 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       ).id,
       done: true,
     });
+    const learningBefore = await (
+      await context.request.get("/api/learning?day=" + day)
+    ).json();
     const briefingBefore = await (
       await context.request.get("/api/briefings?day=" + day)
     ).json();
@@ -764,6 +767,24 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       .toBe(true);
     const secondPid = await start();
     expect(secondPid).not.toBe(firstPid);
+    const learningAfterRestart = await (
+      await context.request.get("/api/learning?day=" + day)
+    ).json();
+    for (const key of [
+      "counts",
+      "manual",
+      "decks",
+      "cardSession",
+      "quizSession",
+      "ratings",
+      "reviewTotals",
+      "quizTotals",
+      "answers",
+      "academy",
+      "topics",
+    ])
+      expect(learningAfterRestart[key]).toEqual(learningBefore[key]);
+
     expect(
       await (
         await context.request.get("/api/threatlens?id=" + threatSaved.id)
@@ -971,6 +992,9 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       data: { action: "archive", id: briefing.id },
     });
     expect(archive.ok()).toBe(true);
+    const learningBeforeRestore = await (
+      await context.request.get("/api/learning?day=" + day)
+    ).json();
     await stop();
     const bundle = directory + "-backup";
     const restored = directory + "-restored";
@@ -978,6 +1002,24 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     await restoreDatabase(bundle, restored);
     env.GAPSOUND_DATA_DIR = restored;
     await start();
+    const learningRestored = await (
+      await context.request.get("/api/learning?day=" + day)
+    ).json();
+    for (const key of [
+      "counts",
+      "manual",
+      "decks",
+      "cardSession",
+      "quizSession",
+      "ratings",
+      "reviewTotals",
+      "quizTotals",
+      "answers",
+      "academy",
+      "topics",
+    ])
+      expect(learningRestored[key]).toEqual(learningBeforeRestore[key]);
+
     const epssRestored = await (
       await context.request.get("/api/cves?q=CVE-2099-99999")
     ).json();

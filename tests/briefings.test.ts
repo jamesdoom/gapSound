@@ -18,7 +18,7 @@ const input = {
   day: "2026-11-25",
   timeZone: "America/New_York",
 };
-it("preserves version 1/2 publisher snapshots byte-for-byte and rejects news in version 3", async () => {
+it("preserves version 1–3 snapshots byte-for-byte and rejects news in new version 4", async () => {
   const { client, db } = await fixture();
   try {
     const first = await generateBriefing(input, db, now);
@@ -36,15 +36,21 @@ it("preserves version 1/2 publisher snapshots byte-for-byte and rejects news in 
         saved: false,
       },
     ];
-    expect(briefingSnapshot.safeParse({ ...current, news }).success).toBe(
-      false,
-    );
+    for (const version of [3, 4]) {
+      expect(
+        briefingSnapshot.safeParse({ ...current, version, news }).success,
+      ).toBe(false);
+    }
     expect(
       briefingSnapshot.safeParse({ ...current, newsPolicy: "allowed" }).success,
     ).toBe(false);
-    for (const version of [1, 2]) {
+    for (const version of [1, 2, 3]) {
       const id = crypto.randomUUID();
-      const snapshot = JSON.stringify({ ...current, version, news });
+      const snapshot = JSON.stringify({
+        ...current,
+        version,
+        news: version === 3 ? [] : news,
+      });
       await db.insert(schema.dailyBriefings).values({
         id,
         day: "2026-11-24",
@@ -54,7 +60,7 @@ it("preserves version 1/2 publisher snapshots byte-for-byte and rejects news in 
       });
       expect(
         (await readBriefings(input.day, 1, id, db)).view!.snapshot.news,
-      ).toEqual(news);
+      ).toEqual(version === 3 ? [] : news);
       await generateBriefing(input, db, now);
       const stored = await client.execute({
         sql: "SELECT snapshot FROM daily_briefings WHERE id=?",
@@ -161,7 +167,7 @@ it("excludes publisher news from new snapshots while retaining KEV, freshness, o
     await generateBriefing(input, db, now);
     const result = await readBriefings(input.day, 1, undefined, db);
     const snap = result.view!.snapshot;
-    expect(snap.version).toBe(3);
+    expect(snap.version).toBe(4);
     expect(snap.news).toEqual([]);
     expect(JSON.stringify(snap)).not.toContain("React research");
     expect(snap.kevs.map((item) => item.id)).toEqual(["CVE-2099-11111"]);
