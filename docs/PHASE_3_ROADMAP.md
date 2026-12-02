@@ -1,6 +1,6 @@
 # Phase 3 roadmap — local learning platform, December 2, 2026
 
-**Status: GS-301 and GS-302 implemented and verified December 2; GS-303–GS-308 remain planned.** The user chose to keep live AI disabled and then explicitly requested planning the local Academy/CyberRecall phase. That permits this roadmap while Phase 2 live requirements remain deferred and open; it does not waive them or authorize building every phase at once. The subsequent user instructions authorized GS-301 and then explicitly GS-302. See [the AI-disabled decision](LIVE_AI_DECISION.md) and [Phase 2 acceptance](PHASE_2_ACCEPTANCE.md).
+**Status: GS-301–GS-303 implemented and verified December 2; GS-304–GS-308 remain planned.** The user chose to keep live AI disabled and then explicitly requested planning the local Academy/CyberRecall phase. That permits this roadmap while Phase 2 live requirements remain deferred and open; it does not waive them or authorize building every phase at once. The subsequent user instructions authorized GS-301 and then explicitly GS-302 and GS-303. See [the AI-disabled decision](LIVE_AI_DECISION.md) and [Phase 2 acceptance](PHASE_2_ACCEPTANCE.md).
 
 Scope follows MASTER_SPECIFICATION.md module 6, module 11 and §13 Phase 3: a PortSwigger Academy companion tracker, flashcards, spaced repetition, quizzes, adaptive review and enhanced study analytics. All features must work offline with local SQLite, without an API key or paid model. The sequence below is eight reviewable updates, not eight promised days or a commitment to finish them today.
 

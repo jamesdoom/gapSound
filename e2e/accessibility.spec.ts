@@ -8,6 +8,7 @@ const screens = [
   "MITRE ATT&CK®",
   "Daily Training",
   "Web Security Academy",
+  "CyberRecall",
   "Research Notebook",
   "Settings",
 ];

@@ -13,6 +13,7 @@ import { CveMonitorPanel } from "./cve-monitor-panel";
 import { NotebookPanel } from "./notebook-panel";
 import { BriefingPanel } from "./briefing-panel";
 import { AcademyPanel } from "./academy-panel";
+import { RecallPanel } from "./recall-panel";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Bookmark,
@@ -45,6 +46,7 @@ const nav = [
   { title: "MITRE ATT&CK®", icon: Shield },
   { title: "Daily Training", icon: Target },
   { title: "Web Security Academy", icon: Target },
+  { title: "CyberRecall", icon: Target },
   { title: "Research Notebook", icon: FileText },
   { title: "Settings", icon: Settings },
 ];
@@ -53,7 +55,6 @@ const planned = [
   "VulnLab",
   "PhishGuard",
   "LLM Sentinel",
-  "CyberRecall",
   "Analytics",
 ];
 function localDay(date = new Date()) {
@@ -963,6 +964,7 @@ export function Dashboard() {
             </div>
           )}
           {page === "Research Notebook" && <NotebookPanel query={query} />}
+          {page === "CyberRecall" && <RecallPanel />}
           {page === "MITRE ATT&CK®" && <AttackPanel />}
           {page === "ThreatLens" && <ThreatLensPanel />}
           {page === "Web Security Academy" && (

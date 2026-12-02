@@ -410,6 +410,73 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(academyStudyBefore.journal.document.notebook.id).toBe(note.id);
     expect(academyStudyBefore.attempts.total).toBe(1);
     expect(academyStudyBefore.reviews.total).toBe(1);
+    const recallDeck = crypto.randomUUID(),
+      recallCard = crypto.randomUUID();
+    for (const data of [
+      {
+        action: "create",
+        id: recallDeck,
+        deckId: null,
+        deckRevision: null,
+        document: {
+          kind: "deck",
+          title: "Restart CyberRecall deck",
+          description: "Persistent local authoring",
+        },
+      },
+      {
+        action: "create",
+        id: recallCard,
+        deckId: recallDeck,
+        deckRevision: 1,
+        document: {
+          kind: "card",
+          prompt: "Persistent question",
+          answer: "Persistent answer",
+          explanation: "Original explanation",
+          tags: ["restart"],
+          provenance: ["https://example.com/reference"],
+        },
+      },
+      {
+        action: "edit",
+        id: recallCard,
+        revision: 1,
+        deckId: recallDeck,
+        deckRevision: 1,
+        document: {
+          kind: "card",
+          prompt: "Persistent question",
+          answer: "Corrected answer",
+          explanation: "Retained original version",
+          tags: ["restart"],
+          provenance: ["https://example.com/reference"],
+        },
+      },
+      {
+        action: "archive",
+        id: recallDeck,
+        revision: 1,
+        deckId: null,
+        deckRevision: null,
+      },
+    ])
+      expect(
+        (
+          await context.request.post("/api/recall", {
+            headers: { Origin: baseURL },
+            data,
+          })
+        ).ok(),
+      ).toBe(true);
+    const recallBefore = await Promise.all(
+      [recallDeck, recallCard].map(async (id) =>
+        (await context.request.get("/api/recall?id=" + id)).json(),
+      ),
+    );
+    const recallExportBefore = await (
+      await context.request.get("/api/recall?export=1&deckId=" + recallDeck)
+    ).json();
     const brief = await context.request.post("/api/briefings", {
       headers: { Origin: baseURL },
       data: { action: "generate", day, timeZone },
@@ -488,6 +555,18 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         await context.request.get("/api/academy-study?labId=" + academyId)
       ).json(),
     ).toEqual(academyStudyBefore);
+    expect(
+      await Promise.all(
+        [recallDeck, recallCard].map(async (id) =>
+          (await context.request.get("/api/recall?id=" + id)).json(),
+        ),
+      ),
+    ).toEqual(recallBefore);
+    expect(
+      await (
+        await context.request.get("/api/recall?export=1&deckId=" + recallDeck)
+      ).json(),
+    ).toEqual(recallExportBefore);
     const epssAfterRestart = await (
       await context.request.get("/api/cves?q=CVE-2099-99999")
     ).json();
@@ -645,6 +724,18 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         await context.request.get("/api/academy-study?labId=" + academyId)
       ).json(),
     ).toEqual(academyStudyBefore);
+    expect(
+      await Promise.all(
+        [recallDeck, recallCard].map(async (id) =>
+          (await context.request.get("/api/recall?id=" + id)).json(),
+        ),
+      ),
+    ).toEqual(recallBefore);
+    expect(
+      await (
+        await context.request.get("/api/recall?export=1&deckId=" + recallDeck)
+      ).json(),
+    ).toEqual(recallExportBefore);
     expect(await (await context.request.get("/api/ai")).json()).toEqual(
       aiBefore,
     );

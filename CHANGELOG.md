@@ -1,5 +1,12 @@
 # Changelog
 
+## GS-303 CyberRecall authoring — 2026-12-02
+
+- Activated manual local deck/card authoring with prompts, answers, explanations, topic tags and safe provenance links.
+- Added revision-fenced edits, archive/restore, immutable history, retained drafts and inert Markdown/answer disclosures.
+- Added twenty-card JSON export pages with a fixed saved-version watermark across intervening changes.
+- Added reviewed migration 0020 after verified private backup and expanded security, accessibility, restart/restore and export coverage. No AI calls or paid services.
+
 ## GS-302 Academy study workspace — 2026-12-02
 
 - Added versioned personal notes, hints before optional solutions, concepts and explicit notebook revision links.

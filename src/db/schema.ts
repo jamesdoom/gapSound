@@ -5,6 +5,28 @@ import {
   sqliteTable,
   text,
 } from "drizzle-orm/sqlite-core";
+export const recallRecords = sqliteTable("recall_records", {
+  id: text("id").primaryKey(),
+  kind: text("kind").notNull(),
+  deckId: text("deck_id"),
+  revision: integer("revision").notNull(),
+  document: text("document").notNull(),
+  searchText: text("search_text").notNull(),
+  tagText: text("tag_text").notNull(),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+  archivedAt: text("archived_at"),
+});
+export const recallVersions = sqliteTable("recall_versions", {
+  seq: integer("seq").primaryKey({ autoIncrement: true }),
+  recordId: text("record_id")
+    .notNull()
+    .references(() => recallRecords.id),
+  deckId: text("deck_id").references(() => recallRecords.id),
+  kind: text("kind").notNull(),
+  revision: integer("revision").notNull(),
+  snapshot: text("snapshot").notNull(),
+});
 export const dailyBriefings = sqliteTable("daily_briefings", {
   id: text("id").primaryKey(),
   day: text("day").notNull(),
