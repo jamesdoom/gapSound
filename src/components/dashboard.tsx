@@ -12,6 +12,7 @@ import { ThreatLensPanel } from "./threatlens-panel";
 import { CveMonitorPanel } from "./cve-monitor-panel";
 import { NotebookPanel } from "./notebook-panel";
 import { BriefingPanel } from "./briefing-panel";
+import { AcademyPanel } from "./academy-panel";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Bookmark,
@@ -43,11 +44,11 @@ const nav = [
   { title: "ThreatLens", icon: Search },
   { title: "MITRE ATT&CK®", icon: Shield },
   { title: "Daily Training", icon: Target },
+  { title: "Web Security Academy", icon: Target },
   { title: "Research Notebook", icon: FileText },
   { title: "Settings", icon: Settings },
 ];
 const planned = [
-  "Web Security Academy",
   "SOC Simulator",
   "VulnLab",
   "PhishGuard",
@@ -785,9 +786,11 @@ export function Dashboard() {
                           ? "Versioned references for adversary tactics and techniques."
                           : page === "Daily Training"
                             ? "Small, deliberate steps. Stronger defenses."
-                            : page === "Research Notebook"
-                              ? "Turn your investigations into lasting knowledge."
-                              : "Make this workspace your own."}
+                            : page === "Web Security Academy"
+                              ? "Your lab progress, recorded locally."
+                              : page === "Research Notebook"
+                                ? "Turn your investigations into lasting knowledge."
+                                : "Make this workspace your own."}
               </p>
             </div>
             <div className="heading-actions">
@@ -957,6 +960,7 @@ export function Dashboard() {
           {page === "Research Notebook" && <NotebookPanel query={query} />}
           {page === "MITRE ATT&CK®" && <AttackPanel />}
           {page === "ThreatLens" && <ThreatLensPanel />}
+          {page === "Web Security Academy" && <AcademyPanel />}
           {page === "Settings" && (
             <section className="panel settings-panel">
               <h2>Workspace preferences</h2>

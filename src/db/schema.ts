@@ -307,3 +307,34 @@ export const threatlensAnalyses = sqliteTable("threatlens_analyses", {
   updatedAt: text("updated_at").notNull(),
   document: text("document").notNull(),
 });
+
+export const academyLabs = sqliteTable("academy_labs", {
+  id: text("id").primaryKey(),
+  title: text("title").notNull(),
+  topic: text("topic").notNull(),
+  url: text("url").notNull(),
+  difficulty: text("difficulty").notNull(),
+  status: text("status").notNull(),
+  revision: integer("revision").notNull(),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+  archivedAt: text("archived_at"),
+});
+export const academyLabVersions = sqliteTable(
+  "academy_lab_versions",
+  {
+    labId: text("lab_id")
+      .notNull()
+      .references(() => academyLabs.id),
+    revision: integer("revision").notNull(),
+    title: text("title").notNull(),
+    topic: text("topic").notNull(),
+    url: text("url").notNull(),
+    difficulty: text("difficulty").notNull(),
+    status: text("status").notNull(),
+    createdAt: text("created_at").notNull(),
+    updatedAt: text("updated_at").notNull(),
+    archivedAt: text("archived_at"),
+  },
+  (t) => [primaryKey({ columns: [t.labId, t.revision] })],
+);

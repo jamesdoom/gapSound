@@ -1,6 +1,6 @@
 # Phase 3 roadmap — local learning platform, December 2, 2026
 
-**Status: planning authorized; implementation not started.** The user chose to keep live AI disabled and then explicitly requested planning the local Academy/CyberRecall phase. That permits this roadmap while Phase 2 live requirements remain deferred and open; it does not waive them or authorize building every phase at once. See [the AI-disabled decision](LIVE_AI_DECISION.md) and [Phase 2 acceptance](PHASE_2_ACCEPTANCE.md).
+**Status: GS-301 implemented and verified December 2; GS-302–GS-308 remain planned.** The user chose to keep live AI disabled and then explicitly requested planning the local Academy/CyberRecall phase. That permits this roadmap while Phase 2 live requirements remain deferred and open; it does not waive them or authorize building every phase at once. The subsequent user instruction to proceed authorizes the GS-301 slice. See [the AI-disabled decision](LIVE_AI_DECISION.md) and [Phase 2 acceptance](PHASE_2_ACCEPTANCE.md).
 
 Scope follows MASTER_SPECIFICATION.md module 6, module 11 and §13 Phase 3: a PortSwigger Academy companion tracker, flashcards, spaced repetition, quizzes, adaptive review and enhanced study analytics. All features must work offline with local SQLite, without an API key or paid model. The sequence below is eight reviewable updates, not eight promised days or a commitment to finish them today.
 
@@ -62,4 +62,4 @@ Use the original [SM-2 description](https://super-memory.com/english/ol/sm2.htm)
 
 GS-301/302 cover Academy topic/lab/difficulty/completion/notes/attempts/time/review concepts and official links. GS-303/304 cover cards, scheduling and auditable adaptive review. GS-305 covers editable local question drafts from permitted selected research/training/notes/topics; publisher article extraction and AI generation remain deferred. GS-306 covers scenarios, multiple choice, short answers, static code-review and interview prompts with explicit grading limits. GS-307 covers observable weakness/review patterns and study analytics. GS-308 must record any remaining gaps instead of claiming every module wishlist is complete.
 
-Next action, when implementation is requested: **GS-301 Academy topic and lab tracker**. No feature, schema migration, dependency or navigation change was implemented in this planning update.
+GS-301 is implemented and verified; see [current Academy behavior](ACADEMY.md). Next planned slice: **GS-302 Academy attempts, notes and study connections**. The original planning paragraphs above describe intended scope; only implemented and verified slices may be marked complete.

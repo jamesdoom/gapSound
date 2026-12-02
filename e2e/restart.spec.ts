@@ -336,6 +336,32 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     const attackBefore = await (
       await context.request.get(attackTargetUrl)
     ).json();
+    const academyId = crypto.randomUUID();
+    const academyCreated = await context.request.post("/api/academy", {
+      headers: { Origin: baseURL },
+      data: {
+        action: "create",
+        id: academyId,
+        title: "Synthetic restart Academy lab",
+        topic: "sql-injection",
+        url: "https://portswigger.net/web-security/sql-injection/lab-synthetic-restart",
+        difficulty: "apprentice",
+        status: "in-progress",
+      },
+    });
+    expect(academyCreated.ok()).toBe(true);
+    expect(
+      (
+        await context.request.post("/api/academy", {
+          headers: { Origin: baseURL },
+          data: { action: "archive", id: academyId, revision: 1 },
+        })
+      ).ok(),
+    ).toBe(true);
+    const academyBefore = await (
+      await context.request.get("/api/academy?id=" + academyId)
+    ).json();
+    expect(academyBefore.history).toHaveLength(2);
     const brief = await context.request.post("/api/briefings", {
       headers: { Origin: baseURL },
       data: { action: "generate", day, timeZone },
@@ -406,6 +432,9 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(await (await context.request.get("/api/ai")).json()).toEqual(
       aiBefore,
     );
+    expect(
+      await (await context.request.get("/api/academy?id=" + academyId)).json(),
+    ).toEqual(academyBefore);
     const epssAfterRestart = await (
       await context.request.get("/api/cves?q=CVE-2099-99999")
     ).json();
@@ -555,6 +584,9 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     const epssRestored = await (
       await context.request.get("/api/cves?q=CVE-2099-99999")
     ).json();
+    expect(
+      await (await context.request.get("/api/academy?id=" + academyId)).json(),
+    ).toEqual(academyBefore);
     expect(await (await context.request.get("/api/ai")).json()).toEqual(
       aiBefore,
     );

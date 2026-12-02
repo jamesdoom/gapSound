@@ -1,5 +1,7 @@
 # Live AI decision record — December 2, 2026
 
+User clarification: AI is welcome for future consideration, but avoid all costs now and revisit it once the project is up and running. The disabled state is a current cost constraint, not categorical opposition to AI. No model request or spending is approved by that clarification.
+
 **Decision: keep live AI disabled.** The user declined the proposed provider/spending package and selected public CVE/CISA only as an initial data preference. That preference is not authorization to transmit public or private content now. No provider, paid test allowance or proposed spending cap was approved. No SDK, adapter, model request or private upload was added. L01–L05 in [Phase 2 acceptance](PHASE_2_ACCEPTANCE.md) remain deferred, and full Phase 2 is not closed.
 
 The user separately authorized **planning** the local Academy/CyberRecall phase next. This does not waive Phase 2's live requirements or authorize Phase 3 implementation. The reviewed proposal below is retained as decision context, not an active configuration; re-review it if live AI is reconsidered.

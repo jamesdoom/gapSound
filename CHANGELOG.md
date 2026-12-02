@@ -1,5 +1,11 @@
 # Changelog
 
+## Academy manual topic/lab tracker — 2026-12-02
+
+- Activated Academy with twelve official topic links and manually entered local lab records, self-reported difficulty/status, literal title filters and paginated history.
+- Added revision-fenced edits, idempotent creates and archive/restore with preserved snapshots and bounded resources.
+- Added migration 0018 after a verified backup, isolated service/UI/browser and real restart/restore regressions; no paid service, AI, account sync or lab execution.
+
 ## Local learning-platform plan — 2026-12-02
 
 - Added eight proposed Academy/CyberRecall updates covering manual tracking, attempts, cards, adaptive review, editable question drafts, quizzes, measured analytics and acceptance.

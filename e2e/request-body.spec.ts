@@ -71,6 +71,7 @@ test("all JSON mutation routes close rejected-body connections", async ({
   for (const endpoint of [
     "workspace",
     "briefings",
+    "academy",
     "briefing-analysis",
     "watchlists",
     "objectives",

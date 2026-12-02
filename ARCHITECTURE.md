@@ -1,5 +1,7 @@
 # Architecture
 
+GS-301 Academy uses shared topic/input contracts (`src/lib/academy.ts`), a bounded local service (`src/services/academy.ts`), same-origin API and memoized client panel. Additive migration 0018 separates current lab state from immutable version receipts. No external lookup or execution occurs; official references are links only. See [Academy behavior](docs/ACADEMY.md).
+
 GS-207 separates optional briefing review from deterministic persistence: `src/services/briefing-analysis.ts` projects one saved snapshot, excludes news, fences its preview and constructs a static checklist or invokes the gated runner with a strict mock-tested contract. `src/components/briefing-analysis.tsx` keeps the layer in transient memory keyed by snapshot ID, with explicit selection, abort cleanup and plain text output. See [briefing analysis](docs/BRIEFING_ANALYSIS.md); no migration or live adapter is added.
 
 ## Boundaries and data flow
