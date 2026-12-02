@@ -68,6 +68,11 @@ export function Dashboard() {
   const [collapsed, setCollapsed] = useState(false);
   const [data, setData] = useState<Data>();
   const [query, setQuery] = useState("");
+  const openAcademyNotebook = useCallback((title: string) => {
+    setQuery(title);
+    setPage("Research Notebook");
+  }, []);
+  const openAcademyTraining = useCallback(() => setPage("Daily Training"), []);
   const [source, setSource] = useState("");
   const [category, setCategory] = useState("");
   const [saved, setSaved] = useState(false);
@@ -960,7 +965,12 @@ export function Dashboard() {
           {page === "Research Notebook" && <NotebookPanel query={query} />}
           {page === "MITRE ATT&CK®" && <AttackPanel />}
           {page === "ThreatLens" && <ThreatLensPanel />}
-          {page === "Web Security Academy" && <AcademyPanel />}
+          {page === "Web Security Academy" && (
+            <AcademyPanel
+              onNotebook={openAcademyNotebook}
+              onTraining={openAcademyTraining}
+            />
+          )}
           {page === "Settings" && (
             <section className="panel settings-panel">
               <h2>Workspace preferences</h2>

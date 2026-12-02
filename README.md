@@ -6,7 +6,7 @@ A local cybersecurity intelligence and training workspace. The name reflects def
 
 ## Available now
 
-- Web Security Academy offers manual local lab/topic tracking, self-reported difficulty/progress, filters, revision history and archive/restore. Twelve official topic references are packaged; there is no account sync or lab runner. [Behavior and limits](docs/ACADEMY.md).
+- Web Security Academy offers manual lab/topic tracking, revision history, archive/restore, personal study journals, immutable attempts, explicit notebook/completed-session links and concept reviews. Twelve official topic references are packaged; there is no account sync or lab runner. [Behavior and limits](docs/ACADEMY.md).
 
 Live AI remains disabled to avoid costs for now and can be revisited after the project is established. The [local Academy/CyberRecall roadmap](docs/PHASE_3_ROADMAP.md) is underway with Academy; CyberRecall and later slices remain Planned.
 
@@ -104,7 +104,7 @@ Full application restart and forced-colors/reflow regressions run with npm run t
 
 Consistent SQLite backup and non-overwriting restore are available through `npm run db:backup -- <new-bundle-directory>` and `npm run db:restore -- <bundle-directory> <new-data-directory>`. Run `npm run security:secrets` for pinned, redacted history/workspace scanning. Read [release evidence and recovery instructions](docs/RELEASE_ACCEPTANCE.md) before recovery; backups contain private data.
 
-Settings → Publisher attribution and license notices provides the full reviewed CVE/CISA notices and a local JSON download. Article notices, new CVE/briefing snapshots and new backups retain applicable notice metadata. Run all migrations (currently through 0018) for updated checkouts. See [notice propagation and remaining permission gates](docs/PUBLISHER_NOTICES.md).
+Settings → Publisher attribution and license notices provides the full reviewed CVE/CISA notices and a local JSON download. Article notices, new CVE/briefing snapshots and new backups retain applicable notice metadata. Run all migrations (currently through 0019) for updated checkouts. See [notice propagation and remaining permission gates](docs/PUBLISHER_NOTICES.md).
 
 Feed refresh coordination (migration 0011) uses a shared expiring database lease and fences late writes. Restart all GapSound processes after updating so they participate; old processes do not observe the lease. See [coordination and recovery limits](docs/FEED_COORDINATION.md).
 

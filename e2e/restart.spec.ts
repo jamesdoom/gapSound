@@ -350,6 +350,48 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       },
     });
     expect(academyCreated.ok()).toBe(true);
+    for (const data of [
+      {
+        action: "journal",
+        labId: academyId,
+        labRevision: 1,
+        revision: 0,
+        notes: "Persistent Academy notes",
+        hints: "Synthetic guiding question",
+        solution: "Personal solution",
+        concepts: ["Restart Academy concept"],
+        notebookId: note.id,
+        notebookRevision: 1,
+      },
+      {
+        action: "attempt",
+        labId: academyId,
+        labRevision: 1,
+        id: crypto.randomUUID(),
+        startedAt: new Date(Date.now() - 1800000).toISOString(),
+        endedAt: new Date(Date.now() - 1000).toISOString(),
+        outcome: "paused",
+        reflection: "Persistent manual attempt",
+        sessionId: null,
+      },
+      {
+        action: "schedule-review",
+        labId: academyId,
+        labRevision: 1,
+        id: crypto.randomUUID(),
+        journalRevision: 1,
+        concept: "Restart Academy concept",
+        dueDay: "2026-12-03",
+      },
+    ])
+      expect(
+        (
+          await context.request.post("/api/academy-study", {
+            headers: { Origin: baseURL },
+            data,
+          })
+        ).ok(),
+      ).toBe(true);
     expect(
       (
         await context.request.post("/api/academy", {
@@ -362,6 +404,12 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       await context.request.get("/api/academy?id=" + academyId)
     ).json();
     expect(academyBefore.history).toHaveLength(2);
+    const academyStudyBefore = await (
+      await context.request.get("/api/academy-study?labId=" + academyId)
+    ).json();
+    expect(academyStudyBefore.journal.document.notebook.id).toBe(note.id);
+    expect(academyStudyBefore.attempts.total).toBe(1);
+    expect(academyStudyBefore.reviews.total).toBe(1);
     const brief = await context.request.post("/api/briefings", {
       headers: { Origin: baseURL },
       data: { action: "generate", day, timeZone },
@@ -435,6 +483,11 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(
       await (await context.request.get("/api/academy?id=" + academyId)).json(),
     ).toEqual(academyBefore);
+    expect(
+      await (
+        await context.request.get("/api/academy-study?labId=" + academyId)
+      ).json(),
+    ).toEqual(academyStudyBefore);
     const epssAfterRestart = await (
       await context.request.get("/api/cves?q=CVE-2099-99999")
     ).json();
@@ -587,6 +640,11 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(
       await (await context.request.get("/api/academy?id=" + academyId)).json(),
     ).toEqual(academyBefore);
+    expect(
+      await (
+        await context.request.get("/api/academy-study?labId=" + academyId)
+      ).json(),
+    ).toEqual(academyStudyBefore);
     expect(await (await context.request.get("/api/ai")).json()).toEqual(
       aiBefore,
     );

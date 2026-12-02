@@ -1,5 +1,12 @@
 # Changelog
 
+## GS-302 Academy study workspace — 2026-12-02
+
+- Added versioned personal notes, hints before optional solutions, concepts and explicit notebook revision links.
+- Added immutable, idempotent attempt history with frozen lab/completed-session context; no duplicated training time or inferred completion.
+- Added explicit saved-concept scheduling into existing Daily Training reviews with original/current due dates and duplicate-pending protection.
+- Added reviewed migration 0019 after verified private backup; expanded conflict, bounds, browser accessibility and restart/restore coverage. No paid services or AI calls.
+
 ## Academy manual topic/lab tracker — 2026-12-02
 
 - Activated Academy with twelve official topic links and manually entered local lab records, self-reported difficulty/status, literal title filters and paginated history.

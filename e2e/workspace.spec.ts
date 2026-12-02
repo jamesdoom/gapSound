@@ -504,13 +504,16 @@ test("scheduled reviews persist, reschedule and retain completion history", asyn
   await expect(
     panel.getByText("Review phishing evidence", { exact: true }),
   ).toBeVisible();
-  await panel
+  const reviewRow = panel.getByRole("article").filter({
+    has: page.getByText("Review phishing evidence", { exact: true }),
+  });
+  await reviewRow
     .getByRole("button", { name: "Reschedule review", exact: true })
     .click();
   await panel.getByLabel("Review due date", { exact: true }).fill("2099-01-01");
   await panel.getByRole("button", { name: "Save review date" }).click();
   await expect(panel.getByText(/Upcoming.*2099-01-01/)).toBeVisible();
-  await panel.getByRole("button", { name: "Mark reviewed" }).click();
+  await reviewRow.getByRole("button", { name: "Mark reviewed" }).click();
   await expect(panel.getByText(/Completed.*2099-01-01/)).toBeVisible();
   await page.setViewportSize({ width: 320, height: 800 });
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);

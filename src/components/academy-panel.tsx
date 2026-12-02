@@ -2,6 +2,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { academyTopics, academyUrl, type AcademyFields } from "@/lib/academy";
 import type { listAcademy, readAcademy } from "@/services/academy";
+import { AcademyStudyPanel } from "./academy-study-panel";
 type List = Awaited<ReturnType<typeof listAcademy>>;
 type Detail = Awaited<ReturnType<typeof readAcademy>>;
 type Draft = AcademyFields & { id: string; revision?: number };
@@ -30,11 +31,24 @@ const statusName = (status: string) =>
     "in-progress": "In progress",
     completed: "Completed",
   })[status] ?? "Unknown status";
-export const AcademyPanel = memo(function AcademyPanel() {
+export const AcademyPanel = memo(function AcademyPanel({
+  onNotebook,
+  onTraining,
+}: {
+  onNotebook?: (title: string) => void;
+  onTraining?: () => void;
+}) {
   const [data, setData] = useState<List>();
   const [detail, setDetail] = useState<Detail>();
   const [draft, setDraft] = useState<Draft>(fresh);
   const [dirty, setDirty] = useState(false);
+  const [studyLabId, setStudyLabId] = useState<string>();
+  const [studyDirty, setStudyDirty] = useState(false);
+  const closeStudy = useCallback(() => {
+    setStudyLabId(undefined);
+    setStudyDirty(false);
+    heading.current?.focus();
+  }, []);
   const [query, setQuery] = useState(""),
     [topic, setTopic] = useState(""),
     [status, setStatus] = useState(""),
@@ -204,9 +218,8 @@ export const AcademyPanel = memo(function AcademyPanel() {
       </p>
       <p className="small muted">
         Official materials open separately. Custom reference paths are not
-        checked for existence. Attempts, personal notes and study-time links are
-        planned for the next update. Editor drafts remain on this page; leaving
-        it discards unsaved changes.
+        checked for existence. Open Study for attempts, notes and study links.
+        Editor drafts remain on this page; leaving it discards unsaved changes.
       </p>
       <details>
         <summary>Official topic references (12)</summary>
@@ -321,7 +334,7 @@ export const AcademyPanel = memo(function AcademyPanel() {
           </select>
         </label>
         <div className="input-row">
-          <button className="primary" disabled={pending}>
+          <button className="primary" disabled={pending || !!studyLabId}>
             {draft.revision ? "Save lab changes" : "Save lab"}
           </button>
           <button
@@ -465,7 +478,7 @@ export const AcademyPanel = memo(function AcademyPanel() {
             </p>
             <div className="input-row">
               <button
-                disabled={pending || dirty || !!row.archivedAt}
+                disabled={pending || dirty || !!row.archivedAt || !!studyLabId}
                 onClick={() => {
                   setDraft(editorFor(row));
                   setDirty(false);
@@ -475,7 +488,7 @@ export const AcademyPanel = memo(function AcademyPanel() {
                 Edit {row.title}
               </button>
               <button
-                disabled={pending || dirty}
+                disabled={pending || dirty || !!studyLabId}
                 onClick={() =>
                   void mutate(row.archivedAt ? "restore" : "archive", row)
                 }
@@ -484,6 +497,14 @@ export const AcademyPanel = memo(function AcademyPanel() {
               </button>
               <button disabled={pending} onClick={() => void history(row.id)}>
                 History for {row.title}
+              </button>
+              <button
+                disabled={
+                  pending || dirty || (studyDirty && studyLabId !== row.id)
+                }
+                onClick={() => setStudyLabId(row.id)}
+              >
+                Study {row.title}
               </button>
             </div>
           </li>
@@ -508,6 +529,22 @@ export const AcademyPanel = memo(function AcademyPanel() {
             Next labs
           </button>
         </nav>
+      )}
+      {studyLabId && (
+        <AcademyStudyPanel
+          key={studyLabId}
+          labId={studyLabId}
+          onClose={closeStudy}
+          onDirtyChange={setStudyDirty}
+          onNotebook={onNotebook}
+          onTraining={onTraining}
+        />
+      )}
+      {studyLabId && (
+        <p className="small muted">
+          Close the study panel before saving lab edits or archiving records.
+          Saved study data and other lab history remain intact.
+        </p>
       )}
       {detail && (
         <section aria-labelledby="academy-history-title">

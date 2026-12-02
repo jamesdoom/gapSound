@@ -338,3 +338,55 @@ export const academyLabVersions = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.labId, t.revision] })],
 );
+
+export const academyJournals = sqliteTable("academy_journals", {
+  labId: text("lab_id")
+    .primaryKey()
+    .references(() => academyLabs.id),
+  revision: integer("revision").notNull(),
+  notebookId: text("notebook_id").references(() => notes.id),
+  document: text("document").notNull(),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+export const academyJournalVersions = sqliteTable(
+  "academy_journal_versions",
+  {
+    labId: text("lab_id")
+      .notNull()
+      .references(() => academyLabs.id),
+    revision: integer("revision").notNull(),
+    document: text("document").notNull(),
+    updatedAt: text("updated_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.labId, t.revision] })],
+);
+export const academyAttempts = sqliteTable("academy_attempts", {
+  id: text("id").primaryKey(),
+  labId: text("lab_id")
+    .notNull()
+    .references(() => academyLabs.id),
+  startedAt: text("started_at").notNull(),
+  endedAt: text("ended_at").notNull(),
+  outcome: text("outcome").notNull(),
+  reflection: text("reflection").notNull(),
+  sessionId: text("session_id").references(() => sessions.id),
+  sessionSeconds: integer("session_seconds"),
+  snapshot: text("snapshot").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+export const academyReviewLinks = sqliteTable("academy_review_links", {
+  id: text("id").primaryKey(),
+  labId: text("lab_id")
+    .notNull()
+    .references(() => academyLabs.id),
+  journalRevision: integer("journal_revision").notNull(),
+  concept: text("concept").notNull(),
+  reviewId: text("review_id")
+    .notNull()
+    .references(() => scheduledReviews.id),
+  dueDay: text("due_day").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});

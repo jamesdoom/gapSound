@@ -19,18 +19,18 @@ December 2 continuation: Update 1's [decision record](docs/LIVE_AI_DECISION.md) 
 
 ## Phase 3 — local learning platform
 
-The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) on December 2. The user then authorized GS-301 implementation with no costs. GS-301 is implemented and verified; GS-302–GS-308 remain planned. Phase 2's deferred live-AI gates remain tracked separately.
+The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) on December 2. The user then authorized GS-301 implementation with no costs and explicitly requested GS-302. GS-301 and GS-302 are implemented and verified; GS-303–GS-308 remain planned. Phase 2's deferred live-AI gates remain tracked separately.
 
-| ID     | Planned update                                             | Status                                                                                                                   |
-| ------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| GS-301 | Academy topic and lab tracker                              | Completed: local manual tracker/history; migration/backup, 296 tests and 114 browser cases verified; see docs/ACADEMY.md |
-| GS-302 | Academy attempts, notes and study connections              | Planned; after GS-301                                                                                                    |
-| GS-303 | CyberRecall decks and flashcard authoring                  | Planned                                                                                                                  |
-| GS-304 | Adaptive spaced repetition and recoverable review sessions | Planned; after GS-303                                                                                                    |
-| GS-305 | Deterministic source-to-question drafts                    | Planned; requires authoring/source review                                                                                |
-| GS-306 | Scenario quizzes, feedback and attempt history             | Planned                                                                                                                  |
-| GS-307 | Daily learning integration and measured analytics          | Planned; after learning slices                                                                                           |
-| GS-308 | Learning-platform acceptance                               | Planned; no completion implied                                                                                           |
+| ID     | Planned update                                             | Status                                                                                                                               |
+| ------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| GS-301 | Academy topic and lab tracker                              | Completed: local manual tracker/history; migration/backup, 296 tests and 114 browser cases verified; see docs/ACADEMY.md             |
+| GS-302 | Academy attempts, notes and study connections              | Completed: bounded attempts, versioned journals, explicit notebook/session/review links; migration 0019 and restart/restore verified |
+| GS-303 | CyberRecall decks and flashcard authoring                  | Planned                                                                                                                              |
+| GS-304 | Adaptive spaced repetition and recoverable review sessions | Planned; after GS-303                                                                                                                |
+| GS-305 | Deterministic source-to-question drafts                    | Planned; requires authoring/source review                                                                                            |
+| GS-306 | Scenario quizzes, feedback and attempt history             | Planned                                                                                                                              |
+| GS-307 | Daily learning integration and measured analytics          | Planned; after learning slices                                                                                                       |
+| GS-308 | Learning-platform acceptance                               | Planned; no completion implied                                                                                                       |
 
 ## Phase 2 implementation record
 
