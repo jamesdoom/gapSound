@@ -1,5 +1,6 @@
 "use client";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { SocWorkspacePanel } from "./soc-workspace-panel";
 import { SocLogPanel } from "./soc-log-panel";
 import type { readSoc } from "@/services/soc";
 type Data = Awaited<ReturnType<typeof readSoc>>;
@@ -120,7 +121,8 @@ export const SocPanel = memo(function SocPanel() {
         Local synthetic investigations with fixed authored evidence and
         reproducible answer keys. No live logs, scanning, attacks, AI calls or
         executable code. Captured multi-source log search is available in the
-        log review scenario; richer case reports remain planned.
+        log review scenario; analyst work and private reports are separate from
+        authored assessment.
       </p>
       <p className="small muted">
         Only explicit saved answers survive navigation/restart. One active case
@@ -238,6 +240,7 @@ function SocCase({
       ...view.answers,
     })),
     [revision, setRevision] = useState(view.revision);
+  const [workspaceOpened, setWorkspaceOpened] = useState(false);
   const receipt = useRef<{ key: string; id: string } | null>(null),
     heading = useRef<HTMLHeadingElement>(null);
   const active = view.status === "active";
@@ -310,6 +313,16 @@ function SocCase({
           curated evidence remains unchanged.
         </p>
       )}
+      <details
+        onToggle={(e) => {
+          if (e.currentTarget.open) setWorkspaceOpened(true);
+        }}
+      >
+        <summary>Open analyst investigation workspace</summary>
+        {workspaceOpened && (
+          <SocWorkspacePanel key={view.id} caseId={view.id} />
+        )}
+      </details>
       <h4>Investigation questions</h4>
       <p>
         Choose one answer per question. Save partial answers explicitly. Final

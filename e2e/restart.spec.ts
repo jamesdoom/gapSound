@@ -747,6 +747,62 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       revision: 1,
       answers: { conclusion: "investigate" },
     });
+    async function workspaceRead() {
+      return (
+        await context.request.get("/api/soc/workspace?caseId=" + socId)
+      ).json();
+    }
+    async function workspacePost(body: unknown) {
+      const r = await context.request.post("/api/soc/workspace", {
+        headers: { Origin: baseURL },
+        data: body,
+      });
+      expect(r.ok()).toBe(true);
+      return r.json();
+    }
+    const investigationBeforeSave = await workspaceRead();
+    const investigationDocument = {
+      ...investigationBeforeSave.current.snapshot.document,
+      notes: "Persistent analyst note **evidence**",
+      findings: "Investigate the denied success.",
+      unknowns: "Data access remains unknown.",
+      bookmarks: [
+        { kind: "curated", id: "e4", note: "Success" },
+        { kind: "log", id: "auth-4", note: "Frozen captured event" },
+      ],
+      timeline: [
+        {
+          id: crypto.randomUUID(),
+          reference: { kind: "log", id: "auth-4" },
+          annotation: "Authored event time",
+        },
+      ],
+    };
+    await workspacePost({
+      action: "save",
+      id: crypto.randomUUID(),
+      caseId: socId,
+      caseRevision: investigationBeforeSave.context.caseRevision,
+      sourceToken: investigationBeforeSave.context.sourceToken,
+      revision: 0,
+      document: investigationDocument,
+    });
+    const socReport = await workspacePost({
+      action: "report",
+      id: crypto.randomUUID(),
+      caseId: socId,
+      caseRevision: investigationBeforeSave.context.caseRevision,
+      sourceToken: investigationBeforeSave.context.sourceToken,
+      revision: 1,
+      title: "Persistent incident report",
+      reviewed: true,
+    });
+    const socReportUrl =
+      "/api/soc/workspace?caseId=" + socId + "&reportId=" + socReport.reportId;
+    const socReportBefore = await (
+      await context.request.get(socReportUrl)
+    ).json();
+    const investigationBeforeRestart = await workspaceRead();
     const socLogUrls = [
       "/api/soc/logs?caseId=" + socId + "&page=8",
       "/api/soc/logs?caseId=" +
@@ -801,6 +857,11 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       })
       .toBe(true);
     const secondPid = await start();
+    expect(await workspaceRead()).toEqual(investigationBeforeRestart);
+    expect(await (await context.request.get(socReportUrl)).json()).toEqual(
+      socReportBefore,
+    );
+
     expect(
       await Promise.all(
         socLogUrls.map(async (url) => (await context.request.get(url)).json()),
@@ -818,6 +879,20 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       revision: 2,
       answers: { conclusion: "investigate", evidence: "e4-e5" },
     });
+    const investigationResume = await workspaceRead();
+    await workspacePost({
+      action: "save",
+      id: crypto.randomUUID(),
+      caseId: socId,
+      caseRevision: investigationResume.context.caseRevision,
+      sourceToken: investigationResume.context.sourceToken,
+      revision: 1,
+      document: {
+        ...investigationDocument,
+        notes: "Continued analyst work after process restart",
+      },
+    });
+    const investigationAfterRestart = await workspaceRead();
     const socAfterRestart = await (
       await context.request.get("/api/soc?id=" + socId)
     ).json();
@@ -1085,6 +1160,35 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         socLogUrls.map(async (url) => (await context.request.get(url)).json()),
       ),
     ).toEqual(socLogsBefore);
+    expect((await workspaceRead()).current).toEqual(
+      investigationAfterRestart.current,
+    );
+    expect(await (await context.request.get(socReportUrl)).json()).toEqual(
+      socReportBefore,
+    );
+    const restoredInvestigation = await workspaceRead();
+    const restoredReport = await workspacePost({
+      action: "report",
+      id: crypto.randomUUID(),
+      caseId: socId,
+      caseRevision: restoredInvestigation.context.caseRevision,
+      sourceToken: restoredInvestigation.context.sourceToken,
+      revision: 2,
+      title: "Report after restored-app completion",
+      reviewed: true,
+    });
+    expect(
+      (
+        await (
+          await context.request.get(
+            "/api/soc/workspace?caseId=" +
+              socId +
+              "&reportId=" +
+              restoredReport.reportId,
+          )
+        ).json()
+      ).report.snapshot.context.status,
+    ).toBe("completed");
     const learningRestored = await (
       await context.request.get("/api/learning?day=" + day)
     ).json();

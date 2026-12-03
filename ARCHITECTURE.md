@@ -1,5 +1,7 @@
 # Architecture
 
+GS-403 adds strict analyst journal/report contracts, transactional server-side `/api/soc/workspace`, and migration 0026 for current journals, immutable versions, reports and exact action receipts. Case/source tokens fence stale writes; selected namespaced source summaries freeze independently of authored grading. A memoized panel retains local drafts across evidence/history reads and exports explicitly reviewed immutable JSON. See [investigations](docs/SOC_INVESTIGATIONS.md).
+
 GS-402 adds six strict raw log formats, `soc-normalized-v1`, an original deterministic dataset and a separate log-enabled scenario. Reviewed migration 0025 adds immutable per-case capture rows; new starts atomically write case/capture/receipt with a frozen ID/version/count/digest manifest. Same-origin `/api/soc/logs` validates that capture and returns bounded literal-filtered pages/facets. The memoized read-only timeline retains labeled successful results and fences stale contexts. Existing snapshots/results are not rewritten. See [captured logs](docs/SOC_LOGS.md).
 
 GS-401 adds strict scenario/action contracts, one original packaged SOC scenario, server-only snapshot/assessment services and same-origin `/api/soc`. Migration 0024 adds bounded case snapshots and exact action receipts; answer/result/receipt writes are atomic. A memoized panel activates SOC Simulator with explicit saved progress and frozen authored feedback. Catalog/unfinished projections omit keys; completed results remain stored and immutable. See [SOC behavior](docs/SOC_SIMULATOR.md).

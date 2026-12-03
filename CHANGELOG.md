@@ -1,5 +1,13 @@
 # Changelog
 
+## GS-403 investigation workspace and reports — 2026-12-03
+
+- Added explicit versioned analyst journals, severity rationale, findings, unknowns and next steps.
+- Added namespaced evidence bookmarks, source-timestamp annotated timelines and draft-preserving search/history.
+- Added reviewed immutable private report snapshots and bounded JSON downloads.
+- Added migration 0026, exact retry/context fences and restart/backup/restored continuation coverage.
+- Authored assessment and training time remain separate; no paid service, AI call or native setting change.
+
 ## GS-402 searchable synthetic security logs — 2026-12-03
 
 - Added a separate log-review scenario with 155 captured events across authentication, DNS, HTTP, firewall, endpoint and cloud-audit formats.

@@ -28,6 +28,48 @@ export const socLogSnapshots = sqliteTable("soc_log_snapshots", {
   snapshot: text("snapshot").notNull(),
   createdAt: text("created_at").notNull(),
 });
+export const socWorkspaces = sqliteTable("soc_workspaces", {
+  caseId: text("case_id")
+    .primaryKey()
+    .references(() => socCases.id),
+  revision: integer("revision").notNull(),
+  snapshot: text("snapshot").notNull(),
+  savedAt: text("saved_at").notNull(),
+});
+export const socWorkspaceVersions = sqliteTable(
+  "soc_workspace_versions",
+  {
+    caseId: text("case_id")
+      .notNull()
+      .references(() => socCases.id),
+    revision: integer("revision").notNull(),
+    snapshot: text("snapshot").notNull(),
+    savedAt: text("saved_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.caseId, t.revision] })],
+);
+export const socReports = sqliteTable("soc_reports", {
+  seq: integer("seq").primaryKey({ autoIncrement: true }),
+  id: text("id").notNull().unique(),
+  caseId: text("case_id")
+    .notNull()
+    .references(() => socCases.id),
+  workspaceRevision: integer("workspace_revision").notNull(),
+  title: text("title").notNull(),
+  snapshot: text("snapshot").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+export const socWorkspaceActions = sqliteTable("soc_workspace_actions", {
+  id: text("id").primaryKey(),
+  caseId: text("case_id")
+    .notNull()
+    .references(() => socCases.id),
+  kind: text("kind").notNull(),
+  requestHash: text("request_hash").notNull(),
+  revision: integer("revision").notNull(),
+  reportId: text("report_id").references(() => socReports.id),
+  createdAt: text("created_at").notNull(),
+});
 export const socActions = sqliteTable("soc_actions", {
   id: text("id").primaryKey(),
   caseId: text("case_id")

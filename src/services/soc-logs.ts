@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "../db";
 import { socCases, socLogSnapshots } from "../db/schema";
-import { socScenario } from "../lib/soc";
+import { socScenario, type SocScenario } from "../lib/soc";
 import {
   socLogSet,
   socLogQuery,
@@ -10,6 +10,48 @@ import {
 } from "../lib/soc-logs";
 import { socLogDigest } from "../lib/soc-log-data";
 import { SocError } from "./soc";
+export async function capturedSocLogs(
+  database: Pick<typeof db, "select">,
+  caseId: string,
+  scenario: SocScenario,
+) {
+  const manifest = scenario.logDataset ?? null;
+  let records: SocLog[] = [];
+  if (manifest) {
+    const [saved] = await database
+      .select()
+      .from(socLogSnapshots)
+      .where(eq(socLogSnapshots.caseId, caseId))
+      .limit(1);
+    try {
+      if (!saved) throw Error("Missing");
+      const set = socLogSet.parse(JSON.parse(saved.snapshot));
+      if (
+        saved.datasetId !== manifest.id ||
+        saved.datasetVersion !== manifest.version ||
+        saved.sha256 !== manifest.sha256 ||
+        set.id !== manifest.id ||
+        set.version !== manifest.version ||
+        set.normalization !== manifest.normalization ||
+        set.records.length !== manifest.total ||
+        socLogDigest(set) !== manifest.sha256 ||
+        set.records.some((r) =>
+          r.evidenceIds.some(
+            (id) => !scenario.evidence.some((e) => e.id === id),
+          ),
+        )
+      )
+        throw Error("Mismatch");
+      records = set.records;
+    } catch {
+      throw new SocError(
+        "Captured SOC logs are unavailable or failed their integrity check. Saved cases, answers and results are preserved.",
+        503,
+      );
+    }
+  }
+  return { manifest, records };
+}
 export async function readSocLogs(input: unknown, database: typeof db = db) {
   const filters = socLogQuery.parse(input);
   return database.transaction(async (tx) => {
@@ -28,41 +70,11 @@ export async function readSocLogs(input: unknown, database: typeof db = db) {
         503,
       );
     }
-    const manifest = scenario.logDataset ?? null;
-    let records: SocLog[] = [];
-    if (manifest) {
-      const [saved] = await tx
-        .select()
-        .from(socLogSnapshots)
-        .where(eq(socLogSnapshots.caseId, filters.caseId))
-        .limit(1);
-      try {
-        if (!saved) throw Error("Missing");
-        const set = socLogSet.parse(JSON.parse(saved.snapshot));
-        if (
-          saved.datasetId !== manifest.id ||
-          saved.datasetVersion !== manifest.version ||
-          saved.sha256 !== manifest.sha256 ||
-          set.id !== manifest.id ||
-          set.version !== manifest.version ||
-          set.normalization !== manifest.normalization ||
-          set.records.length !== manifest.total ||
-          socLogDigest(set) !== manifest.sha256 ||
-          set.records.some((r) =>
-            r.evidenceIds.some(
-              (id) => !scenario.evidence.some((e) => e.id === id),
-            ),
-          )
-        )
-          throw Error("Mismatch");
-        records = set.records;
-      } catch {
-        throw new SocError(
-          "Captured SOC logs are unavailable or failed their integrity check. Saved cases, answers and results are preserved.",
-          503,
-        );
-      }
-    }
+    const { manifest, records } = await capturedSocLogs(
+      tx,
+      filters.caseId,
+      scenario,
+    );
     const text = filters.query.toLowerCase();
     const matches = records.filter(
       (r) =>
