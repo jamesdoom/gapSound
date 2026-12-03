@@ -1,5 +1,13 @@
 # Changelog
 
+## GS-404 scenario progression and feedback — 2026-12-03
+
+- Added original intermediate session/export and advanced clock/containment cases with reproducible evidence keys.
+- Added three-tier explicitly revealed hints, frozen per case and retained separately through migration 0027.
+- Added exact-version completed/ended attempt counts and a suggested practice order without mastery claims or score locks.
+- Added evidence anchors and all-choice explanations after final submission; prior snapshots/results remain unchanged.
+- No paid services, AI calls, live systems, executable actions or native settings changed.
+
 ## GS-403 investigation workspace and reports — 2026-12-03
 
 - Added explicit versioned analyst journals, severity rationale, findings, unknowns and next steps.

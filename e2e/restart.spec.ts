@@ -725,6 +725,31 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       ).id,
       done: true,
     });
+    const hintCaseId = crypto.randomUUID();
+    async function hintPost(caseId: string, tier: number) {
+      const r = await context.request.post("/api/soc/hints", {
+        headers: { Origin: baseURL },
+        data: { id: crypto.randomUUID(), caseId, scenarioVersion: 1, tier },
+      });
+      expect(r.ok()).toBe(true);
+      return r.json();
+    }
+    await socPost({
+      action: "start",
+      id: hintCaseId,
+      scenarioId: "session-export-correlation",
+      scenarioVersion: 1,
+    });
+    await hintPost(hintCaseId, 1);
+    await socPost({
+      action: "abandon",
+      id: crypto.randomUUID(),
+      caseId: hintCaseId,
+      revision: 1,
+    });
+    const hintBefore = (
+      await (await context.request.get("/api/soc?id=" + hintCaseId)).json()
+    ).view;
     const socId = crypto.randomUUID();
     async function socPost(data: unknown) {
       const r = await context.request.post("/api/soc", {
@@ -868,6 +893,10 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       ),
     ).toEqual(socLogsBefore);
 
+    expect(
+      (await (await context.request.get("/api/soc?id=" + hintCaseId)).json())
+        .view,
+    ).toEqual(hintBefore);
     expect(secondPid).not.toBe(firstPid);
     expect(
       await (await context.request.get("/api/soc?id=" + socId)).json(),
@@ -1152,6 +1181,31 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     ).json();
     expect(socFinished.view.result.correct).toBe(4);
     expect(socFinished.view.status).toBe("completed");
+    expect(
+      (await (await context.request.get("/api/soc?id=" + hintCaseId)).json())
+        .view,
+    ).toEqual(hintBefore);
+    const advancedId = crypto.randomUUID();
+    await socPost({
+      action: "start",
+      id: advancedId,
+      scenarioId: "cross-source-containment",
+      scenarioVersion: 1,
+    });
+    await hintPost(advancedId, 1);
+    await hintPost(advancedId, 2);
+    const advanced = (
+      await (await context.request.get("/api/soc?id=" + advancedId)).json()
+    ).view;
+    expect(advanced.hints.revealed).toHaveLength(2);
+    expect(advanced.revision).toBe(1);
+    await socPost({
+      action: "abandon",
+      id: crypto.randomUUID(),
+      caseId: advancedId,
+      revision: 1,
+    });
+
     expect(socFinished.view.scenario.evidence).toEqual(
       socBefore.view.scenario.evidence,
     );

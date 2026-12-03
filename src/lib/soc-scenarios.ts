@@ -1,3 +1,4 @@
+import { progressionScenarios } from "./soc-progression";
 import { packagedSocLogManifest } from "./soc-log-data";
 import { socScenario, type SocScenario } from "./soc";
 // Original fictional dataset. Documentation IPs and .example names are inert text.
@@ -184,5 +185,6 @@ export function socCatalog() {
         "All identities, systems and events are synthetic and fixed in UTC. E1–E7 remain the curated assessment evidence. Captured logs add partial multi-source context, including unrelated health/backup activity. They do not provide complete application/data-access coverage or a data-export event; missing events do not prove absence. Background failures and blocked traffic alone are not proof of compromise. IPs alone establish neither attribution nor safety.",
       logDataset: packagedSocLogManifest(),
     }),
+    ...progressionScenarios().map((s) => socScenario.parse(s)),
   ];
 }

@@ -59,12 +59,16 @@ export const SocPanel = memo(function SocPanel() {
       invalidate();
     };
   }, [load, invalidate]);
-  async function perform(payload: unknown, feedback: string) {
+  async function perform(
+    payload: unknown,
+    feedback: string,
+    endpoint = "/api/soc",
+  ) {
     setPending(true);
     setError("");
     setMessage("");
     try {
-      const r = await fetch("/api/soc", {
+      const r = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -137,6 +141,17 @@ export const SocPanel = memo(function SocPanel() {
       {data && (
         <>
           <h3>Scenario catalog</h3>
+          <p>
+            Suggested study order: beginner, intermediate, then advanced. All
+            scenarios are available without score-based locks. Counts below
+            cover completed or ended attempts for the listed version, not
+            mastery or training time.
+          </p>
+          <p>
+            Suggested next uncompleted scenario:{" "}
+            {data.catalog.find((s) => !s.progress?.completed)?.title ??
+              "All listed versions have a completed attempt; choose any scenario for further practice."}
+          </p>
           <ul>
             {data.catalog.map((s) => (
               <li key={s.id}>
@@ -146,6 +161,11 @@ export const SocPanel = memo(function SocPanel() {
                   evidence records · {s.questions} questions
                 </p>
                 <p>{s.description}</p>
+                <p>
+                  {s.progress?.completed ?? 0} completed attempts �{" "}
+                  {s.progress?.ended ?? 0} ended without grading �{" "}
+                  {s.hints ?? 0} progressive hints.
+                </p>
                 {s.logs > 0 && <p>{s.logs} captured synthetic log events.</p>}
                 <ul>
                   {s.objectives.map((o) => (
@@ -234,7 +254,11 @@ function SocCase({
 }: {
   view: View;
   pending: boolean;
-  perform: (payload: unknown, feedback: string) => Promise<View | null>;
+  perform: (
+    payload: unknown,
+    feedback: string,
+    endpoint?: string,
+  ) => Promise<View | null>;
 }) {
   const [answers, setAnswers] = useState<Record<string, string>>(() => ({
       ...view.answers,
@@ -287,7 +311,7 @@ function SocCase({
       </p>
       <ul>
         {view.scenario.evidence.map((e) => (
-          <li key={e.id}>
+          <li key={e.id} id={`soc-evidence-${view.id}-${e.id}`}>
             <strong>
               {e.id.toUpperCase()} · {e.source}
             </strong>
@@ -323,6 +347,14 @@ function SocCase({
           <SocWorkspacePanel key={view.id} caseId={view.id} />
         )}
       </details>
+      {view.hints && (
+        <SocHints
+          key={view.id}
+          view={view}
+          pending={pending}
+          perform={perform}
+        />
+      )}
       <h4>Investigation questions</h4>
       <p>
         Choose one answer per question. Save partial answers explicitly. Final
@@ -419,12 +451,119 @@ function SocCase({
                 <p style={{ whiteSpace: "pre-line" }}>{item.explanation}</p>
                 <p>
                   Supporting evidence:{" "}
-                  {item.evidenceIds.map((id) => id.toUpperCase()).join(", ")}
+                  {item.evidenceIds.map((id, i) => (
+                    <span key={id}>
+                      {i > 0 ? ", " : ""}
+                      <a href={`#soc-evidence-${view.id}-${id}`}>
+                        {id.toUpperCase()}
+                      </a>
+                    </span>
+                  ))}
                 </p>
+                <details>
+                  <summary>Explain every choice for {item.questionId}</summary>
+                  <ul>
+                    {view.scenario.questions
+                      .find((q) => q.id === item.questionId)
+                      ?.choices.map((c) => (
+                        <li key={c.id}>
+                          <strong>{c.text}</strong>
+                          <p>{c.explanation}</p>
+                        </li>
+                      ))}
+                  </ul>
+                </details>
               </li>
             ))}
           </ul>
         </section>
+      )}
+    </section>
+  );
+}
+
+function SocHints({
+  view,
+  pending,
+  perform,
+}: {
+  view: View;
+  pending: boolean;
+  perform: (
+    payload: unknown,
+    feedback: string,
+    endpoint?: string,
+  ) => Promise<View | null>;
+}) {
+  const receipt = useRef<{ key: string; id: string } | null>(null);
+  const hints = view.hints;
+  if (!hints.total)
+    return (
+      <p>
+        This frozen case has no progressive hints; its original assessment
+        remains unchanged.
+      </p>
+    );
+  async function reveal() {
+    const body = {
+      caseId: view.id,
+      scenarioVersion: view.scenarioVersion,
+      tier: hints.revealed.length + 1,
+    };
+    const key = JSON.stringify(body);
+    if (!receipt.current || receipt.current.key !== key)
+      receipt.current = { key, id: crypto.randomUUID() };
+    const next = await perform(
+      { ...body, id: receipt.current.id },
+      "Progressive hint saved. Local answer selections are unchanged.",
+      "/api/soc/hints",
+    );
+    if (next) receipt.current = null;
+  }
+  return (
+    <section aria-label="Progressive SOC hints">
+      <h4>Progressive hints</h4>
+      <p>
+        Reveal one authored hint at a time. Reveals are retained with this case
+        across restart and backups. They do not change your answers or deduct
+        points; the authored-key score is not an independent or unassisted
+        proficiency measure.
+      </p>
+      <p>
+        {hints.revealed.length} of {hints.total} hints revealed.
+      </p>
+      <ol>
+        {hints.revealed.map((h) => (
+          <li key={h.tier}>
+            <strong>Hint {h.tier}</strong>
+            <p>{h.text}</p>
+            <p>
+              Review evidence:{" "}
+              {h.evidenceIds.map((id, i) => (
+                <span key={id}>
+                  {i > 0 ? ", " : ""}
+                  <a href={`#soc-evidence-${view.id}-${id}`}>
+                    {id.toUpperCase()}
+                  </a>
+                </span>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ol>
+      {view.status === "active" && (
+        <button
+          disabled={pending || hints.revealed.length >= hints.total}
+          onClick={() => void reveal()}
+        >
+          Reveal next SOC hint
+        </button>
+      )}
+      {view.status !== "active" && (
+        <p>
+          Closed cases retain previously revealed hints. Start a new attempt to
+          reveal more.
+        </p>
       )}
     </section>
   );

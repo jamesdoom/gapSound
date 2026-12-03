@@ -26,4 +26,4 @@ Migration 0026 adds current journals, immutable journal versions, reports and ex
 
 The API uses existing local Host/Origin/Fetch Metadata guards, no-store responses, strict input validation and bounded request reads. All persistence stays server-side in local SQLite and existing private backups. Restart/backup/restored-app tests cover both original reports and continued journal/report work after restoration.
 
-GS-404 scenario progression remains planned. Native Phase 4 acceptance remains GS-408; Narrator and Windows settings are unchanged. Live AI and paid services remain disabled.
+[GS-404 scenario progression](SOC_PROGRESSION.md) adds intermediate/advanced curated cases and separately retained hints without changing journal revisions. Source times retain their recorded meanings; in the advanced case A1 uses ingestion time, and its quoted device time has explicit clock uncertainty. Native Phase 4 acceptance remains GS-408; Narrator and Windows settings are unchanged. Live AI and paid services remain disabled.

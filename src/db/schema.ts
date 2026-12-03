@@ -620,3 +620,13 @@ export const academyReviewLinks = sqliteTable("academy_review_links", {
   requestHash: text("request_hash").notNull(),
   createdAt: text("created_at").notNull(),
 });
+
+export const socHintReveals = sqliteTable("soc_hint_reveals", {
+  id: text("id").primaryKey(),
+  caseId: text("case_id")
+    .notNull()
+    .references(() => socCases.id),
+  tier: integer("tier").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});

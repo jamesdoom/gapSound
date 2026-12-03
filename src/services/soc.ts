@@ -1,13 +1,15 @@
 import { packagedSocLogs, socLogDigest } from "../lib/soc-log-data";
 import { createHash } from "node:crypto";
-import { desc, eq, sql } from "drizzle-orm";
+import { asc, desc, eq, sql } from "drizzle-orm";
 import { db } from "../db";
 import {
+  socHintReveals as hints,
   socCases as cases,
   socActions as actions,
   socLogSnapshots as logSnapshots,
 } from "../db/schema";
 import {
+  socHintAction,
   socAction,
   socAnswers,
   socScenario,
@@ -71,7 +73,31 @@ function decoded(row: typeof cases.$inferSelect) {
   }
   return { scenario, answers, result };
 }
-function project(row: typeof cases.$inferSelect) {
+function hintView(
+  scenario: SocScenario,
+  reveals: (typeof hints.$inferSelect)[],
+) {
+  if (
+    reveals.length > (scenario.hints?.length ?? 0) ||
+    reveals.some((r, index) => r.tier !== index + 1)
+  )
+    throw new SocError(
+      "Saved hint sequence is invalid. Existing cases are preserved.",
+      503,
+    );
+  return {
+    total: scenario.hints?.length ?? 0,
+    revealed: reveals.map((r) => ({
+      tier: r.tier,
+      createdAt: r.createdAt,
+      ...scenario.hints![r.tier - 1],
+    })),
+  };
+}
+function project(
+  row: typeof cases.$inferSelect,
+  reveals: (typeof hints.$inferSelect)[],
+) {
   const { scenario, answers, result } = decoded(row);
   const {
     snapshot: ignored,
@@ -98,11 +124,16 @@ function project(row: typeof cases.$inferSelect) {
       questions: scenario.questions.map((q) => ({
         id: q.id,
         prompt: q.prompt,
-        choices: q.choices.map((c) => ({ id: c.id, text: c.text })),
+        choices: q.choices.map((c) => ({
+          id: c.id,
+          text: c.text,
+          ...(result ? { explanation: c.explanation } : {}),
+        })),
       })),
     },
     answers,
     result,
+    hints: hintView(scenario, reveals),
   };
 }
 export async function readSoc(input: unknown, database: typeof db = db) {
@@ -138,6 +169,20 @@ export async function readSoc(input: unknown, database: typeof db = db) {
       ? await tx.select().from(cases).where(eq(cases.id, id)).limit(1)
       : [];
     if (id && !row) throw new SocError("SOC case no longer exists.", 404);
+    const reveals = row
+      ? await tx
+          .select()
+          .from(hints)
+          .where(eq(hints.caseId, row.id))
+          .orderBy(asc(hints.tier))
+      : [];
+    const attempts = await tx
+      .select({
+        scenarioId: cases.scenarioId,
+        scenarioVersion: cases.scenarioVersion,
+        status: cases.status,
+      })
+      .from(cases);
     const catalog = socCatalog().map((s) => ({
       id: s.id,
       version: s.version,
@@ -148,11 +193,26 @@ export async function readSoc(input: unknown, database: typeof db = db) {
       evidenceCount: s.evidence.length,
       questions: s.questions.length,
       logs: s.logDataset?.total ?? 0,
+      hints: s.hints?.length ?? 0,
+      progress: {
+        completed: attempts.filter(
+          (a) =>
+            a.scenarioId === s.id &&
+            a.scenarioVersion === s.version &&
+            a.status === "completed",
+        ).length,
+        ended: attempts.filter(
+          (a) =>
+            a.scenarioId === s.id &&
+            a.scenarioVersion === s.version &&
+            a.status === "abandoned",
+        ).length,
+      },
     }));
     const value = {
       catalog,
       activeId: active?.id ?? null,
-      view: row ? project(row) : null,
+      view: row ? project(row, reveals) : null,
       history,
       pagination: { page, totalPages, total: count.total },
     };
@@ -343,5 +403,63 @@ export async function updateSoc(
       createdAt: timestamp,
     });
     return { id: row.id };
+  });
+}
+
+// Hint receipts are independent of answer revisions: reveals never overwrite an editor draft.
+export async function revealSocHint(
+  input: unknown,
+  database: typeof db = db,
+  now = new Date(),
+) {
+  const value = socHintAction.parse(input);
+  const requestHash = createHash("sha256")
+    .update(JSON.stringify(value))
+    .digest("hex");
+  return database.transaction(async (tx) => {
+    const [receipt] = await tx
+      .select()
+      .from(hints)
+      .where(eq(hints.id, value.id));
+    if (receipt) {
+      if (receipt.requestHash !== requestHash)
+        throw new SocError(
+          "This hint action identifier was used for different content.",
+        );
+      return { id: receipt.caseId, tier: receipt.tier };
+    }
+    const [row] = await tx
+      .select()
+      .from(cases)
+      .where(eq(cases.id, value.caseId));
+    if (!row) throw new SocError("SOC case no longer exists.", 404);
+    if (
+      row.status !== "active" ||
+      row.scenarioVersion !== value.scenarioVersion
+    )
+      throw new SocError(
+        "Hint context changed. Reload the saved case; answers are preserved.",
+      );
+    const { scenario } = decoded(row);
+    const reveals = await tx
+      .select()
+      .from(hints)
+      .where(eq(hints.caseId, row.id))
+      .orderBy(asc(hints.tier));
+    const state = hintView(scenario, reveals);
+    if (!state.total)
+      throw new SocError("This frozen scenario has no progressive hints.", 400);
+    if (value.tier !== reveals.length + 1 || value.tier > state.total)
+      throw new SocError(
+        "Hint progress changed. Reload before revealing the next hint.",
+      );
+    await tx.insert(hints).values({
+      id: value.id,
+      caseId: row.id,
+      tier: value.tier,
+      requestHash,
+      createdAt: now.toISOString(),
+    });
+    return { id: row.id, tier: value.tier };
   });
 }
