@@ -1,7 +1,12 @@
+import { packagedSocLogs, socLogDigest } from "../lib/soc-log-data";
 import { createHash } from "node:crypto";
 import { desc, eq, sql } from "drizzle-orm";
 import { db } from "../db";
-import { socCases as cases, socActions as actions } from "../db/schema";
+import {
+  socCases as cases,
+  socActions as actions,
+  socLogSnapshots as logSnapshots,
+} from "../db/schema";
 import {
   socAction,
   socAnswers,
@@ -88,6 +93,7 @@ function project(row: typeof cases.$inferSelect) {
       description: scenario.description,
       objectives: scenario.objectives,
       scope: scenario.scope,
+      logDataset: scenario.logDataset ?? null,
       evidence: scenario.evidence,
       questions: scenario.questions.map((q) => ({
         id: q.id,
@@ -141,6 +147,7 @@ export async function readSoc(input: unknown, database: typeof db = db) {
       objectives: s.objectives,
       evidenceCount: s.evidence.length,
       questions: s.questions.length,
+      logs: s.logDataset?.total ?? 0,
     }));
     const value = {
       catalog,
@@ -231,6 +238,33 @@ export async function updateSoc(
         createdAt: timestamp,
         updatedAt: timestamp,
       });
+      if (scenario.logDataset) {
+        const set = packagedSocLogs(),
+          digest = socLogDigest(set);
+        if (
+          set.id !== scenario.logDataset.id ||
+          set.version !== scenario.logDataset.version ||
+          set.records.length !== scenario.logDataset.total ||
+          digest !== scenario.logDataset.sha256 ||
+          set.records.some((r) =>
+            r.evidenceIds.some(
+              (id) => !scenario.evidence.some((e) => e.id === id),
+            ),
+          )
+        )
+          throw new SocError(
+            "Packaged SOC logs failed their manifest check. No case was started.",
+            503,
+          );
+        await tx.insert(logSnapshots).values({
+          caseId: value.id,
+          datasetId: set.id,
+          datasetVersion: set.version,
+          sha256: digest,
+          snapshot: bounded(set, 262144),
+          createdAt: timestamp,
+        });
+      }
       await tx.insert(actions).values({
         id: value.id,
         caseId: value.id,

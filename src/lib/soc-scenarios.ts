@@ -1,3 +1,4 @@
+import { packagedSocLogManifest } from "./soc-log-data";
 import { socScenario, type SocScenario } from "./soc";
 // Original fictional dataset. Documentation IPs and .example names are inert text.
 const beginner: SocScenario = {
@@ -171,5 +172,17 @@ const beginner: SocScenario = {
   ],
 };
 export function socCatalog() {
-  return [socScenario.parse(structuredClone(beginner))];
+  return [
+    socScenario.parse(structuredClone(beginner)),
+    socScenario.parse({
+      ...structuredClone(beginner),
+      id: "harbor-lantern-logs",
+      title: "Harbor Lantern: multi-source log review",
+      description:
+        "Explore a captured synthetic authentication, DNS, HTTP, firewall, endpoint and cloud-audit dataset while preserving the original curated evidence and authored assessment.",
+      scope:
+        "All identities, systems and events are synthetic and fixed in UTC. E1–E7 remain the curated assessment evidence. Captured logs add partial multi-source context, including unrelated health/backup activity. They do not provide complete application/data-access coverage or a data-export event; missing events do not prove absence. Background failures and blocked traffic alone are not proof of compromise. IPs alone establish neither attribution nor safety.",
+      logDataset: packagedSocLogManifest(),
+    }),
+  ];
 }

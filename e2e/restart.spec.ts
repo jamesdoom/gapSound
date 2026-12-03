@@ -737,7 +737,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     await socPost({
       action: "start",
       id: socId,
-      scenarioId: "suspicious-sign-in",
+      scenarioId: "harbor-lantern-logs",
       scenarioVersion: 1,
     });
     await socPost({
@@ -747,6 +747,16 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       revision: 1,
       answers: { conclusion: "investigate" },
     });
+    const socLogUrls = [
+      "/api/soc/logs?caseId=" + socId + "&page=8",
+      "/api/soc/logs?caseId=" +
+        socId +
+        "&kind=firewall&outcome=blocked&sort=newest",
+    ];
+    const socLogsBefore = await Promise.all(
+      socLogUrls.map(async (url) => (await context.request.get(url)).json()),
+    );
+    expect(socLogsBefore[0].items).toHaveLength(15);
     const socBefore = await (
       await context.request.get("/api/soc?id=" + socId)
     ).json();
@@ -791,6 +801,12 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       })
       .toBe(true);
     const secondPid = await start();
+    expect(
+      await Promise.all(
+        socLogUrls.map(async (url) => (await context.request.get(url)).json()),
+      ),
+    ).toEqual(socLogsBefore);
+
     expect(secondPid).not.toBe(firstPid);
     expect(
       await (await context.request.get("/api/soc?id=" + socId)).json(),
@@ -1064,6 +1080,11 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(socFinished.view.scenario.evidence).toEqual(
       socBefore.view.scenario.evidence,
     );
+    expect(
+      await Promise.all(
+        socLogUrls.map(async (url) => (await context.request.get(url)).json()),
+      ),
+    ).toEqual(socLogsBefore);
     const learningRestored = await (
       await context.request.get("/api/learning?day=" + day)
     ).json();

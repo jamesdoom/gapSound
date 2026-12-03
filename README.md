@@ -10,7 +10,7 @@ A local cybersecurity intelligence and training workspace. The name reflects def
 
 ## Available now
 
-- [SOC Simulator](docs/SOC_SIMULATOR.md) provides one original beginner investigation, saved answers, frozen scenario versions, deterministic feedback and case history. Searchable log tools and richer reports remain planned.
+- [SOC Simulator](docs/SOC_SIMULATOR.md) provides one original beginner investigation, saved answers, frozen scenario versions, deterministic feedback and case history. [Captured log search](docs/SOC_LOGS.md) adds a separate multi-source scenario with filters and UTC/local timelines. Richer reports remain planned.
 
 - Web Security Academy offers manual lab/topic tracking, revision history, archive/restore, personal study journals, immutable attempts, explicit notebook/completed-session links and concept reviews. Twelve official topic references are packaged; there is no account sync or lab runner. [Behavior and limits](docs/ACADEMY.md).
 

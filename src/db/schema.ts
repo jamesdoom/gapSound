@@ -18,6 +18,16 @@ export const socCases = sqliteTable("soc_cases", {
   createdAt: text("created_at").notNull(),
   updatedAt: text("updated_at").notNull(),
 });
+export const socLogSnapshots = sqliteTable("soc_log_snapshots", {
+  caseId: text("case_id")
+    .primaryKey()
+    .references(() => socCases.id),
+  datasetId: text("dataset_id").notNull(),
+  datasetVersion: integer("dataset_version").notNull(),
+  sha256: text("sha256").notNull(),
+  snapshot: text("snapshot").notNull(),
+  createdAt: text("created_at").notNull(),
+});
 export const socActions = sqliteTable("soc_actions", {
   id: text("id").primaryKey(),
   caseId: text("case_id")

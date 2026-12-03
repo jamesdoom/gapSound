@@ -2,6 +2,8 @@
 
 Open **SOC Simulator** in the main navigation and choose **Start scenario: A suspicious sign-in at Harbor Lantern**. The original beginner case provides three objectives, seven fixed evidence records and four single-choice investigation questions. Authentication failures/success, an account-holder report and an approved backup runbook illustrate suspicious activity, a benign comparison and missing telemetry. Everything is fictional: .example identities, documentation IPs and fixed UTC exercise times. Addresses are inert text, never visited or scanned.
 
+GS-402 adds a separate **Harbor Lantern: multi-source log review** scenario with [captured synthetic log search](SOC_LOGS.md). Original scenarios/cases and their assessment keys remain unchanged.
+
 ## Authored versions and assessment
 
 The packaged scenario `suspicious-sign-in`, version 1, pins `soc-evidence-v1`. Starting explicitly copies the complete scenario, evidence, key and explanations into a private case snapshot. Subsequent reads/grading use that snapshot, not a lookup of the current package. Changed authored content must receive a new packaged version; no scenario editor/import API is exposed by this slice. Applying migration 0024 seeds no personal cases.
@@ -40,4 +42,4 @@ Reviewed additive migration **0024_soc_foundation.sql** adds `soc_cases` and `so
 
 Service/component regressions cover empty/no-write reads, hidden feedback, frozen-version grading, normalized exact retries, malformed/foreign choices, stale drafts, explicit saved-state adoption, atomic rollback, retained-case/action/revision limits, sequence ordering and SQL byte/integrity guards. Browser tests cover actual author-key feedback, reload/history, stale-tab conflict, local-origin/body boundaries and narrow forced-color reflow/axe. The full process restart/backup/restored-app regression compares the SOC snapshot/answers, continues a partial save after restart and submits the same case after restoration. Executed counts and hosted results are in HANDOFF.md.
 
-GS-402 searchable logs, GS-403 richer investigation notes/reports and GS-404 additional difficulties/hints remain planned. GS-401 includes one original beginner case; it is not a live SOC, production detection engine or full log-search tool. Phase 4 native acceptance remains GS-408, with permission and setting restoration. Narrator stays off. Phase 2 live-AI requirements remain deferred/open.
+[GS-402 captured log search](SOC_LOGS.md) is implemented in its separate scenario; GS-403 richer investigation notes/reports and GS-404 additional difficulties/hints remain planned. GS-401 includes one original beginner case; it is not a live SOC, production detection engine or full log-search tool. Phase 4 native acceptance remains GS-408, with permission and setting restoration. Narrator stays off. Phase 2 live-AI requirements remain deferred/open.

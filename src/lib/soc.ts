@@ -1,3 +1,4 @@
+import { socLogManifest } from "./soc-logs";
 import { z } from "zod";
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/);
 export const socPolicy = "soc-evidence-v1" as const;
@@ -11,6 +12,7 @@ export const socScenario = z
     description: z.string().max(2000),
     objectives: z.array(z.string().min(1).max(200)).min(1).max(6),
     scope: z.string().min(1).max(2000),
+    logDataset: socLogManifest.optional(),
     groundTruth: z.string().min(1).max(4000),
     evidence: z
       .array(

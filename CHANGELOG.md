@@ -1,5 +1,12 @@
 # Changelog
 
+## GS-402 searchable synthetic security logs — 2026-12-03
+
+- Added a separate log-review scenario with 155 captured events across authentication, DNS, HTTP, firewall, endpoint and cloud-audit formats.
+- Added literal search, source/asset/outcome/time filters, deterministic pagination, UTC/local timeline and source-field disclosures.
+- Added immutable capture manifests, additive migration 0025 and genuine pre-log case preservation/restart/restore coverage.
+- Existing scenarios, answers and authored results remain unchanged; no live ingestion, AI calls or paid services added.
+
 ## GS-401 SOC Simulator foundation — 2026-12-03
 
 - Activated SOC Simulator with one original beginner investigation, fixed synthetic evidence and reproducible authored keys.

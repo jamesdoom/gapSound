@@ -1,5 +1,7 @@
 # Security policy and threat model
 
+GS-402 accepts no uploaded/live logs or user-provided source URL. Six packaged synthetic formats are strictly normalized, bounded and captured atomically; reads verify the frozen manifest rather than fetching replacement data. Literal filtering, inclusive explicit-offset timestamps, bounded facets/pages, escaped source fields and existing local-origin/no-store guards protect the log view. Missing/corrupt captures fail explicitly and preserve answers/results. Migration 0025 adds one table without backfill. No model call, paid service, dependency or native setting changes.
+
 GS-401 SOC input accepts only known packaged versions and frozen choice IDs under existing local-origin/body guards. Original synthetic evidence and addresses are inert escaped text. Reviewed migration 0024 adds bounded snapshots/results and exact action receipts; atomic revision-fenced writes preserve state on conflict/failure. Retained cases and answers are private unencrypted backup material. No real logs, external traffic, execution, model call or paid service is introduced.
 
 GS-308 acceptance records the unchanged local trust boundary and completed representative native/implementation-hosted evidence in docs/PHASE_3_ACCEPTANCE.md. The manual learning fixture is explicitly gated to disposable review mode on port 3102 and uses a passed database for synthetic writes. No personal restore, migration, paid service or model call is introduced.

@@ -15,7 +15,12 @@ test("SOC case saves partial selections, handles a stale tab, grades frozen answ
     name: "SOC Simulator",
     exact: true,
   });
-  await panel.getByRole("button", { name: /^Start scenario:/ }).click();
+  await panel
+    .getByRole("button", {
+      name: "Start scenario: A suspicious sign-in at Harbor Lantern",
+      exact: true,
+    })
+    .click();
   await expect(
     panel.getByText(
       "SOC case started. Its authored scenario version is frozen.",

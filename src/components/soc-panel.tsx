@@ -1,5 +1,6 @@
 "use client";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { SocLogPanel } from "./soc-log-panel";
 import type { readSoc } from "@/services/soc";
 type Data = Awaited<ReturnType<typeof readSoc>>;
 type View = NonNullable<Data["view"]>;
@@ -118,8 +119,8 @@ export const SocPanel = memo(function SocPanel() {
       <p>
         Local synthetic investigations with fixed authored evidence and
         reproducible answer keys. No live logs, scanning, attacks, AI calls or
-        executable code. Searchable log tooling and richer case reports are
-        planned for later Phase 4 updates.
+        executable code. Captured multi-source log search is available in the
+        log review scenario; richer case reports remain planned.
       </p>
       <p className="small muted">
         Only explicit saved answers survive navigation/restart. One active case
@@ -143,6 +144,7 @@ export const SocPanel = memo(function SocPanel() {
                   evidence records · {s.questions} questions
                 </p>
                 <p>{s.description}</p>
+                {s.logs > 0 && <p>{s.logs} captured synthetic log events.</p>}
                 <ul>
                   {s.objectives.map((o) => (
                     <li key={o}>{o}</li>
@@ -294,6 +296,20 @@ function SocCase({
           </li>
         ))}
       </ul>
+      {view.scenario.logDataset ? (
+        <details>
+          <summary>
+            Search captured synthetic logs ({view.scenario.logDataset.total}{" "}
+            events)
+          </summary>
+          <SocLogPanel caseId={view.id} />
+        </details>
+      ) : (
+        <p className="small muted">
+          This original frozen case has no additional captured log dataset. Its
+          curated evidence remains unchanged.
+        </p>
+      )}
       <h4>Investigation questions</h4>
       <p>
         Choose one answer per question. Save partial answers explicitly. Final

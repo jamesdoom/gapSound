@@ -34,18 +34,18 @@ The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) 
 
 ## Phase 4 — local defensive tools
 
-The user requested the [eight-update roadmap](docs/PHASE_4_ROADMAP.md), then explicitly authorized GS-401. GS-401 is implemented and verified within its first-case scope; GS-402–GS-408 remain planned. No later slice, live AI, paid service, real infrastructure connection or executable lab is authorized.
+The user requested the [eight-update roadmap](docs/PHASE_4_ROADMAP.md), then explicitly authorized GS-401 and then GS-402. Both are implemented and verified within their documented scope; GS-403–GS-408 remain planned. No later slice, live AI, paid service, real infrastructure connection or executable lab is authorized.
 
-| ID     | Update                                          | Status                                                                                                                                  |
-| ------ | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| GS-401 | SOC foundation and first beginner investigation | Completed: frozen original scenario/evidence, saved answers, deterministic final assessment and case history; see docs/SOC_SIMULATOR.md |
-| GS-402 | Searchable synthetic security logs              | Planned                                                                                                                                 |
-| GS-403 | Investigation workspace and reports             | Planned                                                                                                                                 |
-| GS-404 | Scenario progression and feedback               | Planned                                                                                                                                 |
-| GS-405 | PhishGuard local analysis                       | Planned                                                                                                                                 |
-| GS-406 | PhishGuard history and reports                  | Planned; retention decision before implementation                                                                                       |
-| GS-407 | Training and learning connections               | Planned                                                                                                                                 |
-| GS-408 | Defensive-tools acceptance                      | Planned; native checks with permission                                                                                                  |
+| ID     | Update                                          | Status                                                                                                                                      |
+| ------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| GS-401 | SOC foundation and first beginner investigation | Completed: frozen original scenario/evidence, saved answers, deterministic final assessment and case history; see docs/SOC_SIMULATOR.md     |
+| GS-402 | Searchable synthetic security logs              | Completed: six typed formats, immutable captures, literal filters, UTC/local timeline and paginated read-only results; see docs/SOC_LOGS.md |
+| GS-403 | Investigation workspace and reports             | Planned                                                                                                                                     |
+| GS-404 | Scenario progression and feedback               | Planned                                                                                                                                     |
+| GS-405 | PhishGuard local analysis                       | Planned                                                                                                                                     |
+| GS-406 | PhishGuard history and reports                  | Planned; retention decision before implementation                                                                                           |
+| GS-407 | Training and learning connections               | Planned                                                                                                                                     |
+| GS-408 | Defensive-tools acceptance                      | Planned; native checks with permission                                                                                                      |
 
 ## Phase 2 implementation record
 
