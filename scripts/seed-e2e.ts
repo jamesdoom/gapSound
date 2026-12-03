@@ -214,6 +214,12 @@ await db.execute({
     new Date(Date.now() + 2 * 86400000).toISOString(),
   ],
 });
+if (process.env.GAPSOUND_MANUAL_REVIEW === "1") {
+  if (process.env.GAPSOUND_PORT !== "3102")
+    throw new Error("Native fixture requires isolated port 3102");
+  const { seedLearningReview } = await import("./seed-learning-review");
+  await seedLearningReview(attackDb);
+}
 db.close();
 
 export {};

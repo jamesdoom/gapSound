@@ -1,5 +1,7 @@
 # Lint tooling review — November 30, 2026
 
+GS-308 rechecked official npm metadata December 3: react 7.37.5, import 2.32.0 and jsx-a11y 6.10.2 remain latest with ESLint peer ranges excluding 10. Audit returned zero vulnerabilities; tested integration and strict lint remain unchanged. Existing user-approved D01 continues to apply.
+
 ## Accepted local-MVP limitation — November 30
 
 Update 8 rechecked official registry metadata December 1: react 7.37.5, import 2.32.0 and jsx-a11y 6.10.2 remain latest and still exclude ESLint 10. The installed tree still reports ELSPROBLEMS; the existing user-approved D01 limitation remains visible. Current npm audit returned zero vulnerabilities. No dependency, override or rule change was made for this acceptance review.

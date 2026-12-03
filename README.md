@@ -1,5 +1,7 @@
 # GAPSOUND
 
+[Phase 3 acceptance](docs/PHASE_3_ACCEPTANCE.md) is in progress. Automated and user-reported representative native checks pass; final revision CI remains open.
+
 [Daily learning and Analytics](docs/DAILY_LEARNING.md) now show current queues, recorded ratings/attempts, frozen-tag observations and completed seven-day study time. New version-4 briefings retain learning counts; earlier snapshots are preserved.
 
 **Know the threat. Protect the gap.**

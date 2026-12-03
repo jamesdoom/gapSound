@@ -1,5 +1,12 @@
 # Changelog
 
+## GS-308 learning-platform acceptance — 2026-12-03
+
+- Added a requirement/evidence matrix and explicit native/hosted closure gates.
+- Added an isolated synthetic Academy/card/quiz/analytics native-review fixture and integrity regression.
+- Reverified restart/backup/restore, scheduling, security/resource bounds and current dependency metadata.
+- No paid service, AI call, personal-data migration or public deployment added. Representative native acceptance passed; final hosted CI remains open.
+
 ## GS-307 daily learning and measured analytics — 2026-12-02
 
 - Added read-only Daily Training learning queues and active Analytics navigation.

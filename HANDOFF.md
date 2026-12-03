@@ -1,4 +1,16 @@
-# Development handoff — December 2, 2026
+# Development handoff — December 3, 2026
+
+## GS-308 learning-platform acceptance — hosted verification pending
+
+User authorized GS-308 and temporary Narrator testing. Added docs/PHASE_3_ACCEPTANCE.md with feature/security/persistence/resource traceability and native/hosted closure gates. Added an isolated native learning seed to manual review mode only (explicit 3102 guard, passed synthetic database), covering an Academy record, saved card queue, retained rating, saved written quiz draft and populated analytics. The fixture regression checks recovery/hidden-guide/denominators and SQLite foreign-key/quick integrity. No application schema, dependency, live provider, paid service, external fetch, executable lab, public hosting, authentication or multi-user behavior changed.
+
+Current automated evidence: all 350 unit/component assertions across 62 files passed (50.04 seconds), all 134 browser/HTTP checks passed (6.3 minutes), production build, typecheck and strict lint passed. The initial simultaneous build/unit run hit the pre-existing ESLint setup timeout (346 passed/3 skipped); focused lint probes and then the complete unit rerun passed without changing rules/timeouts. A new fixture assertion initially used the wrong nested quiz DTO path; corrected test passes, including the later synthetic-timestamp/integrity refinement. No failed check is waived. Audit returned zero vulnerabilities. Official npm metadata December 3 still has the same three plugin versions excluding ESLint 10; existing approved D01 remains applicable. Final rebuild, strict lint and standalone typecheck passed; the pre-existing next-env development imports were restored and remain outside this commit. All 121 relative documentation links resolve, formatting/whitespace checks pass, and final redacted scan passed 56 available commits/303 non-ignored workspace files. GS-308 is ready to commit/push; exact hosted CI remains the only closure gate.
+
+Verified private backup `data/backups/phase3-acceptance-2026-12-03`; database migration reports up to date. No personal restore was performed. The port-3000 process was not stopped. The owned manual server runs in a temporary synthetic workspace at 127.0.0.1:3102. GS-307 exact commit 75e717a799dfe1b1720f23e589cb9f9729fb25b4 passed hosted CI 46951872527; later GS-308 CI must be checked separately.
+
+Native evidence: dedicated local URL verified; user confirmed Narrator speaking and contrast None. Agent observed Academy labels/disclosures and focus outlines; unreliable native text entry led to explicitly user-operated/reported speech checks. User reported “It worked” for journal save, card reveal/rating/progress speech. User then reported “It's working” for the three source-draft/quiz/analytics speech samples; N31 is passed on that user-reported basis. User confirmed populated CyberRecall/Analytics at actual 200%/400% zoom passed, restored 100% and Narrator OFF. User finally confirmed “Done” for Night sky/Desert populated-view/focus/disabled/disclosure checks and restoring None, 100% and Narrator off. N31/N32 are passed on the explicitly user-reported representative basis. See docs/NATIVE_ACCESSIBILITY_PHASE_3_2026-12-03.md. Phase 3 remains in progress; Phase 2 live-AI gates remain deferred/open.
+
+### Previous GS-307 implementation record
 
 ## GS-307 daily learning and measured analytics — current update
 

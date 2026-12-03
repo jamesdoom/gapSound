@@ -19,7 +19,7 @@ December 2 continuation: Update 1's [decision record](docs/LIVE_AI_DECISION.md) 
 
 ## Phase 3 — local learning platform
 
-The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) on December 2. The user authorized GS-301 through GS-307 as separate implementation updates under the standing no-cost constraint. GS-301–GS-307 are implemented and verified; GS-308 remains planned. Phase 2's deferred live-AI gates remain tracked separately.
+The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) on December 2. The user authorized GS-301 through GS-308 as separate implementation updates under the standing no-cost constraint. GS-301–GS-307 are implemented and verified; GS-308 acceptance is in progress. See docs/PHASE_3_ACCEPTANCE.md. Phase 2's deferred live-AI gates remain tracked separately.
 
 | ID     | Planned update                                             | Status                                                                                                                               |
 | ------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -30,7 +30,7 @@ The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) 
 | GS-305 | Deterministic source-to-question drafts                    | Completed: explicit local templates, reviewed saves, immutable origins and export v2; see docs/QUESTION_DRAFTS.md                    |
 | GS-306 | Scenario quizzes, feedback and attempt history             | Completed: frozen authored keys, written self-assessment, saved drafts and immutable attempts; see docs/SCENARIO_QUIZZES.md          |
 | GS-307 | Daily learning integration and measured analytics          | Completed: read-only learning queues, measured analytics and count-only briefing v4; see docs/DAILY_LEARNING.md                      |
-| GS-308 | Learning-platform acceptance                               | Planned; no completion implied                                                                                                       |
+| GS-308 | Learning-platform acceptance                               | In progress: automated release checks pass; local/native checks pass; final revision CI remains open; see docs/PHASE_3_ACCEPTANCE.md |
 
 ## Phase 2 implementation record
 
