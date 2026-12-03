@@ -1,5 +1,7 @@
 # Security policy and threat model
 
+GS-401 SOC input accepts only known packaged versions and frozen choice IDs under existing local-origin/body guards. Original synthetic evidence and addresses are inert escaped text. Reviewed migration 0024 adds bounded snapshots/results and exact action receipts; atomic revision-fenced writes preserve state on conflict/failure. Retained cases and answers are private unencrypted backup material. No real logs, external traffic, execution, model call or paid service is introduced.
+
 GS-308 acceptance records the unchanged local trust boundary and completed representative native/implementation-hosted evidence in docs/PHASE_3_ACCEPTANCE.md. The manual learning fixture is explicitly gated to disposable review mode on port 3102 and uses a passed database for synthetic writes. No personal restore, migration, paid service or model call is introduced.
 
 GS-307 adds only a same-origin/no-store metadata GET with strict date/page validation, parameterized transactional aggregates, twenty-row pages and a 64 KiB response guard. No read grades or writes. Analytics separates authored-key results, self-assessment and recorded time. Briefing v4 adds numeric learning counts without card/quiz answers, prompts or notebook text; publisher exclusion and existing snapshot history are preserved. No network/model call or dependency is added.

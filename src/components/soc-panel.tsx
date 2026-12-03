@@ -1,0 +1,402 @@
+"use client";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
+import type { readSoc } from "@/services/soc";
+type Data = Awaited<ReturnType<typeof readSoc>>;
+type View = NonNullable<Data["view"]>;
+export const SocPanel = memo(function SocPanel() {
+  const [data, setData] = useState<Data>(),
+    [page, setPage] = useState(1),
+    [pending, setPending] = useState(false),
+    [error, setError] = useState(""),
+    [message, setMessage] = useState("");
+  const generation = useRef(0),
+    selected = useRef(""),
+    alive = useRef(true),
+    startRequest = useRef<{
+      scenario: string;
+      version: number;
+      id: string;
+    } | null>(null);
+  const load = useCallback(
+    async (id = selected.current) => {
+      const token = ++generation.current;
+      setPending(true);
+      try {
+        const response = await fetch(
+          "/api/soc?" +
+            new URLSearchParams({ ...(id ? { id } : {}), page: String(page) }),
+        );
+        const value = await response.json();
+        if (!response.ok) throw Error(value.error);
+        if (alive.current && token === generation.current) {
+          selected.current = value.view?.id ?? id;
+          setData(value);
+          setError("");
+          return value as Data;
+        }
+        return null;
+      } catch (e) {
+        if (alive.current && token === generation.current)
+          setError(e instanceof Error ? e.message : "SOC cases unavailable");
+        throw e;
+      } finally {
+        if (alive.current && token === generation.current) setPending(false);
+      }
+    },
+    [page],
+  );
+  const invalidate = useCallback(() => {
+    alive.current = false;
+    generation.current++;
+  }, []);
+  useEffect(() => {
+    alive.current = true;
+    const timer = setTimeout(() => void load().catch(() => {}), 0);
+    return () => {
+      clearTimeout(timer);
+      invalidate();
+    };
+  }, [load, invalidate]);
+  async function perform(payload: unknown, feedback: string) {
+    setPending(true);
+    setError("");
+    setMessage("");
+    try {
+      const r = await fetch("/api/soc", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const value = await r.json();
+      if (!r.ok) throw Error(value.error);
+      if (!alive.current) return null;
+      const updated = await load(value.id);
+      if (alive.current && updated) setMessage(feedback);
+      return updated?.view ?? null;
+    } catch (e) {
+      if (alive.current)
+        setError(
+          e instanceof Error
+            ? e.message
+            : "SOC update failed. Saved cases are preserved.",
+        );
+      return null;
+    } finally {
+      if (alive.current) setPending(false);
+    }
+  }
+  async function start(s: Data["catalog"][number]) {
+    if (
+      !startRequest.current ||
+      startRequest.current.scenario !== s.id ||
+      startRequest.current.version !== s.version
+    )
+      startRequest.current = {
+        scenario: s.id,
+        version: s.version,
+        id: crypto.randomUUID(),
+      };
+    const result = await perform(
+      {
+        action: "start",
+        id: startRequest.current.id,
+        scenarioId: s.id,
+        scenarioVersion: s.version,
+      },
+      "SOC case started. Its authored scenario version is frozen.",
+    );
+    if (result) startRequest.current = null;
+  }
+  return (
+    <section className="panel cve-panel" aria-labelledby="soc-title">
+      <div className="panel-heading">
+        <h2 id="soc-title">SOC Simulator</h2>
+        <button disabled={pending} onClick={() => void load().catch(() => {})}>
+          Reload SOC cases
+        </button>
+      </div>
+      <p>
+        Local synthetic investigations with fixed authored evidence and
+        reproducible answer keys. No live logs, scanning, attacks, AI calls or
+        executable code. Searchable log tooling and richer case reports are
+        planned for later Phase 4 updates.
+      </p>
+      <p className="small muted">
+        Only explicit saved answers survive navigation/restart. One active case
+        is retained globally. Submitted results are final; start another attempt
+        to answer again. Cases and saved answers remain in private unencrypted
+        database backups, with no automatic deletion. No training time is
+        inferred.
+      </p>
+      {error && <p role="alert">{error}</p>}
+      {message && <p role="status">{message}</p>}
+      {!data && !error && <p role="status">Loading SOC scenarios…</p>}
+      {data && (
+        <>
+          <h3>Scenario catalog</h3>
+          <ul>
+            {data.catalog.map((s) => (
+              <li key={s.id}>
+                <h4>{s.title}</h4>
+                <p>
+                  {s.difficulty} · Version {s.version} · {s.evidenceCount}{" "}
+                  evidence records · {s.questions} questions
+                </p>
+                <p>{s.description}</p>
+                <ul>
+                  {s.objectives.map((o) => (
+                    <li key={o}>{o}</li>
+                  ))}
+                </ul>
+                <button
+                  disabled={pending || !!data.activeId}
+                  onClick={() => void start(s)}
+                >
+                  Start scenario: {s.title}
+                </button>
+              </li>
+            ))}
+          </ul>
+          {data.activeId && data.view?.id !== data.activeId && (
+            <button
+              disabled={pending}
+              onClick={() => void load(data.activeId!).catch(() => {})}
+            >
+              Resume active SOC case
+            </button>
+          )}
+          {data.view && (
+            <SocCase
+              key={data.view.id}
+              view={data.view}
+              pending={pending}
+              perform={perform}
+            />
+          )}
+          <details>
+            <summary>SOC case history ({data.pagination.total})</summary>
+            <p>
+              Newest starts first, ordered by database sequence rather than
+              workstation clock. Completed and ended cases are retained.
+            </p>
+            <ul>
+              {data.history.map((c) => (
+                <li key={c.id}>
+                  <button
+                    disabled={pending}
+                    onClick={() => void load(c.id).catch(() => {})}
+                  >
+                    Inspect SOC case {c.id}
+                  </button>
+                  <p>
+                    {c.title} · v{c.scenarioVersion} · {c.status} · Started{" "}
+                    {new Date(c.createdAt).toLocaleString()}
+                    {c.correct !== null
+                      ? ` · ${c.correct} of ${c.total} authored-key answers correct`
+                      : ""}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <div className="pagination">
+              <button
+                disabled={pending || data.pagination.page <= 1}
+                onClick={() => setPage(data.pagination.page - 1)}
+              >
+                Previous SOC cases
+              </button>
+              <span>
+                Case page {data.pagination.page} of {data.pagination.totalPages}
+              </span>
+              <button
+                disabled={
+                  pending || data.pagination.page >= data.pagination.totalPages
+                }
+                onClick={() => setPage(data.pagination.page + 1)}
+              >
+                Next SOC cases
+              </button>
+            </div>
+          </details>
+        </>
+      )}
+    </section>
+  );
+});
+function SocCase({
+  view,
+  pending,
+  perform,
+}: {
+  view: View;
+  pending: boolean;
+  perform: (payload: unknown, feedback: string) => Promise<View | null>;
+}) {
+  const [answers, setAnswers] = useState<Record<string, string>>(() => ({
+      ...view.answers,
+    })),
+    [revision, setRevision] = useState(view.revision);
+  const receipt = useRef<{ key: string; id: string } | null>(null),
+    heading = useRef<HTMLHeadingElement>(null);
+  const active = view.status === "active";
+  async function send(action: "save" | "submit" | "abandon") {
+    const body = {
+      action,
+      caseId: view.id,
+      revision,
+      ...(action === "abandon" ? {} : { answers }),
+    };
+    const key = JSON.stringify(body);
+    if (!receipt.current || receipt.current.key !== key)
+      receipt.current = { key, id: crypto.randomUUID() };
+    const next = await perform(
+      { ...body, id: receipt.current.id },
+      action === "save"
+        ? "SOC answers saved. The case can resume after restart."
+        : action === "submit"
+          ? "SOC case submitted. Authored feedback is available."
+          : "SOC case ended without grading. Previously saved answers are retained.",
+    );
+    if (next) {
+      receipt.current = null;
+      setAnswers({ ...next.answers });
+      setRevision(next.revision);
+      if (action === "submit") heading.current?.focus();
+    }
+  }
+  return (
+    <section aria-labelledby="soc-case-title">
+      <h3 id="soc-case-title" ref={heading} tabIndex={-1}>
+        {view.scenario.title} · {view.status}
+      </h3>
+      <p>
+        Frozen version {view.scenarioVersion} · Policy {view.scenario.policy} ·
+        Saved revision {view.revision}
+      </p>
+      <p>{view.scenario.scope}</p>
+      <h4>Exercise evidence</h4>
+      <p className="small muted">
+        UTC timestamps are preserved below; local equivalents are shown for
+        display. The documentation IP addresses and .example names are inert
+        text.
+      </p>
+      <ul>
+        {view.scenario.evidence.map((e) => (
+          <li key={e.id}>
+            <strong>
+              {e.id.toUpperCase()} · {e.source}
+            </strong>
+            <p>
+              <code>{e.at}</code> · Local:{" "}
+              <time dateTime={e.at}>{new Date(e.at).toLocaleString()}</time>
+            </p>
+            <p>{e.text}</p>
+          </li>
+        ))}
+      </ul>
+      <h4>Investigation questions</h4>
+      <p>
+        Choose one answer per question. Save partial answers explicitly. Final
+        submission requires all answers and reveals the authored key; this score
+        does not evaluate written reasoning or demonstrate mastery.
+      </p>
+      {active && revision !== view.revision && (
+        <p role="alert">
+          Newer saved progress is loaded. Your local selections and their
+          original revision are preserved until you explicitly adopt saved
+          answers.
+        </p>
+      )}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void send("save");
+        }}
+      >
+        {view.scenario.questions.map((q) => (
+          <fieldset key={q.id} disabled={pending || !active}>
+            <legend>{q.prompt}</legend>
+            {q.choices.map((c) => (
+              <label key={c.id} className="checkbox">
+                <input
+                  type="radio"
+                  name={view.id + "-" + q.id}
+                  checked={(active ? answers : view.answers)[q.id] === c.id}
+                  onChange={() => setAnswers((a) => ({ ...a, [q.id]: c.id }))}
+                />
+                {c.text}
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        {active && (
+          <div className="stack">
+            <button disabled={pending} type="submit">
+              Save SOC answers
+            </button>
+            <button
+              type="button"
+              disabled={
+                pending || view.scenario.questions.some((q) => !answers[q.id])
+              }
+              onClick={() => void send("submit")}
+            >
+              Submit final SOC answers and reveal feedback
+            </button>
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => {
+                setAnswers({ ...view.answers });
+                setRevision(view.revision);
+                receipt.current = null;
+              }}
+            >
+              Discard local selections and use loaded saved SOC progress
+            </button>
+            <p>
+              Ending retains only previously saved answers. Save first if you
+              want these local selections retained.
+            </p>
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => void send("abandon")}
+            >
+              End SOC case without grading
+            </button>
+          </div>
+        )}
+      </form>
+      {view.result && (
+        <section aria-label="Authored SOC feedback">
+          <h4>Authored feedback</h4>
+          <p>
+            {view.result.correct} of {view.result.total} authored-key answers
+            correct. This is one synthetic scenario, not a proficiency score.
+          </p>
+          <p>{view.result.summary}</p>
+          <ul>
+            {view.result.items.map((item) => (
+              <li key={item.questionId}>
+                <strong>
+                  {
+                    view.scenario.questions.find(
+                      (q) => q.id === item.questionId,
+                    )?.prompt
+                  }{" "}
+                  · {item.correct ? "Correct" : "Incorrect"}
+                </strong>
+                <p style={{ whiteSpace: "pre-line" }}>{item.explanation}</p>
+                <p>
+                  Supporting evidence:{" "}
+                  {item.evidenceIds.map((id) => id.toUpperCase()).join(", ")}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </section>
+  );
+}

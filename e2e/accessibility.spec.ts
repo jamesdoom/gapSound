@@ -10,6 +10,7 @@ const screens = [
   "Web Security Academy",
   "CyberRecall",
   "Research Notebook",
+  "SOC Simulator",
   "Analytics",
   "Settings",
 ];

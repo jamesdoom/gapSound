@@ -14,6 +14,7 @@ import { NotebookPanel } from "./notebook-panel";
 import { BriefingPanel } from "./briefing-panel";
 import { AcademyPanel } from "./academy-panel";
 import { LearningPanel } from "./learning-panel";
+import { SocPanel } from "./soc-panel";
 import { RecallPanel } from "./recall-panel";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -49,10 +50,11 @@ const nav = [
   { title: "Web Security Academy", icon: Target },
   { title: "CyberRecall", icon: Target },
   { title: "Research Notebook", icon: FileText },
+  { title: "SOC Simulator", icon: Shield },
   { title: "Analytics", icon: Target },
   { title: "Settings", icon: Settings },
 ];
-const planned = ["SOC Simulator", "VulnLab", "PhishGuard", "LLM Sentinel"];
+const planned = ["VulnLab", "PhishGuard", "LLM Sentinel"];
 function localDay(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
@@ -970,6 +972,7 @@ export function Dashboard() {
           {page === "Analytics" && (
             <LearningPanel day={trainingDay} analytics onRecall={openRecall} />
           )}
+          {page === "SOC Simulator" && <SocPanel />}
           {page === "CyberRecall" && <RecallPanel />}
           {page === "MITRE ATT&CK®" && <AttackPanel />}
           {page === "ThreatLens" && <ThreatLensPanel />}

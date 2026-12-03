@@ -1,5 +1,12 @@
 # Changelog
 
+## GS-401 SOC Simulator foundation — 2026-12-03
+
+- Activated SOC Simulator with one original beginner investigation, fixed synthetic evidence and reproducible authored keys.
+- Added frozen case versions, explicit partial saves, stale-tab protection, immutable final feedback and retained case history.
+- Added reviewed migration 0024, private backup and restart/restored-case continuation coverage.
+- No live systems, executable content, paid services or AI calls; later Phase 4 slices remain planned.
+
 ## GS-308 learning-platform acceptance — 2026-12-03
 
 - Added a requirement/evidence matrix and explicit native/hosted closure gates.

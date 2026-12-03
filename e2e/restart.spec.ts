@@ -725,6 +725,31 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       ).id,
       done: true,
     });
+    const socId = crypto.randomUUID();
+    async function socPost(data: unknown) {
+      const r = await context.request.post("/api/soc", {
+        headers: { Origin: baseURL },
+        data,
+      });
+      expect(r.ok()).toBe(true);
+      return r.json();
+    }
+    await socPost({
+      action: "start",
+      id: socId,
+      scenarioId: "suspicious-sign-in",
+      scenarioVersion: 1,
+    });
+    await socPost({
+      action: "save",
+      id: crypto.randomUUID(),
+      caseId: socId,
+      revision: 1,
+      answers: { conclusion: "investigate" },
+    });
+    const socBefore = await (
+      await context.request.get("/api/soc?id=" + socId)
+    ).json();
     const learningBefore = await (
       await context.request.get("/api/learning?day=" + day)
     ).json();
@@ -767,6 +792,20 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       .toBe(true);
     const secondPid = await start();
     expect(secondPid).not.toBe(firstPid);
+    expect(
+      await (await context.request.get("/api/soc?id=" + socId)).json(),
+    ).toEqual(socBefore);
+    await socPost({
+      action: "save",
+      id: crypto.randomUUID(),
+      caseId: socId,
+      revision: 2,
+      answers: { conclusion: "investigate", evidence: "e4-e5" },
+    });
+    const socAfterRestart = await (
+      await context.request.get("/api/soc?id=" + socId)
+    ).json();
+
     const learningAfterRestart = await (
       await context.request.get("/api/learning?day=" + day)
     ).json();
@@ -1002,6 +1041,29 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     await restoreDatabase(bundle, restored);
     env.GAPSOUND_DATA_DIR = restored;
     await start();
+    expect(
+      await (await context.request.get("/api/soc?id=" + socId)).json(),
+    ).toEqual(socAfterRestart);
+    await socPost({
+      action: "submit",
+      id: crypto.randomUUID(),
+      caseId: socId,
+      revision: 3,
+      answers: {
+        conclusion: "investigate",
+        evidence: "e4-e5",
+        benign: "runbook",
+        limits: "unknown",
+      },
+    });
+    const socFinished = await (
+      await context.request.get("/api/soc?id=" + socId)
+    ).json();
+    expect(socFinished.view.result.correct).toBe(4);
+    expect(socFinished.view.status).toBe("completed");
+    expect(socFinished.view.scenario.evidence).toEqual(
+      socBefore.view.scenario.evidence,
+    );
     const learningRestored = await (
       await context.request.get("/api/learning?day=" + day)
     ).json();
