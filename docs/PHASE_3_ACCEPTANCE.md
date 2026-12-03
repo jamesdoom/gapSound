@@ -1,6 +1,6 @@
 # Phase 3 learning-platform acceptance — December 3, 2026
 
-**GS-308 local and representative native acceptance passed. Final commit-specific hosted CI remains open.** The accepted scope is the local, no-cost Academy/CyberRecall roadmap, not every future module in the master specification. Phase 2 live-AI requirements remain deferred/open, not waived.
+**GS-308 is complete for the approved local, no-cost learning roadmap. Local checks, representative native acceptance and exact implementation-commit hosted CI passed December 3.** The accepted scope is the local, no-cost Academy/CyberRecall roadmap, not every future module in the master specification. Phase 2 live-AI requirements remain deferred/open, not waived.
 
 ## Traceability to the approved learning roadmap
 
@@ -32,9 +32,9 @@
 ## Executed release checks
 
 - All 350 unit/component assertions across 62 files passed in 50.04 seconds. The initial concurrent build/unit run hit the existing 20-second ESLint-config setup timeout: 346 assertions passed and three were skipped. Its focused lint integration rerun passed; the complete rerun then passed all 350 without relaxing rules/timeouts. A new native-fixture test initially used the wrong nested DTO path; corrected assertions verify the unrevealed question guide and saved draft. No failure was waived.
-- The production build, typecheck and strict lint passed. Final fixture/documentation checks and standalone typecheck after restoring the pre-existing development imports are recorded in HANDOFF.md.
+- The production build, typecheck and strict lint passed. Final fixture integrity/timestamp regression, rebuild, strict lint and standalone typecheck passed after restoring the pre-existing development imports; see HANDOFF.md.
 - All 134 browser/HTTP checks passed in 6.3 minutes, including real restart/restore and learning metadata equality.
-- Audit returned zero vulnerabilities. Final redacted history/workspace scan and documentation/whitespace checks are recorded in HANDOFF.md.
+- Audit returned zero vulnerabilities. Redacted history/workspace scans, all 121 relative documentation links and formatting/whitespace checks passed; final scan counts are in HANDOFF.md.
 - Official npm metadata rechecked December 3: React 7.37.5, import 2.32.0 and jsx-a11y 6.10.2 remain latest and declare older ESLint peer ranges. The user's existing D01 acceptance applies to this unchanged tested local-MVP limitation. No override, relaxed rule or forced dependency upgrade was added.
 - GS-307 exact commit `75e717a799dfe1b1720f23e589cb9f9729fb25b4` passed [hosted run 46951872527](https://github.com/jamesdoom/gapSound/actions/runs/46951872527). This does not count as hosted verification of the later GS-308 commit.
 
@@ -42,11 +42,11 @@
 
 See [the native observation record](NATIVE_ACCESSIBILITY_PHASE_3_2026-12-03.md). The user approved temporary Narrator testing and confirmed it speaking with Contrast themes set to None. The dedicated local URL was verified through Windows accessibility. Native typing did not reliably reflect entered text, so subsequent speech samples are explicitly user-operated and user-reported. Automated accessibility trees/snapshots do not establish what was spoken.
 
-| Gate                                     | Current status | Closure condition                                                                                                                                                     |
-| ---------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| N31 Representative learning speech       | In progress    | Clear Academy journal/review, source-draft, quiz feedback/self-assessment and analytics labels/denominators; record the actual user observations and any fixes.       |
-| N32 Native zoom/contrast and restoration | Open           | Representative populated learning views at 200%/400%, dark/light Windows contrast, visible focused/disabled/disclosure controls; restore 100%, None and Narrator off. |
-| C31 Final release revision               | Open           | Record final local checks, commit/push and exact hosted CI result. Hosted results for preceding commits are not substituted.                                          |
+| Gate                                     | Current status                     | Closure condition                                                                                                                                                                                                                                                                                |
+| ---------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| N31 Representative learning speech       | Passed, user-operated/reported     | Clear Academy journal/review, source-draft, quiz feedback/self-assessment and analytics labels/denominators; record the actual user observations and any fixes.                                                                                                                                  |
+| N32 Native zoom/contrast and restoration | Passed; original settings restored | Representative populated learning views at 200%/400%, dark/light Windows contrast, visible focused/disabled/disclosure controls; restore 100%, None and Narrator off.                                                                                                                            |
+| C31 Final release revision               | Passed                             | Implementation commit `61c6b02dd41222689d4f5a7500b3de75655cbe2e` passed [hosted CI 47137076359](https://github.com/jamesdoom/gapSound/actions/runs/47137076359), including unit tests, production build, full browser suite and audit. The subsequent closure update changes documentation only. |
 
 ## Honest scope limits retained after this review
 

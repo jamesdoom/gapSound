@@ -17,13 +17,13 @@ The user answered **“Yes”** to the populated CyberRecall/Analytics 200%/400%
 
 ## Representative samples
 
-| Sample                                                                                    | Status                |
-| ----------------------------------------------------------------------------------------- | --------------------- |
-| Source-to-question Topic preview, editor labels and unknown-answer guidance               | Passed, user-reported |
-| Saved written quiz submission, guide, explicit self-assessment and next-question feedback | Passed, user-reported |
-| Analytics labels and separate count/denominator meanings                                  | Passed, user-reported |
-| Native 200% and 400% zoom on populated learning views                                     | Pending               |
-| Windows Night sky and Desert themes with focus, disabled controls and disclosures         | Pending               |
-| Restore original 100%, None and Narrator off                                              | Pending               |
+| Sample                                                                                    | Status                     |
+| ----------------------------------------------------------------------------------------- | -------------------------- |
+| Source-to-question Topic preview, editor labels and unknown-answer guidance               | Passed, user-reported      |
+| Saved written quiz submission, guide, explicit self-assessment and next-question feedback | Passed, user-reported      |
+| Analytics labels and separate count/denominator meanings                                  | Passed, user-reported      |
+| Native 200% and 400% zoom on populated learning views                                     | Passed, user-reported      |
+| Windows Night sky and Desert themes with focus, disabled controls and disclosures         | Passed, user-reported      |
+| Restore original 100%, None and Narrator off                                              | Confirmed restored by user |
 
 Automated axe/keyboard/reflow/forced-color checks are recorded separately in PHASE_3_ACCEPTANCE.md. Windows contrast themes and native browser zoom are not inferred from CSS media emulation or viewport width.

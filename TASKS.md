@@ -19,18 +19,18 @@ December 2 continuation: Update 1's [decision record](docs/LIVE_AI_DECISION.md) 
 
 ## Phase 3 — local learning platform
 
-The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) on December 2. The user authorized GS-301 through GS-308 as separate implementation updates under the standing no-cost constraint. GS-301–GS-307 are implemented and verified; GS-308 acceptance is in progress. See docs/PHASE_3_ACCEPTANCE.md. Phase 2's deferred live-AI gates remain tracked separately.
+The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) on December 2. The user authorized GS-301 through GS-308 as separate implementation updates under the standing no-cost constraint. GS-301–GS-307 are implemented and verified; GS-308 acceptance is complete for the approved local roadmap. See docs/PHASE_3_ACCEPTANCE.md. Phase 2's deferred live-AI gates remain tracked separately.
 
-| ID     | Planned update                                             | Status                                                                                                                               |
-| ------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| GS-301 | Academy topic and lab tracker                              | Completed: local manual tracker/history; migration/backup, 296 tests and 114 browser cases verified; see docs/ACADEMY.md             |
-| GS-302 | Academy attempts, notes and study connections              | Completed: bounded attempts, versioned journals, explicit notebook/session/review links; migration 0019 and restart/restore verified |
-| GS-303 | CyberRecall decks and flashcard authoring                  | Completed: local authoring/history/archive and frozen paginated exports; see docs/CYBERRECALL.md                                     |
-| GS-304 | Adaptive spaced repetition and recoverable review sessions | Completed: pinned policy, saved queues, auditable corrections and UTC/resource fences; see docs/RECALL_REVIEW.md                     |
-| GS-305 | Deterministic source-to-question drafts                    | Completed: explicit local templates, reviewed saves, immutable origins and export v2; see docs/QUESTION_DRAFTS.md                    |
-| GS-306 | Scenario quizzes, feedback and attempt history             | Completed: frozen authored keys, written self-assessment, saved drafts and immutable attempts; see docs/SCENARIO_QUIZZES.md          |
-| GS-307 | Daily learning integration and measured analytics          | Completed: read-only learning queues, measured analytics and count-only briefing v4; see docs/DAILY_LEARNING.md                      |
-| GS-308 | Learning-platform acceptance                               | In progress: automated release checks pass; local/native checks pass; final revision CI remains open; see docs/PHASE_3_ACCEPTANCE.md |
+| ID     | Planned update                                             | Status                                                                                                                                                        |
+| ------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GS-301 | Academy topic and lab tracker                              | Completed: local manual tracker/history; migration/backup, 296 tests and 114 browser cases verified; see docs/ACADEMY.md                                      |
+| GS-302 | Academy attempts, notes and study connections              | Completed: bounded attempts, versioned journals, explicit notebook/session/review links; migration 0019 and restart/restore verified                          |
+| GS-303 | CyberRecall decks and flashcard authoring                  | Completed: local authoring/history/archive and frozen paginated exports; see docs/CYBERRECALL.md                                                              |
+| GS-304 | Adaptive spaced repetition and recoverable review sessions | Completed: pinned policy, saved queues, auditable corrections and UTC/resource fences; see docs/RECALL_REVIEW.md                                              |
+| GS-305 | Deterministic source-to-question drafts                    | Completed: explicit local templates, reviewed saves, immutable origins and export v2; see docs/QUESTION_DRAFTS.md                                             |
+| GS-306 | Scenario quizzes, feedback and attempt history             | Completed: frozen authored keys, written self-assessment, saved drafts and immutable attempts; see docs/SCENARIO_QUIZZES.md                                   |
+| GS-307 | Daily learning integration and measured analytics          | Completed: read-only learning queues, measured analytics and count-only briefing v4; see docs/DAILY_LEARNING.md                                               |
+| GS-308 | Learning-platform acceptance                               | Completed: 350 tests, 134 browser checks, restart/restore, user-reported native acceptance and exact implementation CI passed; see docs/PHASE_3_ACCEPTANCE.md |
 
 ## Phase 2 implementation record
 

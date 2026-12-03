@@ -1,6 +1,6 @@
 # Security policy and threat model
 
-GS-308 acceptance records the unchanged local trust boundary and remaining native/hosted gates in docs/PHASE_3_ACCEPTANCE.md. The manual learning fixture is explicitly gated to disposable review mode on port 3102 and uses a passed database for synthetic writes. No personal restore, migration, paid service or model call is introduced.
+GS-308 acceptance records the unchanged local trust boundary and completed representative native/implementation-hosted evidence in docs/PHASE_3_ACCEPTANCE.md. The manual learning fixture is explicitly gated to disposable review mode on port 3102 and uses a passed database for synthetic writes. No personal restore, migration, paid service or model call is introduced.
 
 GS-307 adds only a same-origin/no-store metadata GET with strict date/page validation, parameterized transactional aggregates, twenty-row pages and a 64 KiB response guard. No read grades or writes. Analytics separates authored-key results, self-assessment and recorded time. Briefing v4 adds numeric learning counts without card/quiz answers, prompts or notebook text; publisher exclusion and existing snapshot history are preserved. No network/model call or dependency is added.
 
