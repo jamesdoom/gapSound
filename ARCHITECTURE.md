@@ -1,5 +1,7 @@
 # Architecture
 
+GS-405 activates PhishGuard with shared strict input/output/policy contracts, a bounded deterministic analyzer and same-origin no-store POST `/api/phishguard`. The service has no database, filesystem, DNS, fetch or provider dependency. A memoized temporary editor requires sanitization review, invalidates results on content changes and aborts/fences stale responses. Output is escaped text with defanged, non-clickable URLs; no DOM/MIME execution or persistence occurs. See [behavior and limits](docs/PHISHGUARD.md).
+
 GS-404 adds two original curated scenarios and optional frozen three-tier hint contracts while keeping previous scenario bytes unchanged. Migration 0027 stores unique per-case/tier reveals with exact request receipts; same-origin `/api/soc/hints` advances only active-case hint state, separately from answer/journal revisions. Case projection omits unrevealed hint text and exposes all frozen choice explanations only after completion. Catalog counts use exact scenario versions and do not grade or infer mastery. See [progression](docs/SOC_PROGRESSION.md).
 
 GS-403 adds strict analyst journal/report contracts, transactional server-side `/api/soc/workspace`, and migration 0026 for current journals, immutable versions, reports and exact action receipts. Case/source tokens fence stale writes; selected namespaced source summaries freeze independently of authored grading. A memoized panel retains local drafts across evidence/history reads and exports explicitly reviewed immutable JSON. See [investigations](docs/SOC_INVESTIGATIONS.md).

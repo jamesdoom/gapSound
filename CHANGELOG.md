@@ -1,5 +1,13 @@
 # Changelog
 
+## GS-405 PhishGuard local analysis — 2026-12-04
+
+- Activated temporary sanitized email/header review with explicit local submission and no persistence.
+- Added versioned deterministic review indicators, bounded evidence excerpts and clear unknowns without a probability or safe verdict.
+- Added defanged non-clickable URL candidates, exact-host comparisons and quoted unverified authentication claims.
+- Added stale-response cancellation/fences, renewed sanitization review, explicit clearing and an original inert sample.
+- No database migration, dependency, paid service, AI call, external destination request or native setting change.
+
 ## GS-404 scenario progression and feedback — 2026-12-03
 
 - Added original intermediate session/export and advanced clock/containment cases with reproducible evidence keys.

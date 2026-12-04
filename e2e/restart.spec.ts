@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdtempSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { backupDatabase, restoreDatabase } from "../src/db/backup";
@@ -92,6 +93,24 @@ test("full Next.js restart preserves the complete personal workspace", async ({
   const page = await context.newPage();
   try {
     const firstPid = await start();
+    const transientMarker = "GS405_RESTART_PRIVATE_ONLY";
+    async function analyzeTransient() {
+      const response = await context.request.post("/api/phishguard", {
+        headers: { Origin: baseURL },
+        data: {
+          headers: "From: desk@harbor-lantern.example",
+          body:
+            transientMarker +
+            " Verify your password at https://review.example/",
+          sanitized: true,
+        },
+      });
+      expect(response.ok()).toBe(true);
+      return response.json();
+    }
+    const transientAnalysis = await analyzeTransient();
+    expect(JSON.stringify(transientAnalysis)).toContain(transientMarker);
+
     await page.goto("/");
     const post = async (data: unknown) => {
       const response = await context.request.post("/api/workspace", {
@@ -882,6 +901,8 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       })
       .toBe(true);
     const secondPid = await start();
+    expect(await analyzeTransient()).toEqual(transientAnalysis);
+    expect(log).not.toContain(transientMarker);
     expect(await workspaceRead()).toEqual(investigationBeforeRestart);
     expect(await (await context.request.get(socReportUrl)).json()).toEqual(
       socReportBefore,
@@ -1159,8 +1180,15 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     const restored = directory + "-restored";
     await backupDatabase(join(directory, "gapsound.db"), bundle);
     await restoreDatabase(bundle, restored);
+    expect(
+      (await readFile(join(restored, "gapsound.db"))).includes(
+        Buffer.from(transientMarker),
+      ),
+    ).toBe(false);
+    expect(log).not.toContain(transientMarker);
     env.GAPSOUND_DATA_DIR = restored;
     await start();
+    expect(await analyzeTransient()).toEqual(transientAnalysis);
     expect(
       await (await context.request.get("/api/soc?id=" + socId)).json(),
     ).toEqual(socAfterRestart);

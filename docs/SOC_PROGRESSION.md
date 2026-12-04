@@ -29,4 +29,4 @@ Ended cases remain ungraded and do not expose choice explanations or ground trut
 
 Local Host/Origin/Fetch Metadata guards, no-store responses, strict field/count/size validation and bounded request-body reads remain in force. Hints are escaped plain text with constructed same-page evidence anchors. No deletion or automatic expiry is added; private unencrypted backups retain hint-use history.
 
-GS-405 PhishGuard is next and remains planned. Native Phase 4 acceptance remains GS-408 with permission; Narrator, browser zoom and Windows contrast settings are unchanged. Phase 2 live-AI gates remain deferred/open.
+[GS-405 temporary local PhishGuard analysis](PHISHGUARD.md) is implemented. GS-406 retained history/reports are next and remain planned. Native Phase 4 acceptance remains GS-408 with permission; Narrator, browser zoom and Windows contrast settings are unchanged. Phase 2 live-AI gates remain deferred/open.
