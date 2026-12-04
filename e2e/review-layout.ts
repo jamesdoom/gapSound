@@ -4,6 +4,7 @@ export async function checkReviewSpacing(
   page: Page,
   panel: Locator,
   name: string,
+  requireFields = true,
 ) {
   for (const width of [1280, 320, 240]) {
     for (const scheme of ["normal", "dark", "light"] as const) {
@@ -15,7 +16,7 @@ export async function checkReviewSpacing(
       const layout = await panel.evaluate((root) => {
         const containers = [
           root,
-          ...root.querySelectorAll("form, section"),
+          ...root.querySelectorAll("form, section, article"),
         ].filter((el) => el.getBoundingClientRect().height > 0);
         const fields = [...root.querySelectorAll("label")]
           .filter(
@@ -50,13 +51,20 @@ export async function checkReviewSpacing(
             gap: parseFloat(getComputedStyle(el).rowGap),
           })),
           fields,
+          canvas: getComputedStyle(root).backgroundColor,
+          badges: [...root.querySelectorAll(".tag, .warning")].map(
+            (el) => getComputedStyle(el).backgroundColor,
+          ),
         };
       });
+      if (scheme !== "normal")
+        for (const background of layout.badges)
+          expect(background).toBe(layout.canvas);
       for (const container of layout.gaps) {
         expect(container.display).toBe("grid");
         expect(container.gap).toBeGreaterThanOrEqual(12);
       }
-      expect(layout.fields.length).toBeGreaterThan(0);
+      if (requireFields) expect(layout.fields.length).toBeGreaterThan(0);
       for (const field of layout.fields) {
         expect(field.gap).toBeGreaterThanOrEqual(4);
         expect(field.width).toBeGreaterThanOrEqual(field.labelWidth - 2);

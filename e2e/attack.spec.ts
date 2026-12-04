@@ -1,3 +1,4 @@
+import { checkReviewSpacing } from "./review-layout";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("notebook ATT&CK links retain user hypotheses and flag edited evidence", async ({
@@ -101,6 +102,7 @@ test("ATT&CK catalog is local, bounded and explicitly linked to CVE research wit
       exact: true,
     }),
   ).toBeVisible();
+  await checkReviewSpacing(page, catalog, "attack-catalog");
   await catalog
     .getByRole("textbox", { name: "Search ATT&CK references", exact: true })
     .fill("PowerShell");
@@ -123,6 +125,12 @@ test("ATT&CK catalog is local, bounded and explicitly linked to CVE research wit
     .getByRole("region", { name: "Vulnerability research", exact: true })
     .locator("article")
     .filter({ has: page.getByRole("link", { name: id, exact: true }) });
+  await expect(card).toBeVisible();
+  await checkReviewSpacing(
+    page,
+    page.getByRole("region", { name: "Vulnerability research", exact: true }),
+    "cve-research",
+  );
   await card.getByText("ATT&CK research links", { exact: true }).click();
   await expect(
     card.getByText("No saved ATT&CK links.", { exact: true }),

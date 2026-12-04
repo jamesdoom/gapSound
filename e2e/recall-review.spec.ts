@@ -1,3 +1,4 @@
+import { checkReviewSpacing } from "./review-layout";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("a saved review resumes after reload, requires reveal, schedules one rating, practices without double scheduling and audits corrections", async ({
@@ -60,6 +61,7 @@ test("a saved review resumes after reload, requires reveal, schedules one rating
   await expect(
     panel.getByText("What makes parameter binding useful?", { exact: true }),
   ).toBeVisible();
+  await checkReviewSpacing(page, panel, "card-review", false);
   await expect(panel.getByRole("button", { name: /^4 —/ })).toHaveCount(0);
   const before = await (await request.get("/api/recall-review")).json();
   expect(JSON.stringify(before)).not.toContain("Values remain data");

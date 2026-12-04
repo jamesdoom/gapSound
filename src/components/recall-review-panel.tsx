@@ -129,7 +129,10 @@ export const RecallReviewPanel = memo(function RecallReviewPanel({
       });
   };
   return (
-    <section className="panel cve-panel" aria-labelledby="recall-review-title">
+    <section
+      className="panel cve-panel spaced-review"
+      aria-labelledby="recall-review-title"
+    >
       <h3 id="recall-review-title" ref={heading} tabIndex={-1}>
         Spaced repetition review
       </h3>

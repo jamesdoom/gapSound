@@ -2,6 +2,8 @@
 
 ## GS-408 defensive-tools acceptance — in progress 2026-12-04
 
+- Applied consistent CVE/ATT&CK/learning-queue/card-review spacing and system-palette forced-color badge backgrounds; verified all reported views together.
+
 - Corrected PhishGuard inline textareas and ThreatLens/quiz action/history spacing; added three-view geometry regression checks.
 
 - Corrected SOC radio-row sizing/alignment and question grouping, with radio/text geometry and interaction regressions; cleaned two catalog separator glyphs found during review.

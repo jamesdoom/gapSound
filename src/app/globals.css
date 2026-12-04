@@ -1224,6 +1224,7 @@ summary {
   }
   .tag,
   .warning {
+    background: Canvas;
     border-color: CanvasText;
   }
 }
@@ -1440,5 +1441,20 @@ summary {
 .spaced-review > section[aria-labelledby="phishguard-history-title"] {
   border-block-start: 1px solid var(--border);
   padding-block-start: 24px;
+  margin-block-start: 8px;
+}
+
+.spaced-review article {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.spaced-review article > * {
+  margin-block: 0;
+}
+.spaced-review details[open] > :not(summary) {
+  margin-block-start: 12px;
+}
+.spaced-review li + li {
   margin-block-start: 8px;
 }

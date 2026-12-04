@@ -56,7 +56,7 @@ export const LearningPanel = memo(function LearningPanel({
   }, [load, invalidate]);
   return (
     <section
-      className="panel"
+      className="panel spaced-review"
       aria-label={
         analytics ? "Measured learning analytics" : "Daily learning queues"
       }

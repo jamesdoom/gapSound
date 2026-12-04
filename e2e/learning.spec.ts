@@ -1,3 +1,4 @@
+import { checkReviewSpacing } from "./review-layout";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("daily learning links to measured analytics, saves count-only briefing v4 and keeps hostile deck titles inert", async ({
@@ -48,6 +49,7 @@ test("daily learning links to measured analytics, saves count-only briefing v4 a
     exact: true,
   });
   await expect(queues.getByText(title, { exact: false })).toBeVisible();
+  await checkReviewSpacing(page, queues, "learning-queues", false);
   expect(await queues.locator("img").count()).toBe(0);
   await queues.getByRole("button", { name: "Open measured analytics" }).click();
   const analytics = page.getByRole("region", {

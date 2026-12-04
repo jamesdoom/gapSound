@@ -80,7 +80,10 @@ export const AttackPanel = memo(function AttackPanel() {
     }
   }
   return (
-    <section className="panel cve-panel" aria-labelledby="attack-catalog-title">
+    <section
+      className="panel cve-panel spaced-review"
+      aria-labelledby="attack-catalog-title"
+    >
       <h2 id="attack-catalog-title" ref={heading} tabIndex={-1}>
         MITRE ATT&CK® reference catalog
       </h2>
