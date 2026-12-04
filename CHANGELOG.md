@@ -1,5 +1,13 @@
 # Changelog
 
+## GS-407 defensive training and learning connections — 2026-12-04
+
+- Added explicit selection of five saved SOC/PhishGuard source types and manual notebook/concept/card authoring.
+- Added exact previews, metadata-only provenance, source/deck fences and atomic target/receipt persistence.
+- Added retained connection paging, changed-target indicators, visible note/card citations and bounded private provenance JSON.
+- Added reviewed migration 0029, verified backup and restored-app continuation coverage.
+- No automatic source payload/key copying, scores, card ratings, training minutes, AI calls, paid services or native settings changed.
+
 ## GS-406 PhishGuard history and private reports — 2026-12-04
 
 - Recorded the user-selected save-only-on-request retention policy for reviewed sanitized input, frozen results and reports, with JSON export and no automatic deletion.

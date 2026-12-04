@@ -12,6 +12,7 @@ const screens = [
   "Research Notebook",
   "SOC Simulator",
   "PhishGuard",
+  "Learning connections",
   "Analytics",
   "Settings",
 ];

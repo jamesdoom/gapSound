@@ -5,7 +5,11 @@ import { SocLogPanel } from "./soc-log-panel";
 import type { readSoc } from "@/services/soc";
 type Data = Awaited<ReturnType<typeof readSoc>>;
 type View = NonNullable<Data["view"]>;
-export const SocPanel = memo(function SocPanel() {
+export const SocPanel = memo(function SocPanel({
+  onLearning,
+}: {
+  onLearning?: () => void;
+}) {
   const [data, setData] = useState<Data>(),
     [page, setPage] = useState(1),
     [pending, setPending] = useState(false),
@@ -140,6 +144,11 @@ export const SocPanel = memo(function SocPanel() {
       {!data && !error && <p role="status">Loading SOC scenarios…</p>}
       {data && (
         <>
+          {onLearning && (
+            <button onClick={onLearning}>
+              Connect defensive work to learning
+            </button>
+          )}
           <h3>Scenario catalog</h3>
           <p>
             Suggested study order: beginner, intermediate, then advanced. All

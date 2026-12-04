@@ -162,6 +162,82 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     const retainedReportBefore = await (
       await context.request.get(retainedReportUrl)
     ).json();
+    async function studyPost(data: unknown) {
+      const r = await context.request.post("/api/defensive-learning", {
+        headers: { Origin: baseURL },
+        data,
+      });
+      expect(r.ok()).toBe(true);
+      return r.json();
+    }
+    const studySelection = { kind: "phishguard-analysis", id: retainedId };
+    const studyDeck = crypto.randomUUID();
+    const deckResponse = await context.request.post("/api/recall", {
+      headers: { Origin: baseURL },
+      data: {
+        action: "create",
+        id: studyDeck,
+        deckId: null,
+        deckRevision: null,
+        document: {
+          kind: "deck",
+          title: "Restart defensive study deck",
+          description: "",
+        },
+      },
+    });
+    expect(deckResponse.ok()).toBe(true);
+    const studyDrafts = [
+      {
+        kind: "notebook",
+        title: "Restart defensive study note",
+        body: "Manually authored study; source payload excluded",
+        tags: "defensive",
+      },
+      {
+        kind: "review",
+        title: "Restart defensive concept",
+        dueDay: "2099-01-01",
+      },
+      {
+        kind: "card",
+        deckId: studyDeck,
+        deckRevision: 1,
+        prompt: "Restart manually authored question",
+        answer: "Manually authored answer",
+        explanation: "Independent authored study",
+        tags: ["defensive-restart"],
+      },
+    ];
+    const studyIds: string[] = [];
+    for (const draft of studyDrafts) {
+      const p = await studyPost({
+        action: "preview",
+        selection: studySelection,
+        draft,
+      });
+      const id = crypto.randomUUID();
+      studyIds.push(id);
+      await studyPost({
+        action: "save",
+        id,
+        selection: studySelection,
+        draft,
+        previewHash: p.previewHash,
+        reviewed: true,
+      });
+    }
+    async function studyRead() {
+      return Promise.all(
+        studyIds.map(async (id) =>
+          (
+            await context.request.get("/api/defensive-learning?id=" + id)
+          ).json(),
+        ),
+      );
+    }
+    const studyBefore = await studyRead();
+    expect(JSON.stringify(studyBefore)).not.toContain(retainedMarker);
 
     expect(JSON.stringify(transientAnalysis)).toContain(transientMarker);
 
@@ -955,6 +1031,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       })
       .toBe(true);
     const secondPid = await start();
+    expect(await studyRead()).toEqual(studyBefore);
     expect(
       await (await context.request.get(retainedAnalysisUrl)).json(),
     ).toEqual(retainedAnalysisBefore);
@@ -1248,6 +1325,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(log).not.toContain(transientMarker);
     env.GAPSOUND_DATA_DIR = restored;
     await start();
+    expect(await studyRead()).toEqual(studyBefore);
     expect(
       (await readFile(join(restored, "gapsound.db"))).includes(
         Buffer.from(retainedMarker),
@@ -1507,6 +1585,25 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         })
       ).json(),
     ).toEqual(analysisBefore);
+    const continuedStudyDraft = {
+      kind: "review",
+      title: "Restored continued defensive concept",
+      dueDay: "2099-01-02",
+    };
+    const continuedStudy = await studyPost({
+      action: "preview",
+      selection: studySelection,
+      draft: continuedStudyDraft,
+    });
+    await studyPost({
+      action: "save",
+      id: crypto.randomUUID(),
+      selection: studySelection,
+      draft: continuedStudyDraft,
+      previewHash: continuedStudy.previewHash,
+      reviewed: true,
+    });
+    expect(await studyRead()).toEqual(studyBefore);
   } finally {
     await context.close();
     await stop();

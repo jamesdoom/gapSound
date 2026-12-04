@@ -654,3 +654,22 @@ export const phishguardReports = sqliteTable("phishguard_reports", {
   requestHash: text("request_hash").notNull(),
   createdAt: text("created_at").notNull(),
 });
+
+export const defensiveLearningConnections = sqliteTable(
+  "defensive_learning_connections",
+  {
+    seq: integer("seq").primaryKey({ autoIncrement: true }),
+    id: text("id").notNull().unique(),
+    sourceKind: text("source_kind").notNull(),
+    sourceId: text("source_id").notNull(),
+    targetKind: text("target_kind").notNull(),
+    title: text("title").notNull(),
+    noteId: text("note_id").references(() => notes.id),
+    reviewId: text("review_id").references(() => scheduledReviews.id),
+    cardId: text("card_id").references(() => recallRecords.id),
+    snapshot: text("snapshot").notNull(),
+    snapshotHash: text("snapshot_hash").notNull(),
+    requestHash: text("request_hash").notNull(),
+    createdAt: text("created_at").notNull(),
+  },
+);

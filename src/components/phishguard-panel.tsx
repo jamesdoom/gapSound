@@ -7,7 +7,11 @@ import {
   phishguardResult,
   type PhishguardResult,
 } from "@/lib/phishguard";
-export const PhishguardPanel = memo(function PhishguardPanel() {
+export const PhishguardPanel = memo(function PhishguardPanel({
+  onLearning,
+}: {
+  onLearning?: () => void;
+}) {
   const [headers, setHeaders] = useState(""),
     [body, setBody] = useState(""),
     [sanitized, setSanitized] = useState(false),
@@ -94,6 +98,9 @@ export const PhishguardPanel = memo(function PhishguardPanel() {
   return (
     <section className="panel cve-panel" aria-labelledby="phishguard-title">
       <h2 id="phishguard-title">PhishGuard</h2>
+      {onLearning && (
+        <button onClick={onLearning}>Connect defensive work to learning</button>
+      )}
       <p>
         Local, deterministic review of sanitized email text and headers.
         Indicators are explainable review cues, not a phishing probability or a

@@ -53,6 +53,7 @@ it("upgrades an existing database without losing user records and only applies o
       "0026",
       "0027",
       "0028",
+      "0029",
     ]);
     expect(await migrateDatabase(client)).toEqual([]);
     expect(

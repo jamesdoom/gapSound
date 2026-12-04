@@ -82,7 +82,7 @@ async function savedAnalysis(id: string, database: Reader) {
 }
 export async function readPhishguardAnalysis(
   input: unknown,
-  database: typeof db = db,
+  database: Reader = db,
 ) {
   const { id } = z.object({ id: z.uuid() }).strict().parse(input);
   const result = {
@@ -95,7 +95,7 @@ export async function readPhishguardAnalysis(
 }
 export async function readPhishguardReport(
   input: unknown,
-  database: typeof db = db,
+  database: Reader = db,
 ) {
   const { id } = z.object({ id: z.uuid() }).strict().parse(input);
   const [row] = await database.select().from(reports).where(eq(reports.id, id));

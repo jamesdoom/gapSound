@@ -15,6 +15,7 @@ import { BriefingPanel } from "./briefing-panel";
 import { AcademyPanel } from "./academy-panel";
 import { LearningPanel } from "./learning-panel";
 import { PhishguardPanel } from "./phishguard-panel";
+import { DefensiveLearningPanel } from "./defensive-learning-panel";
 import { SocPanel } from "./soc-panel";
 import { RecallPanel } from "./recall-panel";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -53,6 +54,7 @@ const nav = [
   { title: "Research Notebook", icon: FileText },
   { title: "SOC Simulator", icon: Shield },
   { title: "PhishGuard", icon: ShieldAlert },
+  { title: "Learning connections", icon: Target },
   { title: "Analytics", icon: Target },
   { title: "Settings", icon: Settings },
 ];
@@ -74,6 +76,10 @@ export function Dashboard() {
     setPage("Research Notebook");
   }, []);
   const openAcademyTraining = useCallback(() => setPage("Daily Training"), []);
+  const openDefensiveLearning = useCallback(
+    () => setPage("Learning connections"),
+    [],
+  );
   const openRecall = useCallback(() => setPage("CyberRecall"), []);
   const openAnalytics = useCallback(() => setPage("Analytics"), []);
   const [source, setSource] = useState("");
@@ -974,8 +980,19 @@ export function Dashboard() {
           {page === "Analytics" && (
             <LearningPanel day={trainingDay} analytics onRecall={openRecall} />
           )}
-          {page === "SOC Simulator" && <SocPanel />}
-          {page === "PhishGuard" && <PhishguardPanel />}
+          {page === "SOC Simulator" && (
+            <SocPanel onLearning={openDefensiveLearning} />
+          )}
+          {page === "PhishGuard" && (
+            <PhishguardPanel onLearning={openDefensiveLearning} />
+          )}
+          {page === "Learning connections" && (
+            <DefensiveLearningPanel
+              onNotebook={() => setPage("Research Notebook")}
+              onTraining={openAcademyTraining}
+              onRecall={openRecall}
+            />
+          )}
           {page === "CyberRecall" && <RecallPanel />}
           {page === "MITRE ATT&CK®" && <AttackPanel />}
           {page === "ThreatLens" && <ThreatLensPanel />}

@@ -251,7 +251,7 @@ export async function readSocWorkspaceVersion(
     snapshot,
   };
 }
-export async function readSocReport(input: unknown, database: typeof db = db) {
+export async function readSocReport(input: unknown, database: Reader = db) {
   const q = z
     .object({ caseId: z.uuid(), reportId: z.uuid() })
     .strict()

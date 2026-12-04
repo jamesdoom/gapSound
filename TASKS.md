@@ -34,18 +34,18 @@ The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) 
 
 ## Phase 4 — local defensive tools
 
-The user requested the [eight-update roadmap](docs/PHASE_4_ROADMAP.md), then explicitly authorized GS-401 and then GS-402, GS-403, GS-404, GS-405 and GS-406. All six are implemented and verified within their documented scope; GS-407–GS-408 remain planned. No later slice, live AI, paid service, real infrastructure connection or executable lab is authorized.
+The user requested the [eight-update roadmap](docs/PHASE_4_ROADMAP.md), then explicitly authorized GS-401 and then GS-402, GS-403, GS-404, GS-405, GS-406 and GS-407. All seven are implemented and verified within their documented scope; GS-408 remains planned. No later slice, live AI, paid service, real infrastructure connection or executable lab is authorized.
 
-| ID     | Update                                          | Status                                                                                                                                                                  |
-| ------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GS-401 | SOC foundation and first beginner investigation | Completed: frozen original scenario/evidence, saved answers, deterministic final assessment and case history; see docs/SOC_SIMULATOR.md                                 |
-| GS-402 | Searchable synthetic security logs              | Completed: six typed formats, immutable captures, literal filters, UTC/local timeline and paginated read-only results; see docs/SOC_LOGS.md                             |
-| GS-403 | Investigation workspace and reports             | Completed: versioned journals, selected evidence/timelines, reviewed immutable reports and private JSON; see docs/SOC_INVESTIGATIONS.md                                 |
-| GS-404 | Scenario progression and feedback               | Completed: intermediate/advanced original cases, retained progressive hints, exact-version attempt counts and evidence-linked explanations; see docs/SOC_PROGRESSION.md |
-| GS-405 | PhishGuard local analysis                       | Completed: temporary sanitized text/header heuristics, defanged URL evidence and explicit unverified authentication/unknowns; see docs/PHISHGUARD.md                    |
-| GS-406 | PhishGuard history and reports                  | Completed: user-selected explicit retention, exact-content previews, immutable saved analyses/reports and bounded private JSON; see docs/PHISHGUARD_HISTORY.md          |
-| GS-407 | Training and learning connections               | Planned                                                                                                                                                                 |
-| GS-408 | Defensive-tools acceptance                      | Planned; native checks with permission                                                                                                                                  |
+| ID     | Update                                          | Status                                                                                                                                                                     |
+| ------ | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GS-401 | SOC foundation and first beginner investigation | Completed: frozen original scenario/evidence, saved answers, deterministic final assessment and case history; see docs/SOC_SIMULATOR.md                                    |
+| GS-402 | Searchable synthetic security logs              | Completed: six typed formats, immutable captures, literal filters, UTC/local timeline and paginated read-only results; see docs/SOC_LOGS.md                                |
+| GS-403 | Investigation workspace and reports             | Completed: versioned journals, selected evidence/timelines, reviewed immutable reports and private JSON; see docs/SOC_INVESTIGATIONS.md                                    |
+| GS-404 | Scenario progression and feedback               | Completed: intermediate/advanced original cases, retained progressive hints, exact-version attempt counts and evidence-linked explanations; see docs/SOC_PROGRESSION.md    |
+| GS-405 | PhishGuard local analysis                       | Completed: temporary sanitized text/header heuristics, defanged URL evidence and explicit unverified authentication/unknowns; see docs/PHISHGUARD.md                       |
+| GS-406 | PhishGuard history and reports                  | Completed: user-selected explicit retention, exact-content previews, immutable saved analyses/reports and bounded private JSON; see docs/PHISHGUARD_HISTORY.md             |
+| GS-407 | Training and learning connections               | Completed: reviewed metadata-only source provenance, authored notebook/concept/card copies, atomic receipts and no duplicated grading/time; see docs/DEFENSIVE_LEARNING.md |
+| GS-408 | Defensive-tools acceptance                      | Planned; native checks with permission                                                                                                                                     |
 
 ## Phase 2 implementation record
 
