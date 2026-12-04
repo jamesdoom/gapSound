@@ -1458,3 +1458,21 @@ summary {
 .spaced-review li + li {
   margin-block-start: 8px;
 }
+
+/* Align standalone filter toggles with the controls, below their field labels. */
+.cve-panel .filter-grid label:has(input[type="checkbox"]) {
+  min-height: 44px;
+  align-self: end;
+  align-items: center;
+}
+.cve-panel .filter-grid label > input[type="checkbox"] {
+  margin-block: 0;
+}
+/* One outer authoring frame; quiz content starts after a spaced divider. */
+.recall-authoring > .quiz-panel {
+  padding: 24px 0 0;
+  border: 0;
+  border-block-start: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}

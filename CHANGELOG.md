@@ -2,6 +2,8 @@
 
 ## GS-408 defensive-tools acceptance — in progress 2026-12-04
 
+- Aligned filter toggles and spaced outer CyberRecall/quiz and local AI-settings sections, reducing repeated panel nesting.
+
 - Applied consistent CVE/ATT&CK/learning-queue/card-review spacing and system-palette forced-color badge backgrounds; verified all reported views together.
 
 - Corrected PhishGuard inline textareas and ThreatLens/quiz action/history spacing; added three-view geometry regression checks.

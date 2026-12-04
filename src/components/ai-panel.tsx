@@ -131,7 +131,10 @@ export const AiPanel = memo(function AiPanel() {
     },
   ];
   return (
-    <section className="panel" aria-labelledby="ai-settings-title">
+    <section
+      className="panel cve-panel spaced-review"
+      aria-labelledby="ai-settings-title"
+    >
       <h2 id="ai-settings-title" ref={heading} tabIndex={-1}>
         Optional AI assistance
       </h2>

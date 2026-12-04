@@ -6,7 +6,7 @@ export async function checkReviewSpacing(
   name: string,
   requireFields = true,
 ) {
-  for (const width of [1280, 320, 240]) {
+  for (const width of [1600, 1280, 320, 240]) {
     for (const scheme of ["normal", "dark", "light"] as const) {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({
@@ -51,12 +51,24 @@ export async function checkReviewSpacing(
             gap: parseFloat(getComputedStyle(el).rowGap),
           })),
           fields,
+          filterToggles: [
+            ...root.querySelectorAll(
+              '.filter-grid label:has(input[type="checkbox"])',
+            ),
+          ].map((el) => ({
+            height: el.getBoundingClientRect().height,
+            align: getComputedStyle(el).alignSelf,
+          })),
           canvas: getComputedStyle(root).backgroundColor,
           badges: [...root.querySelectorAll(".tag, .warning")].map(
             (el) => getComputedStyle(el).backgroundColor,
           ),
         };
       });
+      for (const toggle of layout.filterToggles) {
+        expect(toggle.height).toBeGreaterThanOrEqual(44);
+        expect(toggle.align).toBe("end");
+      }
       if (scheme !== "normal")
         for (const background of layout.badges)
           expect(background).toBe(layout.canvas);

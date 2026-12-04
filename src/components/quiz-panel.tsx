@@ -96,7 +96,10 @@ export const QuizPanel = memo(function QuizPanel() {
   const [refresh, setRefresh] = useState(0);
   const started = useCallback(() => setRefresh((n) => n + 1), []);
   return (
-    <section className="panel cve-panel" aria-labelledby="scenario-quiz-title">
+    <section
+      className="panel cve-panel spaced-review quiz-panel"
+      aria-labelledby="scenario-quiz-title"
+    >
       <h3 id="scenario-quiz-title">Scenario quizzes</h3>
       <p>
         Manual/original learning exercises with versioned authored keys and

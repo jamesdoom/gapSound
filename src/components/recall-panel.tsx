@@ -101,7 +101,10 @@ export const RecallPanel = memo(function RecallPanel() {
     }
   }
   return (
-    <section className="panel cve-panel" aria-labelledby="recall-title">
+    <section
+      className="panel cve-panel spaced-review recall-authoring"
+      aria-labelledby="recall-title"
+    >
       <h2 id="recall-title" ref={heading} tabIndex={-1}>
         CyberRecall authoring
       </h2>

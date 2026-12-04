@@ -1,3 +1,4 @@
+import { checkReviewSpacing } from "./review-layout";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("AI stays disabled while fixed local diagnostics respect persisted limits and stale policy drafts", async ({
@@ -24,6 +25,7 @@ test("AI stays disabled while fixed local diagnostics respect persisted limits a
       exact: true,
     }),
   ).toHaveValue("50000");
+  await checkReviewSpacing(page, panel, "ai-settings");
   await panel
     .getByRole("button", { name: "Run local AI diagnostic", exact: true })
     .click();

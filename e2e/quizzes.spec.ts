@@ -78,6 +78,12 @@ test("quiz attempts resume saved responses, expose frozen feedback after submiss
     exact: true,
   });
   await checkReviewSpacing(page, panel, "quiz-attempt");
+  await checkReviewSpacing(page, root, "quiz-sections");
+  await checkReviewSpacing(
+    page,
+    page.getByRole("region", { name: "CyberRecall authoring", exact: true }),
+    "recall-authoring",
+  );
   await response.fill("My saved fictional investigation plan.");
   await current
     .getByRole("button", { name: "Save quiz answer draft", exact: true })
