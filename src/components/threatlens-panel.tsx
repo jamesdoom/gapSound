@@ -225,7 +225,10 @@ export const ThreatLensPanel = memo(function ThreatLensPanel() {
   }
   const listed = history?.key === key ? history.data : undefined;
   return (
-    <section className="panel cve-panel" aria-labelledby="threatlens-title">
+    <section
+      className="panel cve-panel spaced-review"
+      aria-labelledby="threatlens-title"
+    >
       <h2 id="threatlens-title" tabIndex={-1} ref={heading}>
         ThreatLens review
       </h2>

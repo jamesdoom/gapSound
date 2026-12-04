@@ -2,6 +2,8 @@
 
 ## GS-408 defensive-tools acceptance — in progress 2026-12-04
 
+- Corrected PhishGuard inline textareas and ThreatLens/quiz action/history spacing; added three-view geometry regression checks.
+
 - Corrected SOC radio-row sizing/alignment and question grouping, with radio/text geometry and interaction regressions; cleaned two catalog separator glyphs found during review.
 
 - Corrected the user-reported learning-form crowding: stacked labels, full-width textareas and separated source/authoring/review sections, with geometry/contrast regression coverage.

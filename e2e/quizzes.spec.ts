@@ -1,3 +1,4 @@
+import { checkReviewSpacing } from "./review-layout";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("quiz attempts resume saved responses, expose frozen feedback after submission and separate key scores from self-assessment", async ({
@@ -76,6 +77,7 @@ test("quiz attempts resume saved responses, expose frozen feedback after submiss
     name: "Your written quiz response",
     exact: true,
   });
+  await checkReviewSpacing(page, panel, "quiz-attempt");
   await response.fill("My saved fictional investigation plan.");
   await current
     .getByRole("button", { name: "Save quiz answer draft", exact: true })

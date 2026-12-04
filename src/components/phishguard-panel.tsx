@@ -96,7 +96,10 @@ export const PhishguardPanel = memo(function PhishguardPanel({
     }
   }
   return (
-    <section className="panel cve-panel" aria-labelledby="phishguard-title">
+    <section
+      className="panel cve-panel spaced-review"
+      aria-labelledby="phishguard-title"
+    >
       <h2 id="phishguard-title">PhishGuard</h2>
       {onLearning && (
         <button onClick={onLearning}>Connect defensive work to learning</button>

@@ -180,7 +180,10 @@ export const QuizAttemptPanel = memo(function QuizAttemptPanel({
     }
   };
   return (
-    <section className="panel cve-panel" aria-labelledby="quiz-attempt-title">
+    <section
+      className="panel cve-panel spaced-review"
+      aria-labelledby="quiz-attempt-title"
+    >
       <h4 id="quiz-attempt-title" ref={heading} tabIndex={-1}>
         Saved quiz attempts
       </h4>

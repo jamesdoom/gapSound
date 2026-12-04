@@ -1,3 +1,4 @@
+import { checkReviewSpacing } from "./review-layout";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("PhishGuard explicitly analyzes inert sanitized text, explains unknowns and leaves no saved draft", async ({
@@ -21,6 +22,7 @@ test("PhishGuard explicitly analyzes inert sanitized text, explains unknowns and
   const body = panel.getByRole("textbox", {
     name: "Sanitized email body (up to 12,000 characters)",
   });
+  await checkReviewSpacing(page, panel, "phishguard");
   const submit = panel.getByRole("button", {
     name: "Analyze sanitized email locally",
   });

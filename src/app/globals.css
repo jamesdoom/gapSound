@@ -1392,3 +1392,53 @@ summary {
 .cve-panel .soc-question label > span {
   min-width: 0;
 }
+
+/* Review workflows separate fields, action groups and saved-history sections. */
+.spaced-review,
+.spaced-review form,
+.spaced-review section {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.spaced-review > *,
+.spaced-review section > *,
+.spaced-review form > * {
+  margin-block: 0;
+}
+.spaced-review label:not(:has(input[type="checkbox"], input[type="radio"])) {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.spaced-review textarea {
+  width: 100%;
+  min-width: 0;
+}
+.spaced-review button {
+  justify-self: start;
+}
+.spaced-review .stack {
+  margin-block: 0;
+  gap: 12px;
+}
+.spaced-review .input-row {
+  gap: 12px;
+}
+.spaced-review label:has(> input[type="checkbox"]) {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.spaced-review label > input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0.25em 0 0;
+}
+.spaced-review > h2:not(:first-child),
+.spaced-review > section[aria-labelledby="phishguard-history-title"] {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 24px;
+  margin-block-start: 8px;
+}

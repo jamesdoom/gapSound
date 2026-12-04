@@ -1,3 +1,4 @@
+import { checkReviewSpacing } from "./review-layout";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
@@ -16,6 +17,7 @@ test("ThreatLens previews inert text, creates an honest local worksheet and save
     name: "ThreatLens review",
     exact: true,
   });
+  await checkReviewSpacing(page, panel, "threatlens");
   await panel
     .getByRole("combobox", { name: "Review source", exact: true })
     .selectOption("text");
