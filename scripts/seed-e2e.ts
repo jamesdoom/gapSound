@@ -219,6 +219,8 @@ if (process.env.GAPSOUND_MANUAL_REVIEW === "1") {
     throw new Error("Native fixture requires isolated port 3102");
   const { seedLearningReview } = await import("./seed-learning-review");
   await seedLearningReview(attackDb);
+  const { seedDefensiveReview } = await import("./seed-defensive-review");
+  await seedDefensiveReview(attackDb);
 }
 db.close();
 

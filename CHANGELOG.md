@@ -1,5 +1,12 @@
 # Changelog
 
+## GS-408 defensive-tools acceptance — in progress 2026-12-04
+
+- Added the requirement/evidence matrix and explicit native/exact-hosted closure gates.
+- Corrected an immediate PhishGuard focus assertion to wait for the same committed focus effect; no assertion or timeout relaxation.
+- Added an isolated synthetic defensive native-review fixture and integrity/privacy regression.
+- Verified the private acceptance checkpoint and unchanged dependency-peer limitation; native findings remain pending.
+
 ## GS-407 defensive training and learning connections — 2026-12-04
 
 - Added explicit selection of five saved SOC/PhishGuard source types and manual notebook/concept/card authoring.

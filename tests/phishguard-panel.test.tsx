@@ -144,7 +144,7 @@ it("renders matched source text inertly and discards a shown result when the edi
   const resultHeading = await screen.findByRole("heading", {
     name: "Review indicators found",
   });
-  expect(document.activeElement).toBe(resultHeading);
+  await waitFor(() => expect(document.activeElement).toBe(resultHeading));
   expect(document.querySelectorAll("img,script,a[href]")).toHaveLength(0);
   fireEvent.change(body, { target: { value: "Changed text" } });
   expect(
