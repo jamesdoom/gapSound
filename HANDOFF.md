@@ -1,5 +1,9 @@
 # Development handoff — December 4, 2026
 
+## Next-update roadmap — planning only
+
+The user asked to include arrow styling in the next roadmap. Added docs/PHASE_5_ROADMAP.md and linked the eight planned GS-501–GS-508 slices from TASKS/ROADMAP: native disclosure styling first, static VulnLab/secure-code exercises/findings, static LLM Sentinel/evaluation rubrics, learning connections and acceptance. No implementation is authorized by the planning request, and no runtime changes were made. Live AI, costs and executable labs remain deferred/unapproved; isolation architecture is design only. GS-501 is the next proposed update. Documentation formatting, relative links and Git whitespace are checked; runtime tests/build are not rerun for documentation-only planning. Commit/push follows the standing instruction.
+
 ## GS-408 and scoped local Phase 4 acceptance — completed December 4
 
 Final runtime `98f142cce91527db150c48d81d75e90010ff3f1d` passed exact hosted run https://github.com/jamesdoom/gapSound/actions/runs/47401149899. Full implementation CI includes unit/component tests, production build, full browser suite, secret scanning and audit. All screenshot-driven fixes are committed/pushed: stacked Learning connections and PhishGuard fields, compact SOC choices, consistent research/learning/quiz/settings section/action gaps, aligned filter toggles, reduced quiz panel nesting and system-color badge backgrounds. Final local related browser run passed 21 cases; relevant component tests, build, strict lint, standalone typecheck and redacted scan passed. The final source checkout has only the pre-existing unstaged next-env development imports outside this update. Closure follow-up is documentation only.

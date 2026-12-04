@@ -67,3 +67,18 @@ Dependency maintenance: upgraded unsupported ESLint 9.39.5 to pinned 10.16.0 wit
 Current acceptance source of truth: [docs/PHASE_1_ACCEPTANCE.md](docs/PHASE_1_ACCEPTANCE.md). Completed core features do not imply acceptance, public-use permission or approval to begin Phase 2.
 
 Current Phase 2 review: [acceptance evidence and remaining gates](docs/PHASE_2_ACCEPTANCE.md). Next session: [December 2 roadmap](docs/NEXT_SESSION_ROADMAP.md).
+
+## Phase 5 — planned local static learning updates
+
+The user requested this roadmap after Phase 4 acceptance, including disclosure-arrow styling in the next update. [Detailed sequence and acceptance checks](docs/PHASE_5_ROADMAP.md). Planning is approved; no implementation has begun. Each update requires the user's proceed instruction. Live AI and executable labs remain deferred and unapproved.
+
+| ID     | Planned update                               | Status        |
+| ------ | -------------------------------------------- | ------------- |
+| GS-501 | Disclosure visibility and interaction polish | Planned; next |
+| GS-502 | VulnLab static foundation                    | Planned       |
+| GS-503 | Secure coding exercise library               | Planned       |
+| GS-504 | VulnLab findings and remediation notebook    | Planned       |
+| GS-505 | LLM Sentinel static foundation               | Planned       |
+| GS-506 | Evidence-based AI security evaluations       | Planned       |
+| GS-507 | Learning connections and measured progress   | Planned       |
+| GS-508 | Phase 5 release acceptance                   | Planned       |
