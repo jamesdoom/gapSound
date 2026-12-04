@@ -236,3 +236,117 @@ test("SOC API enforces local origin, strict field and frozen-choice boundaries",
     ).ok(),
   ).toBe(true);
 });
+
+test("SOC radio choices remain compact beside their answer text across widths and contrast schemes", async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  const headers = { origin: new URL(baseURL!).origin },
+    id = crypto.randomUUID();
+  expect(
+    (
+      await request.post("/api/soc", {
+        headers,
+        data: {
+          action: "start",
+          id,
+          scenarioId: "cross-source-containment",
+          scenarioVersion: 1,
+        },
+      })
+    ).ok(),
+  ).toBe(true);
+  await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("button", { name: "SOC Simulator", exact: true })
+    .click();
+  const panel = page.getByRole("region", {
+    name: "SOC Simulator",
+    exact: true,
+  });
+  await expect(panel.getByRole("radio").first()).toBeVisible();
+  await expect(panel).not.toContainText("\ufffd");
+  for (const width of [1280, 320, 240])
+    for (const scheme of ["normal", "dark", "light"] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({
+        forcedColors: scheme === "normal" ? "none" : "active",
+        colorScheme: scheme === "light" ? "light" : "dark",
+      });
+      const choices = await panel
+        .locator("fieldset label")
+        .evaluateAll((labels) =>
+          labels.map((label) => {
+            const radio = label.querySelector('input[type="radio"]')!,
+              text = label.querySelector("span")!;
+            const r = radio.getBoundingClientRect(),
+              t = text.getBoundingClientRect(),
+              l = label.getBoundingClientRect();
+            return {
+              radioLeft: r.left,
+              radioRight: r.right,
+              radioTop: r.top,
+              radioBottom: r.bottom,
+              radioWidth: r.width,
+              textLeft: t.left,
+              textTop: t.top,
+              textBottom: t.bottom,
+              labelLeft: l.left,
+            };
+          }),
+        );
+      expect(choices.length).toBeGreaterThan(0);
+      for (const c of choices) {
+        expect(
+          c.radioWidth,
+          "compact native choice control",
+        ).toBeLessThanOrEqual(24);
+        expect(
+          c.radioLeft - c.labelLeft,
+          "radio anchored to row start",
+        ).toBeLessThanOrEqual(2);
+        expect(
+          c.textLeft - c.radioRight,
+          "space between radio and answer",
+        ).toBeGreaterThanOrEqual(6);
+        expect(c.radioTop).toBeLessThan(c.textBottom);
+        expect(c.radioBottom).toBeGreaterThan(c.textTop);
+      }
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      if (width === 1280 && scheme === "light")
+        await panel.screenshot({
+          path: test.info().outputPath("soc-choice-forced-light.png"),
+        });
+    }
+  const first = panel.getByRole("radio").first();
+  await first.locator("..").locator("span").click();
+  await expect(first).toBeChecked();
+  await first.focus();
+  await expect(first).toBeFocused();
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .include('[aria-labelledby="soc-title"]')
+        .analyze()
+    ).violations,
+  ).toEqual([]);
+  expect(
+    (
+      await request.post("/api/soc", {
+        headers,
+        data: {
+          action: "abandon",
+          id: crypto.randomUUID(),
+          caseId: id,
+          revision: 1,
+        },
+      })
+    ).ok(),
+  ).toBe(true);
+});

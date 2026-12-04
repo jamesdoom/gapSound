@@ -234,7 +234,7 @@ export const DefensiveLearningPanel = memo(function DefensiveLearningPanel({
   }
   return (
     <section
-      className="panel cve-panel"
+      className="panel cve-panel defensive-learning-panel"
       aria-labelledby="defensive-learning-title"
     >
       <h2 id="defensive-learning-title">Learning connections</h2>
@@ -258,274 +258,291 @@ export const DefensiveLearningPanel = memo(function DefensiveLearningPanel({
         <button onClick={onTraining}>Open Daily Training</button>
         <button onClick={onRecall}>Open CyberRecall</button>
       </div>
-      <label>
-        Defensive source type
-        <select
-          value={kind}
-          onChange={(e) => {
-            edit();
-            setKind(e.target.value as DefensiveSelection["kind"]);
-            setSelection(null);
-          }}
-        >
-          {Object.entries(sourceLabels).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <button disabled={pending} onClick={() => void load()}>
-        Load defensive sources and connections
-      </button>
-      {error && <p role="alert">{error}</p>}
-      {message && <p role="status">{message}</p>}
-      {pending && (
-        <p role="status">Reading or saving reviewed study content locally…</p>
-      )}
-      {data && (
-        <>
-          <h3>
-            Available sources: {sourceLabels[data.sources.kind]} (
-            {data.sources.pagination.total})
-          </h3>
-          <ul>
-            {data.sources.items.map((s) => (
-              <li key={s.id}>
-                <button
-                  disabled={pending}
-                  onClick={() => {
-                    edit();
-                    setSelection({
-                      kind: data.sources.kind,
-                      id: s.id,
-                      title: s.title,
-                    });
-                  }}
-                >
-                  Select defensive source {s.id}
-                </button>
-                <p>{s.title}</p>
-              </li>
+      <section
+        className="defensive-learning-step"
+        aria-label="Choose a saved defensive source"
+      >
+        <h3>1. Choose a saved source</h3>
+        <label>
+          Defensive source type
+          <select
+            value={kind}
+            onChange={(e) => {
+              edit();
+              setKind(e.target.value as DefensiveSelection["kind"]);
+              setSelection(null);
+            }}
+          >
+            {Object.entries(sourceLabels).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
             ))}
-          </ul>
-          <button
-            disabled={pending || data.sources.pagination.page <= 1}
-            onClick={() =>
-              void load(
-                data.sources.pagination.page - 1,
-                data.decks.pagination.page,
-                data.connections.pagination.page,
-              )
-            }
-          >
-            Previous defensive sources
-          </button>
-          <span>
-            {" "}
-            Source page {data.sources.pagination.page} of{" "}
-            {data.sources.pagination.totalPages}{" "}
-          </span>
-          <button
-            disabled={
-              pending ||
-              data.sources.pagination.page >= data.sources.pagination.totalPages
-            }
-            onClick={() =>
-              void load(
-                data.sources.pagination.page + 1,
-                data.decks.pagination.page,
-                data.connections.pagination.page,
-              )
-            }
-          >
-            Next defensive sources
-          </button>
-        </>
-      )}
-      <p>
-        Selected source:{" "}
-        {selection
-          ? `${sourceLabels[selection.kind]} · ${selection.title} · ${selection.id}`
-          : "None; select a saved record explicitly."}
-      </p>
-      <label>
-        Study destination
-        <select
-          value={targetKind}
-          onChange={(e) => {
-            edit();
-            setTargetKind(e.target.value as DefensiveDraft["kind"]);
-          }}
-        >
-          <option value="notebook">Research Notebook note</option>
-          <option value="review">Manual concept review</option>
-          <option value="card">CyberRecall card</option>
-        </select>
-      </label>
-      {targetKind !== "card" && (
+          </select>
+        </label>
+        <button disabled={pending} onClick={() => void load()}>
+          Load defensive sources and connections
+        </button>
+        {error && <p role="alert">{error}</p>}
+        {message && <p role="status">{message}</p>}
+        {pending && (
+          <p role="status">Reading or saving reviewed study content locally…</p>
+        )}
+        {data && (
+          <>
+            <h3>
+              Available sources: {sourceLabels[data.sources.kind]} (
+              {data.sources.pagination.total})
+            </h3>
+            <ul>
+              {data.sources.items.map((s) => (
+                <li key={s.id}>
+                  <button
+                    disabled={pending}
+                    onClick={() => {
+                      edit();
+                      setSelection({
+                        kind: data.sources.kind,
+                        id: s.id,
+                        title: s.title,
+                      });
+                    }}
+                  >
+                    Select defensive source {s.id}
+                  </button>
+                  <p>{s.title}</p>
+                </li>
+              ))}
+            </ul>
+            <button
+              disabled={pending || data.sources.pagination.page <= 1}
+              onClick={() =>
+                void load(
+                  data.sources.pagination.page - 1,
+                  data.decks.pagination.page,
+                  data.connections.pagination.page,
+                )
+              }
+            >
+              Previous defensive sources
+            </button>
+            <span>
+              {" "}
+              Source page {data.sources.pagination.page} of{" "}
+              {data.sources.pagination.totalPages}{" "}
+            </span>
+            <button
+              disabled={
+                pending ||
+                data.sources.pagination.page >=
+                  data.sources.pagination.totalPages
+              }
+              onClick={() =>
+                void load(
+                  data.sources.pagination.page + 1,
+                  data.decks.pagination.page,
+                  data.connections.pagination.page,
+                )
+              }
+            >
+              Next defensive sources
+            </button>
+          </>
+        )}
+        <p>
+          Selected source:{" "}
+          {selection
+            ? `${sourceLabels[selection.kind]} · ${selection.title} · ${selection.id}`
+            : "None; select a saved record explicitly."}
+        </p>
+      </section>
+      <section
+        className="defensive-learning-step"
+        aria-label="Author study content"
+      >
+        <h3>2. Write study content</h3>
         <label>
-          Study title
-          <input
-            value={title}
-            maxLength={200}
+          Study destination
+          <select
+            value={targetKind}
             onChange={(e) => {
               edit();
-              setTitle(e.target.value);
+              setTargetKind(e.target.value as DefensiveDraft["kind"]);
             }}
-          />
+          >
+            <option value="notebook">Research Notebook note</option>
+            <option value="review">Manual concept review</option>
+            <option value="card">CyberRecall card</option>
+          </select>
         </label>
-      )}
-      {targetKind === "notebook" && (
-        <label>
-          Authored study note
-          <textarea
-            value={body}
-            maxLength={10000}
-            rows={7}
-            onChange={(e) => {
-              edit();
-              setBody(e.target.value);
-            }}
-          />
-        </label>
-      )}
-      {targetKind === "review" && (
-        <>
+        {targetKind !== "card" && (
           <label>
-            Concept review due date
+            Study title
             <input
-              type="date"
-              value={dueDay}
+              value={title}
+              maxLength={200}
               onChange={(e) => {
                 edit();
-                setDueDay(e.target.value);
+                setTitle(e.target.value);
               }}
             />
           </label>
-          <p>
-            This is a new pending manual concept review, not a completed
-            exercise or an adaptive card rating. Its source provenance remains
-            in the connection ledger.
-          </p>
-        </>
-      )}
-      {targetKind === "card" && (
-        <>
-          <h3>Select an active CyberRecall deck</h3>
-          <p>
-            Selected deck:{" "}
-            {deck
-              ? `${deck.title} · revision ${deck.revision}`
-              : "None. Create a deck in CyberRecall if needed, then reload."}
-          </p>
-          <ul>
-            {data?.decks.items.map((d) => (
-              <li key={d.id}>
+        )}
+        {targetKind === "notebook" && (
+          <label>
+            Authored study note
+            <textarea
+              value={body}
+              maxLength={10000}
+              rows={7}
+              onChange={(e) => {
+                edit();
+                setBody(e.target.value);
+              }}
+            />
+          </label>
+        )}
+        {targetKind === "review" && (
+          <>
+            <label>
+              Concept review due date
+              <input
+                type="date"
+                value={dueDay}
+                onChange={(e) => {
+                  edit();
+                  setDueDay(e.target.value);
+                }}
+              />
+            </label>
+            <p>
+              This is a new pending manual concept review, not a completed
+              exercise or an adaptive card rating. Its source provenance remains
+              in the connection ledger.
+            </p>
+          </>
+        )}
+        {targetKind === "card" && (
+          <>
+            <h4>Select an active CyberRecall deck</h4>
+            <p>
+              Selected deck:{" "}
+              {deck
+                ? `${deck.title} · revision ${deck.revision}`
+                : "None. Create a deck in CyberRecall if needed, then reload."}
+            </p>
+            <ul>
+              {data?.decks.items.map((d) => (
+                <li key={d.id}>
+                  <button
+                    disabled={pending}
+                    onClick={() => {
+                      edit();
+                      setDeck(d);
+                    }}
+                  >
+                    Choose study deck {d.id}
+                  </button>
+                  <span>
+                    {" "}
+                    {d.title} · revision {d.revision}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {data && (
+              <>
                 <button
-                  disabled={pending}
-                  onClick={() => {
-                    edit();
-                    setDeck(d);
-                  }}
+                  disabled={pending || data.decks.pagination.page <= 1}
+                  onClick={() =>
+                    void load(
+                      data.sources.pagination.page,
+                      data.decks.pagination.page - 1,
+                      data.connections.pagination.page,
+                    )
+                  }
                 >
-                  Choose study deck {d.id}
+                  Previous study decks
                 </button>
-                <span>
-                  {" "}
-                  {d.title} · revision {d.revision}
-                </span>
-              </li>
-            ))}
-          </ul>
-          {data && (
-            <>
-              <button
-                disabled={pending || data.decks.pagination.page <= 1}
-                onClick={() =>
-                  void load(
-                    data.sources.pagination.page,
-                    data.decks.pagination.page - 1,
-                    data.connections.pagination.page,
-                  )
-                }
-              >
-                Previous study decks
-              </button>
-              <button
-                disabled={
-                  pending ||
-                  data.decks.pagination.page >= data.decks.pagination.totalPages
-                }
-                onClick={() =>
-                  void load(
-                    data.sources.pagination.page,
-                    data.decks.pagination.page + 1,
-                    data.connections.pagination.page,
-                  )
-                }
-              >
-                Next study decks
-              </button>
-            </>
-          )}
+                <button
+                  disabled={
+                    pending ||
+                    data.decks.pagination.page >=
+                      data.decks.pagination.totalPages
+                  }
+                  onClick={() =>
+                    void load(
+                      data.sources.pagination.page,
+                      data.decks.pagination.page + 1,
+                      data.connections.pagination.page,
+                    )
+                  }
+                >
+                  Next study decks
+                </button>
+              </>
+            )}
+            <label>
+              Authored card prompt
+              <textarea
+                value={prompt}
+                maxLength={4000}
+                rows={4}
+                onChange={(e) => {
+                  edit();
+                  setPrompt(e.target.value);
+                }}
+              />
+            </label>
+            <label>
+              Authored card answer
+              <textarea
+                value={answer}
+                maxLength={4000}
+                rows={4}
+                onChange={(e) => {
+                  edit();
+                  setAnswer(e.target.value);
+                }}
+              />
+            </label>
+            <label>
+              Authored card explanation
+              <textarea
+                value={explanation}
+                maxLength={3000}
+                rows={4}
+                onChange={(e) => {
+                  edit();
+                  setExplanation(e.target.value);
+                }}
+              />
+            </label>
+          </>
+        )}
+        {targetKind !== "review" && (
           <label>
-            Authored card prompt
-            <textarea
-              value={prompt}
-              maxLength={4000}
-              rows={4}
+            Study tags (comma separated)
+            <input
+              value={tags}
+              maxLength={400}
               onChange={(e) => {
                 edit();
-                setPrompt(e.target.value);
+                setTags(e.target.value);
               }}
             />
           </label>
-          <label>
-            Authored card answer
-            <textarea
-              value={answer}
-              maxLength={4000}
-              rows={4}
-              onChange={(e) => {
-                edit();
-                setAnswer(e.target.value);
-              }}
-            />
-          </label>
-          <label>
-            Authored card explanation
-            <textarea
-              value={explanation}
-              maxLength={3000}
-              rows={4}
-              onChange={(e) => {
-                edit();
-                setExplanation(e.target.value);
-              }}
-            />
-          </label>
-        </>
-      )}
-      {targetKind !== "review" && (
-        <label>
-          Study tags (comma separated)
-          <input
-            value={tags}
-            maxLength={400}
-            onChange={(e) => {
-              edit();
-              setTags(e.target.value);
-            }}
-          />
-        </label>
-      )}
-      <button disabled={pending || !selection} onClick={() => void prepare()}>
-        Preview reviewed study connection
-      </button>
+        )}
+        <button disabled={pending || !selection} onClick={() => void prepare()}>
+          Preview reviewed study connection
+        </button>
+      </section>
       {preview && (
-        <section aria-label="Exact defensive study preview">
-          <h3>Exact study copy and provenance</h3>
+        <section
+          className="defensive-learning-step"
+          aria-label="Exact defensive study preview"
+        >
+          <h3>3. Review the study copy and provenance</h3>
           <p>
             Source: {preview.snapshot.source.title} ·{" "}
             {preview.snapshot.source.kind} · {preview.snapshot.source.id}

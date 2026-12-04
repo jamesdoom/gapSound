@@ -2,6 +2,10 @@
 
 ## GS-408 defensive-tools acceptance — in progress 2026-12-04
 
+- Corrected SOC radio-row sizing/alignment and question grouping, with radio/text geometry and interaction regressions; cleaned two catalog separator glyphs found during review.
+
+- Corrected the user-reported learning-form crowding: stacked labels, full-width textareas and separated source/authoring/review sections, with geometry/contrast regression coverage.
+
 - Added the requirement/evidence matrix and explicit native/exact-hosted closure gates.
 - Corrected an immediate PhishGuard focus assertion to wait for the same committed focus effect; no assertion or timeout relaxation.
 - Added an isolated synthetic defensive native-review fixture and integrity/privacy regression.

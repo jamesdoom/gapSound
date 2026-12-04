@@ -1122,7 +1122,7 @@ summary {
   display: flex;
   align-items: center;
 }
-.cve-panel input:not([type="checkbox"]),
+.cve-panel input:not([type="checkbox"]):not([type="radio"]),
 .cve-panel select {
   width: 100%;
   min-width: 0;
@@ -1332,4 +1332,63 @@ summary {
   .study-progress > span {
     background: CanvasText;
   }
+}
+
+/* Defensive authoring stays stacked and spaced in normal and Windows contrast palettes. */
+.defensive-learning-panel .defensive-learning-step {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin-block: 24px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--border);
+}
+.defensive-learning-panel label:not(.checkbox) {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.defensive-learning-panel textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 10rem;
+}
+.defensive-learning-panel .defensive-learning-step > button {
+  justify-self: start;
+}
+.defensive-learning-panel .defensive-learning-step > h3,
+.defensive-learning-panel .defensive-learning-step > h4,
+.defensive-learning-panel .defensive-learning-step > p,
+.defensive-learning-panel .defensive-learning-step > ul {
+  margin-block: 0;
+}
+
+/* Choice inputs keep their native compact size beside wrapping answer text. */
+.cve-panel label:has(> input[type="radio"]) {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  margin-block: 8px;
+}
+.cve-panel label > input[type="radio"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0.25em 0 0;
+  justify-self: start;
+}
+.cve-panel .soc-question {
+  min-width: 0;
+  margin-block: 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.cve-panel .soc-question legend {
+  max-width: 100%;
+  padding-inline: 6px;
+  font-weight: 600;
+}
+.cve-panel .soc-question label > span {
+  min-width: 0;
 }

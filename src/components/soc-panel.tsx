@@ -171,8 +171,8 @@ export const SocPanel = memo(function SocPanel({
                 </p>
                 <p>{s.description}</p>
                 <p>
-                  {s.progress?.completed ?? 0} completed attempts �{" "}
-                  {s.progress?.ended ?? 0} ended without grading �{" "}
+                  {s.progress?.completed ?? 0} completed attempts ·{" "}
+                  {s.progress?.ended ?? 0} ended without grading ·{" "}
                   {s.hints ?? 0} progressive hints.
                 </p>
                 {s.logs > 0 && <p>{s.logs} captured synthetic log events.</p>}
@@ -384,7 +384,11 @@ function SocCase({
         }}
       >
         {view.scenario.questions.map((q) => (
-          <fieldset key={q.id} disabled={pending || !active}>
+          <fieldset
+            className="soc-question"
+            key={q.id}
+            disabled={pending || !active}
+          >
             <legend>{q.prompt}</legend>
             {q.choices.map((c) => (
               <label key={c.id} className="checkbox">
@@ -394,7 +398,7 @@ function SocCase({
                   checked={(active ? answers : view.answers)[q.id] === c.id}
                   onChange={() => setAnswers((a) => ({ ...a, [q.id]: c.id }))}
                 />
-                {c.text}
+                <span>{c.text}</span>
               </label>
             ))}
           </fieldset>

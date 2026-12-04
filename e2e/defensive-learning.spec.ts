@@ -390,3 +390,97 @@ test("defensive learning API rejects forged/stale drafts and keeps pending revie
   ).json();
   expect(connection.current.state).toBe("pending manual concept review");
 });
+
+test("study authoring labels stay above full-width controls with separated fields across destinations and contrast schemes", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("button", { name: "Learning connections", exact: true })
+    .click();
+  const panel = page.getByRole("region", {
+    name: "Learning connections",
+    exact: true,
+  });
+  await panel
+    .getByRole("textbox", { name: "Authored study note" })
+    .fill("Preserved authored draft");
+  for (const width of [1280, 320, 240])
+    for (const scheme of ["normal", "dark", "light"] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({
+        forcedColors: scheme === "normal" ? "none" : "active",
+        colorScheme: scheme === "light" ? "light" : "dark",
+      });
+      for (const destination of ["notebook", "review", "card"]) {
+        await panel
+          .getByRole("combobox", { name: "Study destination" })
+          .selectOption(destination);
+        const geometry = await panel.evaluate((element) => {
+          return Array.from(
+            element.querySelectorAll("label:not(.checkbox)"),
+          ).map((label) => {
+            const field = label.querySelector("input,select,textarea");
+            const text = Array.from(label.childNodes).find(
+              (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
+            );
+            if (!field || !text)
+              throw Error("Expected a labeled authoring field");
+            const range = document.createRange(),
+              content = text.textContent!;
+            range.setStart(text, content.search(/\S/));
+            range.setEnd(text, content.trimEnd().length);
+            const t = range.getBoundingClientRect(),
+              f = field.getBoundingClientRect(),
+              l = label.getBoundingClientRect();
+            return {
+              label: content.trim(),
+              labelBottom: t.bottom,
+              fieldTop: f.top,
+              fieldWidth: f.width,
+              labelWidth: l.width,
+              labelTop: l.top,
+              labelEnd: l.bottom,
+            };
+          });
+        });
+        if (width === 1280 && scheme === "light" && destination === "notebook")
+          await panel.screenshot({
+            path: test.info().outputPath("study-form-forced-light.png"),
+          });
+        for (const g of geometry) {
+          expect(
+            g.fieldTop - g.labelBottom,
+            `${scheme} ${width}px ${g.label} label gap`,
+          ).toBeGreaterThanOrEqual(4);
+          expect(g.fieldWidth, `${g.label} full width`).toBeGreaterThanOrEqual(
+            g.labelWidth - 2,
+          );
+        }
+        for (let i = 1; i < geometry.length; i++)
+          expect(
+            geometry[i].labelTop - geometry[i - 1].labelEnd,
+            "field groups must not touch/overlap",
+          ).toBeGreaterThanOrEqual(12);
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBe(true);
+      }
+    }
+  await panel
+    .getByRole("combobox", { name: "Study destination" })
+    .selectOption("notebook");
+  await expect(
+    panel.getByRole("textbox", { name: "Authored study note" }),
+  ).toHaveValue("Preserved authored draft");
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .include('[aria-labelledby="defensive-learning-title"]')
+        .analyze()
+    ).violations,
+  ).toEqual([]);
+});
