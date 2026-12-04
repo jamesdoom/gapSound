@@ -1,5 +1,13 @@
 # Changelog
 
+## GS-406 PhishGuard history and private reports — 2026-12-04
+
+- Recorded the user-selected save-only-on-request retention policy for reviewed sanitized input, frozen results and reports, with JSON export and no automatic deletion.
+- Added exact retained-content previews, server-derived result/hash fences and immutable saves with safe retries.
+- Added paginated analysis/report history, selected saved-source reports and bounded private JSON downloads.
+- Added reviewed additive migration 0028, verified private backup and restart/backup/restored-app continuation coverage.
+- Temporary analysis still does not save; no paid service, AI call, external upload or native setting changed.
+
 ## GS-405 PhishGuard local analysis — 2026-12-04
 
 - Activated temporary sanitized email/header review with explicit local submission and no persistence.

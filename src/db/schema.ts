@@ -630,3 +630,27 @@ export const socHintReveals = sqliteTable("soc_hint_reveals", {
   requestHash: text("request_hash").notNull(),
   createdAt: text("created_at").notNull(),
 });
+
+export const phishguardAnalyses = sqliteTable("phishguard_analyses", {
+  seq: integer("seq").primaryKey({ autoIncrement: true }),
+  id: text("id").notNull().unique(),
+  title: text("title").notNull(),
+  policy: text("policy").notNull(),
+  indicatorCount: integer("indicator_count").notNull(),
+  snapshot: text("snapshot").notNull(),
+  snapshotHash: text("snapshot_hash").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+export const phishguardReports = sqliteTable("phishguard_reports", {
+  seq: integer("seq").primaryKey({ autoIncrement: true }),
+  id: text("id").notNull().unique(),
+  analysisId: text("analysis_id")
+    .notNull()
+    .references(() => phishguardAnalyses.id),
+  title: text("title").notNull(),
+  snapshot: text("snapshot").notNull(),
+  snapshotHash: text("snapshot_hash").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});

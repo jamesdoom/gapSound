@@ -423,7 +423,7 @@ it("upgrades a genuine pre-hint case database without rewriting old snapshots/re
       now,
     );
     const before = (await client.execute("SELECT * FROM soc_cases")).rows;
-    expect(await migrateDatabase(client)).toEqual(["0027"]);
+    expect(await migrateDatabase(client)).toEqual(["0027", "0028"]);
     expect((await client.execute("SELECT * FROM soc_cases")).rows).toEqual(
       before,
     );

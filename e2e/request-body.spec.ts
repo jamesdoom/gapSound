@@ -81,6 +81,7 @@ test("all JSON mutation routes close rejected-body connections", async ({
     "soc/workspace",
     "soc/hints",
     "phishguard",
+    "phishguard/history",
     "briefing-analysis",
     "watchlists",
     "objectives",

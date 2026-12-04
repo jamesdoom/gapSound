@@ -11,7 +11,7 @@ A local cybersecurity intelligence and training workspace. The name reflects def
 ## Available now
 
 - [SOC Simulator](docs/SOC_SIMULATOR.md) provides one original beginner investigation, saved answers, frozen scenario versions, deterministic feedback and case history. [Captured log search](docs/SOC_LOGS.md) adds a separate multi-source scenario with filters and UTC/local timelines. [Versioned investigation journals and private reports](docs/SOC_INVESTIGATIONS.md) add selected evidence, analyst timelines and reviewed JSON downloads. [Scenario progression](docs/SOC_PROGRESSION.md) adds original intermediate/advanced cases, retained hints and evidence-linked explanations.
-- [PhishGuard](docs/PHISHGUARD.md) reviews explicitly submitted sanitized email text/headers locally, with explainable indicators, defanged URL evidence and clear unknowns. Results are temporary; history/reports remain planned.
+- [PhishGuard](docs/PHISHGUARD.md) reviews explicitly submitted sanitized email text/headers locally, with explainable indicators, defanged URL evidence and clear unknowns. Analysis stays temporary unless explicitly previewed and saved. [Private history/reports](docs/PHISHGUARD_HISTORY.md) retain reviewed sanitized source and frozen results locally, with JSON export and no automatic deletion.
 
 - Web Security Academy offers manual lab/topic tracking, revision history, archive/restore, personal study journals, immutable attempts, explicit notebook/completed-session links and concept reviews. Twelve official topic references are packaged; there is no account sync or lab runner. [Behavior and limits](docs/ACADEMY.md).
 

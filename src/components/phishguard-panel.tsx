@@ -1,4 +1,6 @@
 "use client";
+import { PhishguardResultBody } from "./phishguard-result-body";
+import { PhishguardHistoryPanel } from "./phishguard-history-panel";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import {
   phishguardExample,
@@ -12,7 +14,8 @@ export const PhishguardPanel = memo(function PhishguardPanel() {
     [pending, setPending] = useState(false),
     [error, setError] = useState(""),
     [message, setMessage] = useState(""),
-    [result, setResult] = useState<PhishguardResult>();
+    [result, setResult] = useState<PhishguardResult>(),
+    [sourceRevision, setSourceRevision] = useState(0);
   const generation = useRef(0),
     alive = useRef(true),
     controller = useRef<AbortController | null>(null),
@@ -30,6 +33,7 @@ export const PhishguardPanel = memo(function PhishguardPanel() {
     if (result) heading.current?.focus();
   }, [result]);
   function invalidate() {
+    setSourceRevision((v) => v + 1);
     generation.current++;
     controller.current?.abort();
     controller.current = null;
@@ -48,6 +52,7 @@ export const PhishguardPanel = memo(function PhishguardPanel() {
     );
   }
   async function analyze() {
+    setSourceRevision((v) => v + 1);
     const token = ++generation.current;
     controller.current?.abort();
     const requestController = new AbortController();
@@ -101,10 +106,12 @@ export const PhishguardPanel = memo(function PhishguardPanel() {
       </p>
       <p>
         Remove personal data, credentials, tokens and sensitive content before
-        submitting. The selected text goes only to the local server.
-        Inputs/results are temporary and are not written to the database,
-        backups or application logs. They are lost when leaving this screen or
-        reloading; browser and workstation memory may retain them.
+        submitting. The selected text goes only to the local server. Analysis is
+        temporary until you separately preview and explicitly save it. Saved
+        sanitized text/results and private reports remain local in unencrypted
+        backups with no automatic deletion. Unsaved fields/results are lost when
+        leaving this screen or reloading; browser and workstation memory may
+        retain them. Input and results are not written to application logs.
       </p>
       <form
         onSubmit={(e) => {
@@ -188,91 +195,13 @@ export const PhishguardPanel = memo(function PhishguardPanel() {
           <h3 id="phishguard-result-title" ref={heading} tabIndex={-1}>
             {result.summary}
           </h3>
-          <p>
-            Policy: {result.policy}. {result.indicators.length} configured
-            review indicators matched. Counts are not weighted scores or a
-            safety assessment.
-          </p>
-          <h4>Matched indicators and evidence</h4>
-          {!result.indicators.length && (
-            <p>
-              No configured indicators matched. An unfamiliar, encoded or
-              context-dependent threat may still be present.
-            </p>
-          )}
-          <ul>
-            {result.indicators.map((i) => (
-              <li key={i.id}>
-                <h5>{i.title}</h5>
-                <p>Category: {i.category}</p>
-                <p>
-                  Matched excerpt: <code>{i.evidence}</code>
-                </p>
-                <p>{i.explanation}</p>
-              </li>
-            ))}
-          </ul>
-          <h4>Parsed identity hostnames</h4>
-          <p>
-            From: {result.identities.fromDomain ?? "Unavailable or ambiguous"}
-          </p>
-          <p>
-            Reply-To:{" "}
-            {result.identities.replyToDomain ?? "Not supplied or ambiguous"}
-          </p>
-          <h4>Reported authentication claims — not verified</h4>
-          {!result.authentication.length && (
-            <p>No supported authentication headers supplied.</p>
-          )}
-          <ul>
-            {result.authentication.map((a, i) => (
-              <li key={i}>
-                <strong>{a.source}</strong>
-                <p>
-                  <code>{a.claim}</code>
-                </p>
-              </li>
-            ))}
-          </ul>
-          <h4>Defanged URL candidates from pasted body</h4>
-          <p>
-            Text only; no click-through links. At most 20 candidates. URL labels
-            and normalized hosts can differ. Decoding/inspection is
-            intentionally limited.
-          </p>
-          <ol>
-            {result.urls.map((u, i) => (
-              <li key={i}>
-                <code>{u.display}</code>
-                <p>
-                  Normalized hostname: <code>{u.host ?? "Unavailable"}</code>
-                </p>
-                <ul>
-                  {u.notes.map((n) => (
-                    <li key={n}>{n}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-          <h4>Unknowns and analysis limits</h4>
-          <ul>
-            {result.limitations.map((l) => (
-              <li key={l}>{l}</li>
-            ))}
-          </ul>
-          <h4>Suggested next steps</h4>
-          <ul>
-            {result.nextSteps.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
+          <PhishguardResultBody result={result} />
         </section>
       )}
-      <p className="small muted">
-        Saved history and private reports remain planned for GS-406; no email
-        content is retained by this feature.
-      </p>
+      <PhishguardHistoryPanel
+        sourceRevision={sourceRevision}
+        candidate={result ? { headers, body, sanitized: true } : null}
+      />
     </section>
   );
 });

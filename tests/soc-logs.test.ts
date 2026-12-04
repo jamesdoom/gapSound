@@ -369,7 +369,12 @@ it("upgrades genuine pre-log cases without rewriting snapshots/answers/results o
       now,
     );
     const before = await client.execute("SELECT * FROM soc_cases ORDER BY seq");
-    expect(await migrateDatabase(client)).toEqual(["0025", "0026", "0027"]);
+    expect(await migrateDatabase(client)).toEqual([
+      "0025",
+      "0026",
+      "0027",
+      "0028",
+    ]);
     expect(
       (await client.execute("SELECT * FROM soc_cases ORDER BY seq")).rows,
     ).toEqual(before.rows);

@@ -109,6 +109,60 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       return response.json();
     }
     const transientAnalysis = await analyzeTransient();
+    const retainedMarker = "GS406_RETAINED_RESTART_SAMPLE";
+    async function historyPost(data: unknown) {
+      const r = await context.request.post("/api/phishguard/history", {
+        headers: { Origin: baseURL },
+        data,
+      });
+      expect(r.ok()).toBe(true);
+      return r.json();
+    }
+    const retainedInput = {
+      headers: "From: desk@harbor-lantern.example",
+      body: retainedMarker + " Verify your password at https://review.example/",
+      sanitized: true,
+    };
+    const retainedPreview = await historyPost({
+      action: "preview",
+      title: "Restart saved PhishGuard sample",
+      input: retainedInput,
+    });
+    const retainedId = crypto.randomUUID();
+    await historyPost({
+      action: "save",
+      id: retainedId,
+      title: "Restart saved PhishGuard sample",
+      input: retainedInput,
+      previewHash: retainedPreview.previewHash,
+      reviewed: true,
+    });
+    const retainedAnalysisUrl = "/api/phishguard/history?id=" + retainedId;
+    const retainedAnalysisBefore = await (
+      await context.request.get(retainedAnalysisUrl)
+    ).json();
+    const reportPreview = await historyPost({
+      action: "report-preview",
+      analysisId: retainedId,
+      title: "Restart private report",
+      notes: "Synthetic retained notes",
+    });
+    const retainedReportId = crypto.randomUUID();
+    await historyPost({
+      action: "report",
+      id: retainedReportId,
+      analysisId: retainedId,
+      title: "Restart private report",
+      notes: "Synthetic retained notes",
+      previewHash: reportPreview.previewHash,
+      reviewed: true,
+    });
+    const retainedReportUrl =
+      "/api/phishguard/history?reportId=" + retainedReportId;
+    const retainedReportBefore = await (
+      await context.request.get(retainedReportUrl)
+    ).json();
+
     expect(JSON.stringify(transientAnalysis)).toContain(transientMarker);
 
     await page.goto("/");
@@ -901,6 +955,12 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       })
       .toBe(true);
     const secondPid = await start();
+    expect(
+      await (await context.request.get(retainedAnalysisUrl)).json(),
+    ).toEqual(retainedAnalysisBefore);
+    expect(await (await context.request.get(retainedReportUrl)).json()).toEqual(
+      retainedReportBefore,
+    );
     expect(await analyzeTransient()).toEqual(transientAnalysis);
     expect(log).not.toContain(transientMarker);
     expect(await workspaceRead()).toEqual(investigationBeforeRestart);
@@ -1188,6 +1248,37 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(log).not.toContain(transientMarker);
     env.GAPSOUND_DATA_DIR = restored;
     await start();
+    expect(
+      (await readFile(join(restored, "gapsound.db"))).includes(
+        Buffer.from(retainedMarker),
+      ),
+    ).toBe(true);
+    expect(
+      await (await context.request.get(retainedAnalysisUrl)).json(),
+    ).toEqual(retainedAnalysisBefore);
+    expect(await (await context.request.get(retainedReportUrl)).json()).toEqual(
+      retainedReportBefore,
+    );
+    const continuedPreview = await historyPost({
+      action: "report-preview",
+      analysisId: retainedId,
+      title: "Restored continued private report",
+      notes: "New report; earlier report unchanged",
+    });
+    await historyPost({
+      action: "report",
+      id: crypto.randomUUID(),
+      analysisId: retainedId,
+      title: "Restored continued private report",
+      notes: "New report; earlier report unchanged",
+      previewHash: continuedPreview.previewHash,
+      reviewed: true,
+    });
+    expect(await (await context.request.get(retainedReportUrl)).json()).toEqual(
+      retainedReportBefore,
+    );
+    expect(log).not.toContain(retainedMarker);
+
     expect(await analyzeTransient()).toEqual(transientAnalysis);
     expect(
       await (await context.request.get("/api/soc?id=" + socId)).json(),
