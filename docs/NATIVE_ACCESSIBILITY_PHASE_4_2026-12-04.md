@@ -1,6 +1,6 @@
 # Native defensive-tool accessibility — December 4, 2026
 
-Status: **native review underway; sample observations pending**. The user approved temporary Narrator testing when the review app is ready. The user reports the app opened in a separate window and Narrator on. Actual speech clarity, current contrast/zoom and restoration remain to be confirmed; no agent observation is inferred.
+Status: **representative native review passed December 4, 2026, user-operated/reported**. Speech, actual zoom, corrected layouts in Night sky/Desert and final settings restoration were confirmed by the user. No agent-observed speech or exhaustive accessibility certification is claimed.
 
 The gated disposable manual app at `http://127.0.0.1:3102` contains only original synthetic data: one completed captured-log SOC case with saved analyst report, one active advanced case, saved PhishGuard analysis/report and a defensive study deck/note/concept/card. Normal startup and ordinary e2e seeding do not run this manual-only fixture. All seed writes use its passed database, source cooldowns prevent routine live refresh and personal port-3000 data is untouched.
 
@@ -20,7 +20,7 @@ With Narrator off, inspect populated SOC/log/journal, PhishGuard report/preview 
 
 Apply Windows Night sky, then Desert. In the same populated views check text, selected choices, disabled/review controls, read-only source fields, disclosures and keyboard focus. Restore the original contrast setting and Narrator off; confirm actual restoration.
 
-Actual zoom finding: passed, user-operated/reported. Asked to review populated SOC, PhishGuard and learning views at actual 200%/400% browser zoom, the user replied “It looks as expected.” Contrast-theme checks and explicit final restoration confirmation remain pending.
+Actual zoom finding: passed, user-operated/reported. Asked to review populated SOC, PhishGuard and learning views at actual 200%/400% browser zoom, the user replied “It looks as expected.” The final corrected layouts passed Night sky and Desert, and the user explicitly confirmed Contrast themes None, browser zoom 100% and Narrator off restored.
 
 ## Evidence record
 
@@ -33,8 +33,8 @@ Actual zoom finding: passed, user-operated/reported. Asked to review populated S
 | PhishGuard speech sample                       | Passed, user-operated/reported: “It sounds great” in response to the two requested samples |
 | Learning connection speech sample              | Passed, user-operated/reported in the same response                                        |
 | Native 200%/400% zoom                          | Passed, user-operated/reported: “It looks as expected”                                     |
-| Night sky and Desert                           | Pending                                                                                    |
-| Narrator off, zoom/contrast restored           | Pending                                                                                    |
+| Night sky and Desert                           | Passed, user-operated/reported                                                             |
+| Narrator off, zoom/contrast restored           | Confirmed: off / 100% / None                                                               |
 
 Representative passes will be recorded as user-reported when supplied; this is not exhaustive accessibility certification. Automated evidence remains separate in [Phase 4 acceptance](PHASE_4_ACCEPTANCE.md).
 
@@ -42,7 +42,7 @@ Readiness report: user stated “app opened in separate window and narrator on.�
 
 ## Native layout issue and focused correction
 
-During contrast review the user supplied a screenshot showing inline learning-form labels, a narrow textarea and touching field groups, then requested correction and stated it was the only issue found. N42 is not yet passed. The learning editor now has separate source/authoring/review sections, grid-stacked labels, full-width textareas and explicit field/section spacing using the existing system-color palette. Field names, data flow and behavior are unchanged.
+During contrast review the user supplied a screenshot showing inline learning-form labels, a narrow textarea and touching field groups, then requested correction and stated it was the only issue found. N42 was held open until the corrected-layout recheck recorded below. The learning editor now has separate source/authoring/review sections, grid-stacked labels, full-width textareas and explicit field/section spacing using the existing system-color palette. Field names, data flow and behavior are unchanged.
 
 Automated geometry/reflow checks cover notebook/review/card destinations at 1280/320/240px in normal, forced-dark and forced-light modes, with draft preservation and axe checks. The agent inspected a synthetic forced-light render; this is not a substitute for the user's Windows theme recheck. The existing manual workspace and saved synthetic records were preserved through the test-owned review-server restart. The user is asked to refresh and recheck the corrected section in Night sky/Desert and explicitly confirm None, 100% and Narrator off restoration.
 
@@ -52,4 +52,8 @@ Further screenshot follow-up: PhishGuard textareas and ThreatLens/quiz action/hi
 
 Latest screenshot follow-up also covers CVE research, ATT&CK catalog, learning queues/analytics and spaced card review. Shared scoped spacing now separates disclosures, record fields and action rows. Synthetic render review additionally found dark status badge fills under the light forced-color palette; Canvas backgrounds and a computed-color regression correct them. All 19 related final-artifact browser cases, relevant components, build, lint and typecheck pass. Earlier commits 3b368d7 and 84c9b54 passed exact hosted CI; the latest runtime changes still require their own run. Final native review/restoration remains open.
 
-Further attached screenshots extended the correction to ATT&CK filter-toggle alignment, outer CyberRecall/Scenario quiz section spacing and local AI-settings action rows. The redundant quiz frame is replaced by a divider; labels/handlers and disabled live-AI policy are unchanged. Regression coverage now includes the whole authoring/quiz roots and 1600px filter layout as well as narrower sizes. Native final confirmation/restoration remains pending.
+Further attached screenshots extended the correction to ATT&CK filter-toggle alignment, outer CyberRecall/Scenario quiz section spacing and local AI-settings action rows. The redundant quiz frame is replaced by a divider; labels/handlers and disabled live-AI policy are unchanged. Regression coverage now includes the whole authoring/quiz roots and 1600px filter layout as well as narrower sizes. Native final confirmation/restoration subsequently passed as recorded below.
+
+## Final user signoff
+
+After all screenshot-driven corrections were live, the user confirmed: “corrected layouts pass in Night sky and Desert, and I have restored Contrast themes None, browser zoom 100% and Narrator off”. Together with the earlier actual 200%/400% zoom and representative speech observations, N41 and N42 are passed. The screenshot reports above are the defect/fix history; they were not counted as passes before this explicit confirmation.

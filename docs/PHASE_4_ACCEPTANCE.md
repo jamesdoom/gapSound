@@ -1,6 +1,6 @@
 # Phase 4 defensive-tools acceptance — GS-408
 
-Status: engineering acceptance and representative native review **in progress**. The user authorized GS-401–GS-408 and temporary Narrator testing when the review app is ready. Phase 4 is not closed until the gates below are met. Phase 2 live-AI requirements remain separately deferred/open.
+Status: **scoped local Phase 4 acceptance completed December 4, 2026**. GS-401–GS-408 are accepted within the retained limits below. Representative native speech, actual zoom, corrected Night sky/Desert layouts and explicit settings restoration passed, user-operated/reported. Exact final runtime `98f142cce91527db150c48d81d75e90010ff3f1d` passed [hosted CI](https://github.com/jamesdoom/gapSound/actions/runs/47401149899). Phase 2 live-AI requirements remain separately deferred/open; Phase 5 is not authorized.
 
 ## Requirement/evidence matrix
 
@@ -34,11 +34,11 @@ Focused corrected component and defensive-fixture tests passed (four cases). All
 
 ## Native and hosted closure gates
 
-| Gate                                      | Status                                           | Closure condition                                                                                                                                                                               |
-| ----------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| N41 Representative defensive speech       | Passed, user-operated/reported                   | User listening observations for SOC hints/fields/feedback, PhishGuard result/retention/report review and study-preview/creation labels; fix any reported gaps.                                  |
-| N42 Native zoom, contrast and restoration | Pending corrected-layout recheck/restoration     | Populated defensive views at actual 200%/400% browser zoom; Night sky/Desert theme focus/selected/disabled/read-only states; restore original settings and Narrator off.                        |
-| C41 Exact acceptance implementation       | Initial checkpoint passed; layout-fix CI pending | Initial acceptance implementation ea811e274273ac71b02f99e8bf8ad29e99d750bf passed run 47389834736. The later native layout correction needs its own successful exact hosted run before closure. |
+| Gate                                      | Status                         | Closure condition                                                                                                                                                                                                          |
+| ----------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| N41 Representative defensive speech       | Passed, user-operated/reported | User listening observations for SOC hints/fields/feedback, PhishGuard result/retention/report review and study-preview/creation labels; fix any reported gaps.                                                             |
+| N42 Native zoom, contrast and restoration | Passed, user-operated/reported | Earlier actual 200%/400% zoom passed; final corrected layouts passed Night sky and Desert. User explicitly restored None, 100% zoom and Narrator off.                                                                      |
+| C41 Exact acceptance implementation       | Passed                         | Final runtime `98f142cce91527db150c48d81d75e90010ff3f1d` passed [run 47401149899](https://github.com/jamesdoom/gapSound/actions/runs/47401149899), including full tests, build, browser checks, secret scanning and audit. |
 
 [Native checklist and actual observations](NATIVE_ACCESSIBILITY_PHASE_4_2026-12-04.md) distinguish user-reported speech/theme/zoom from automated axe, viewport and forced-color emulation. The review app is synthetic at `http://127.0.0.1:3102`; personal development at port 3000 stays untouched. The gated fixture seeds completed captured-log SOC work, an active advanced case, saved PhishGuard records and authored study copies with no real source requests.
 
@@ -57,3 +57,7 @@ Further screenshot follow-up: PhishGuard textareas and ThreatLens/quiz action/hi
 Latest screenshot follow-up also covers CVE research, ATT&CK catalog, learning queues/analytics and spaced card review. Shared scoped spacing now separates disclosures, record fields and action rows. Synthetic render review additionally found dark status badge fills under the light forced-color palette; Canvas backgrounds and a computed-color regression correct them. All 19 related final-artifact browser cases, relevant components, build, lint and typecheck pass. Earlier commits 3b368d7 and 84c9b54 passed exact hosted CI; the latest runtime changes still require their own run. Final native review/restoration remains open.
 
 Further attached screenshots extended the correction to ATT&CK filter-toggle alignment, outer CyberRecall/Scenario quiz section spacing and local AI-settings action rows. The redundant quiz frame is replaced by a divider; labels/handlers and disabled live-AI policy are unchanged. Regression coverage now includes the whole authoring/quiz roots and 1600px filter layout as well as narrower sizes. Native final confirmation/restoration remains pending.
+
+## Final closure
+
+All reported spacing, radio alignment, nested-frame and forced-color badge defects were corrected and verified together. Final related local run: 21 browser/HTTP cases passed; build, strict lint, standalone typecheck, relevant component tests and secret scan passed. Full exact-runtime hosted CI passed. The follow-up closure commit changes documentation only; no separate runtime change is implied. Earlier pending statements in the follow-up history describe the gates before the final user signoff and CI success.

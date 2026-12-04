@@ -1,6 +1,6 @@
 # Changelog
 
-## GS-408 defensive-tools acceptance — in progress 2026-12-04
+## GS-408 defensive-tools acceptance — completed 2026-12-04
 
 - Aligned filter toggles and spaced outer CyberRecall/quiz and local AI-settings sections, reducing repeated panel nesting.
 
@@ -12,10 +12,10 @@
 
 - Corrected the user-reported learning-form crowding: stacked labels, full-width textareas and separated source/authoring/review sections, with geometry/contrast regression coverage.
 
-- Added the requirement/evidence matrix and explicit native/exact-hosted closure gates.
+- Completed the requirement/evidence matrix, user-reported native speech/zoom/contrast and settings restoration; exact final runtime CI passed.
 - Corrected an immediate PhishGuard focus assertion to wait for the same committed focus effect; no assertion or timeout relaxation.
 - Added an isolated synthetic defensive native-review fixture and integrity/privacy regression.
-- Verified the private acceptance checkpoint and unchanged dependency-peer limitation; native findings remain pending.
+- Verified the private acceptance checkpoint and unchanged dependency-peer limitation; native findings and screenshot-driven corrections are resolved.
 
 ## GS-407 defensive training and learning connections — 2026-12-04
 

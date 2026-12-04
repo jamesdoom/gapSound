@@ -34,7 +34,7 @@ The user authorized the [local learning-platform plan](docs/PHASE_3_ROADMAP.md) 
 
 ## Phase 4 — local defensive tools
 
-The user requested the [eight-update roadmap](docs/PHASE_4_ROADMAP.md), then explicitly authorized GS-401 and then GS-402, GS-403, GS-404, GS-405, GS-406 and GS-407. All seven are implemented within their documented scope; GS-408 acceptance is authorized and in progress. GS-407 hosted test timing is corrected during acceptance; native and exact acceptance-CI gates remain open. No later slice, live AI, paid service, real infrastructure connection or executable lab is authorized.
+The user requested the [eight-update roadmap](docs/PHASE_4_ROADMAP.md), then explicitly authorized GS-401 and then GS-402, GS-403, GS-404, GS-405, GS-406 and GS-407. All eight are completed within their documented local scope. GS-408 includes corrected screenshot-driven layouts, user-confirmed representative native checks/settings restoration and successful exact final-runtime CI. No later slice, live AI, paid service, real infrastructure connection or executable lab is authorized.
 
 | ID     | Update                                          | Status                                                                                                                                                                     |
 | ------ | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -45,7 +45,7 @@ The user requested the [eight-update roadmap](docs/PHASE_4_ROADMAP.md), then exp
 | GS-405 | PhishGuard local analysis                       | Completed: temporary sanitized text/header heuristics, defanged URL evidence and explicit unverified authentication/unknowns; see docs/PHISHGUARD.md                       |
 | GS-406 | PhishGuard history and reports                  | Completed: user-selected explicit retention, exact-content previews, immutable saved analyses/reports and bounded private JSON; see docs/PHISHGUARD_HISTORY.md             |
 | GS-407 | Training and learning connections               | Completed: reviewed metadata-only source provenance, authored notebook/concept/card copies, atomic receipts and no duplicated grading/time; see docs/DEFENSIVE_LEARNING.md |
-| GS-408 | Defensive-tools acceptance                      | In progress: release checks, focus-test CI correction and synthetic native fixture; native/exact-CI gates open; see docs/PHASE_4_ACCEPTANCE.md                             |
+| GS-408 | Defensive-tools acceptance                      | Completed December 4: release/security/recovery checks, corrected layouts, user-reported native N41/N42 and exact runtime CI passed; see docs/PHASE_4_ACCEPTANCE.md        |
 
 ## Phase 2 implementation record
 
