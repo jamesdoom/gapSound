@@ -65,3 +65,9 @@ No credentials, privileged installation, public deployment or security relaxatio
 ## Native progress correction — November 30
 
 Native Desert exposed a missing fill that earlier emulation did not reproduce. The final named ARIA progressbar has explicit min/now/max and minutes value text, with a clamped proportional aria-hidden fill. Canvas/CanvasText styling remains subject to automatic forced-color adjustment. Native Desert/Night sky, normal palette and final 200%/400% views were checked; None/100% were restored. Browser regressions assert accessible value, painted geometry and distinct fill/track colors across profiles. Representative visual N02 is complete; N01 subsequently completed with user-confirmed scan reading of a complete visible minutes-based summary. Narrator still read the bar itself only as a percentage; the summary provides its full context without relying on that metadata. See the detailed native record for scope and failed prototypes.
+
+## GS-501 native disclosure styling — December 7, 2026
+
+Existing details/summary controls share 48px minimum-height padded rows, borders/backgrounds, larger native markers and visible hover/open/focus cues. Open/closed state remains browser-owned; summary labels, focus order and Enter/Space behavior are unchanged. Windows contrast palettes use ButtonFace/ButtonText/Highlight. This adds no runtime JavaScript or icon text to accessible names.
+
+Browser regression covers actual nested quiz-history disclosures, wrapped labels and unsaved drafts at 1280/320/240 CSS pixels in normal and forced-dark/light emulation. It checks row-padding clicks, keyboard toggles/focus, target and marker size, nested state, reflow and axe. Captured synthetic images were visually reviewed. These checks do not claim new native screen-reader speech, actual zoom or Windows theme signoff; representative native Phase 5 release acceptance remains GS-508.

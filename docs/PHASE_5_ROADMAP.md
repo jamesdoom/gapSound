@@ -1,6 +1,6 @@
 # Phase 5 — application and AI security learning roadmap
 
-Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. This document authorizes planning only; each implementation update starts when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
+Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. The roadmap request authorized planning only. The user subsequently authorized GS-501 on December 7; later implementation updates start only when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
 
 ## Update sequence
 
@@ -26,3 +26,9 @@ GS-501 is first because the user identified disclosure arrows as difficult to re
 Running code, installing sandbox/container infrastructure, starting vulnerable targets, uploading real logs/mail/files, testing external systems, connecting live models, purchasing services and public deployment are outside this roadmap's implementation scope. The isolated-lab architecture is documented as a future design, not delivered execution. Any later execution or live integration requires a separate concrete proposal and approval. No account funding or automatic spending is planned.
 
 Phase 4 remains completed under its [acceptance record](PHASE_4_ACCEPTANCE.md). This roadmap does not close the deferred [Phase 2 live-AI gates](PHASE_2_ACCEPTANCE.md), authorize Phase 6 or broaden the local single-user trust boundary.
+
+## GS-501 implementation record
+
+Completed December 7: shared CSS preserves native details/summary markers, semantic names and keyboard toggling while adding padded bordered rows, larger markers, hover/open cues and visible focus. Existing disclosures and content remain in place; no custom expand handler or new component is introduced. Verification and limitations are recorded in HANDOFF.md and [accessibility notes](ACCESSIBILITY.md).
+
+GS-501 local verification passed: 420 unit/component tests, all 177 browser/HTTP cases, typecheck, strict lint, production build, redacted secret scan and documentation checks. The nine disclosure regressions archive their own synthetic quiz fixtures; an initial shared-fixture collision was corrected without changing product behavior or weakening assertions. No fresh native speech/theme certification or new hosted CI result is claimed. GS-502 remains planned.

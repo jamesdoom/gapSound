@@ -1,5 +1,10 @@
 # Changelog
 
+## GS-501 disclosure visibility — 2026-12-07
+
+- Added padded bordered native disclosure rows, larger markers, hover/open cues and clear keyboard focus across existing screens.
+- Preserved native keyboard semantics, accessible labels and nested/unsaved editor state; added normal/forced-color reflow and interaction regressions.
+
 ## GS-408 defensive-tools acceptance — completed 2026-12-04
 
 - Aligned filter toggles and spaced outer CyberRecall/quiz and local AI-settings sections, reducing repeated panel nesting.

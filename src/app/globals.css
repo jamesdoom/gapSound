@@ -1066,7 +1066,40 @@ footer {
   margin-top: 24px;
 }
 summary {
+  display: list-item;
+  list-style-position: inside;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
   cursor: pointer;
+}
+summary::marker {
+  color: var(--accent);
+  font-size: 1.25em;
+}
+summary:hover,
+details[open] > summary {
+  border-color: var(--accent);
+}
+summary:hover {
+  background: var(--panel);
+}
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+details[open] > summary {
+  margin-block-end: 12px;
+}
+details + details {
+  margin-block-start: 12px;
 }
 .briefing-content p {
   overflow-wrap: anywhere;
@@ -1475,4 +1508,23 @@ summary {
   border-block-start: 1px solid var(--border);
   border-radius: 0;
   background: transparent;
+}
+
+@media (forced-colors: active) {
+  summary,
+  summary:hover {
+    color: ButtonText;
+    background: ButtonFace;
+    border-color: ButtonText;
+  }
+  summary::marker {
+    color: ButtonText;
+  }
+  summary:hover,
+  details[open] > summary {
+    border-color: Highlight;
+  }
+  summary:focus-visible {
+    outline-color: Highlight;
+  }
 }
