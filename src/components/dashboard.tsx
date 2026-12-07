@@ -16,6 +16,7 @@ import { AcademyPanel } from "./academy-panel";
 import { LearningPanel } from "./learning-panel";
 import { PhishguardPanel } from "./phishguard-panel";
 import { DefensiveLearningPanel } from "./defensive-learning-panel";
+import { SentinelPanel } from "./sentinel-panel";
 import { VulnLabPanel } from "./vulnlab-panel";
 import { SocPanel } from "./soc-panel";
 import { RecallPanel } from "./recall-panel";
@@ -55,12 +56,12 @@ const nav = [
   { title: "Research Notebook", icon: FileText },
   { title: "SOC Simulator", icon: Shield },
   { title: "VulnLab", icon: Shield },
+  { title: "LLM Sentinel", icon: Shield },
   { title: "PhishGuard", icon: ShieldAlert },
   { title: "Learning connections", icon: Target },
   { title: "Analytics", icon: Target },
   { title: "Settings", icon: Settings },
 ];
-const planned = ["LLM Sentinel"];
 function localDay(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
@@ -731,15 +732,6 @@ export function Dashboard() {
         </nav>
         {!collapsed && (
           <>
-            <div className="nav-label planned-label">ON THE ROADMAP</div>
-            <div className="planned">
-              {planned.map((name) => (
-                <div key={name}>
-                  <span>{name}</span>
-                  <span className="small">Planned</span>
-                </div>
-              ))}
-            </div>
             <div className="sidebar-foot">
               <Shield size={18} />
               <div>
@@ -986,6 +978,7 @@ export function Dashboard() {
             <SocPanel onLearning={openDefensiveLearning} />
           )}
           {page === "VulnLab" && <VulnLabPanel />}
+          {page === "LLM Sentinel" && <SentinelPanel />}
           {page === "PhishGuard" && (
             <PhishguardPanel onLearning={openDefensiveLearning} />
           )}

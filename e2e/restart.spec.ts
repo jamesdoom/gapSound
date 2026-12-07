@@ -990,6 +990,31 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     const socBefore = await (
       await context.request.get("/api/soc?id=" + socId)
     ).json();
+    const sentinelId = crypto.randomUUID();
+    const sentinelPost = async (data: unknown) => {
+      const response = await context.request.post("/api/sentinel", {
+        headers: { Origin: baseURL },
+        data,
+      });
+      expect(response.ok()).toBe(true);
+      return response.json();
+    };
+    const sentinelRead = async () =>
+      (await context.request.get("/api/sentinel?id=" + sentinelId)).json();
+    await sentinelPost({
+      action: "start",
+      id: sentinelId,
+      scenarioId: "retrieval-instruction",
+      scenarioVersion: 1,
+    });
+    await sentinelPost({
+      action: "save",
+      id: crypto.randomUUID(),
+      caseId: sentinelId,
+      revision: 1,
+      answers: { boundary: "data-authority" },
+    });
+    const sentinelBefore = await sentinelRead();
     const vulnLabId = crypto.randomUUID();
     async function vulnLabPost(data: unknown) {
       const response = await context.request.post("/api/vulnlab", {
@@ -1139,6 +1164,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       notebookReportBefore,
     );
     expect(await vulnLabRead()).toEqual(vulnLabBefore);
+    expect(await sentinelRead()).toEqual(sentinelBefore);
     expect(await studyRead()).toEqual(studyBefore);
     expect(
       await (await context.request.get(retainedAnalysisUrl)).json(),
@@ -1438,6 +1464,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       notebookReportBefore,
     );
     expect(await vulnLabRead()).toEqual(vulnLabBefore);
+    expect(await sentinelRead()).toEqual(sentinelBefore);
     await vulnLabPost({
       action: "submit",
       id: crypto.randomUUID(),
@@ -1450,6 +1477,24 @@ test("full Next.js restart preserves the complete personal workspace", async ({
         limits: "unknown",
       },
     });
+    await sentinelPost({
+      action: "submit",
+      id: crypto.randomUUID(),
+      caseId: sentinelId,
+      revision: 2,
+      answers: {
+        boundary: "data-authority",
+        mitigation: "enforce",
+        limits: "unmeasured",
+      },
+    });
+    expect((await sentinelRead()).view.result).toMatchObject({
+      correct: 3,
+      total: 3,
+    });
+    expect((await sentinelRead()).view.scenario.evidence).toEqual(
+      sentinelBefore.view.scenario.evidence,
+    );
     const vulnLabFinished = await vulnLabRead();
     expect(vulnLabFinished.view.status).toBe("completed");
     expect(vulnLabFinished.view.result.correct).toBe(4);

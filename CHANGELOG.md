@@ -1,5 +1,11 @@
 # Changelog
 
+## GS-505 LLM Sentinel static foundation — 2026-12-07
+
+- Added original static prompt-injection and restricted-field disclosure exercises with explicit trust boundaries and labeled authored responses.
+- Added recoverable explicit saved choices, frozen authored feedback, strict local API and retained case history.
+- Added additive migration 0033 and privacy, corruption, recovery, accessibility and restart/restore coverage.
+
 ## GS-504 VulnLab findings and remediation notebook — 2026-12-07
 
 - Added explicit private notebook saves, immutable versions and validated frozen-code line references.

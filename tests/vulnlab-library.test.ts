@@ -249,7 +249,7 @@ it("upgrades genuine pre-hint VulnLab cases without rewriting frozen versions, a
     const before = (
       await client.execute("SELECT * FROM vulnlab_cases ORDER BY seq")
     ).rows;
-    expect(await migrateDatabase(client)).toEqual(["0031", "0032"]);
+    expect(await migrateDatabase(client)).toEqual(["0031", "0032", "0033"]);
     expect(
       (await client.execute("SELECT * FROM vulnlab_cases ORDER BY seq")).rows,
     ).toEqual(before);

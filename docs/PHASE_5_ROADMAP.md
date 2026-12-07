@@ -1,6 +1,6 @@
 # Phase 5 — application and AI security learning roadmap
 
-Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. The roadmap request authorized planning only. The user subsequently authorized GS-501 through GS-504 on December 7; later implementation updates start only when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
+Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. The roadmap request authorized planning only. The user subsequently authorized GS-501 through GS-505 on December 7; later implementation updates start only when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
 
 ## Update sequence
 
@@ -48,3 +48,9 @@ GS-503 final local verification passed: all 435 unit/component tests and 181 bro
 ## GS-504 implementation record
 
 Completed December 7: [private VulnLab findings and remediation](VULNLAB.md) with explicit saved/versioned notes, frozen snippet/line references, saved-only report previews, renewed exact review and immutable private JSON reports. Existing explicit-save unencrypted backup retention is reused; no automatic source/key/score copying, code execution or provider is added. Verification is in HANDOFF.md.
+
+## GS-505 implementation record
+
+Completed December 7: [LLM Sentinel static foundation](LLM_SENTINEL.md), two original fictional cases with labeled trust boundaries and authored example responses. Explicit retained selections, frozen feedback, independent case history and bounded retries/revisions reuse the existing private unencrypted backup policy. No live model, provider, URL fetch or execution. GS-506 remains planned.
+
+Final GS-505 local checks passed: 457 unit/component tests across 84 files, 192 browser/HTTP cases, production build, strict lint, standalone typecheck, redacted secret scan and documentation checks. Actual restart/restore and uncertain committed start/save/submit recovery passed. Native release acceptance remains GS-508; no new hosted CI result is claimed. GS-506 remains planned until requested.

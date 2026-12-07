@@ -11,6 +11,7 @@ const screens = [
   "CyberRecall",
   "Research Notebook",
   "SOC Simulator",
+  "LLM Sentinel",
   "PhishGuard",
   "Learning connections",
   "Analytics",

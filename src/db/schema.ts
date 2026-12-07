@@ -754,3 +754,28 @@ export const vulnLabNotebookActions = sqliteTable("vulnlab_notebook_actions", {
   reportId: text("report_id").references(() => vulnLabReports.id),
   createdAt: text("created_at").notNull(),
 });
+
+export const sentinelCases = sqliteTable("sentinel_cases", {
+  seq: integer("seq").primaryKey({ autoIncrement: true }),
+  id: text("id").notNull().unique(),
+  scenarioId: text("scenario_id").notNull(),
+  scenarioVersion: integer("scenario_version").notNull(),
+  snapshot: text("snapshot").notNull(),
+  snapshotHash: text("snapshot_hash").notNull(),
+  answers: text("answers").notNull(),
+  result: text("result"),
+  revision: integer("revision").notNull(),
+  status: text("status").notNull(),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+
+export const sentinelActions = sqliteTable("sentinel_actions", {
+  id: text("id").primaryKey(),
+  caseId: text("case_id")
+    .notNull()
+    .references(() => sentinelCases.id),
+  kind: text("kind").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});
