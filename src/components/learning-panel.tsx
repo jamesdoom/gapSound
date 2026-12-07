@@ -1,4 +1,5 @@
 "use client";
+import { defensiveSourceLabels } from "@/lib/defensive-learning";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { readLearning } from "@/services/learning";
 type Data = Awaited<ReturnType<typeof readLearning>>;
@@ -156,6 +157,88 @@ export const LearningPanel = memo(function LearningPanel({
               Next deck queues
             </button>
           </div>
+          {data.staticStudies && (
+            <section
+              aria-label="Static application and AI security progress"
+              className="spaced-review"
+            >
+              <h3>Static application and AI security activity</h3>
+              <p>
+                Read-only counts across all retained cases, including retakes
+                and ended cases. No mastery, real-model protection or training
+                time is inferred. Refresh after saving study work.
+              </p>
+              {(
+                [
+                  { key: "vulnlab", label: "VulnLab" },
+                  { key: "sentinel", label: "LLM Sentinel" },
+                ] as const
+              ).map((m) => (
+                <div key={m.key}>
+                  <h4>{m.label}</h4>
+                  <p>
+                    {data.staticStudies[m.key].completed} completed of{" "}
+                    {data.staticStudies[m.key].retained} retained cases;{" "}
+                    {data.staticStudies[m.key].active} active;{" "}
+                    {data.staticStudies[m.key].ended} ended without grading.
+                  </p>
+                  {analytics && (
+                    <p>
+                      Completed-case authored choices:{" "}
+                      {data.staticStudies[m.key].correct} correct of{" "}
+                      {data.staticStudies[m.key].questions} submitted choices.
+                      Active/ended cases are excluded from this denominator;
+                      retakes are separate observations.
+                    </p>
+                  )}
+                </div>
+              ))}
+              <p>
+                VulnLab notebooks: {data.staticStudies.notebooks.cases} cases
+                with saved notes, {data.staticStudies.notebooks.versions}{" "}
+                immutable versions and {data.staticStudies.notebooks.reports}{" "}
+                private reports. Versions/reports are records, not extra
+                completed cases.
+              </p>
+              <p>
+                Sentinel evaluations: {data.staticStudies.evaluations.cases}{" "}
+                cases with saved evaluations;{" "}
+                {data.staticStudies.evaluations.versions} retained versions.
+                Latest versions only: {data.staticStudies.evaluations.needsWork}{" "}
+                needs work, {data.staticStudies.evaluations.partial} partial,{" "}
+                {data.staticStudies.evaluations.confident} confident,{" "}
+                {data.staticStudies.evaluations.unreviewed} not reviewed, out of{" "}
+                {data.staticStudies.evaluations.criteria} rubric criteria. These
+                are written self-reports, separate from authored-key results;
+                earlier versions do not add ratings.
+              </p>
+              <h4>Reviewed study connections</h4>
+              <p>
+                {data.staticStudies.connections.reduce(
+                  (n, c) => n + c.total,
+                  0,
+                )}{" "}
+                explicit copies from these modules across all retained
+                provenance. Copies can later change or become unavailable;
+                counts do not certify their current state.
+              </p>
+              <ul>
+                {data.staticStudies.connections.map((c) => (
+                  <li key={c.sourceKind + ":" + c.targetKind}>
+                    {defensiveSourceLabels[c.sourceKind]} →{" "}
+                    {
+                      {
+                        notebook: "Research Notebook note",
+                        review: "Manual concept review",
+                        card: "CyberRecall card",
+                      }[c.targetKind]
+                    }
+                    : {c.total}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {analytics && (
             <>
               <h3>Completed study time</h3>

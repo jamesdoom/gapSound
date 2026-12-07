@@ -26,7 +26,7 @@ function bounded(value: unknown, limit: number) {
     );
   return text;
 }
-type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
+type Tx = Pick<typeof db, "select">;
 async function source(tx: Tx, caseId: string) {
   const [row] = await tx
     .select({
@@ -243,4 +243,34 @@ export async function saveSentinelEvaluation(
     });
     return { caseId: v.caseId, revision };
   });
+}
+
+// Validated latest-version metadata without entering a nested transaction.
+export async function readSentinelEvaluationMetadata(caseId: string, tx: Tx) {
+  const s = await source(tx, caseId);
+  const [row] = await tx
+    .select()
+    .from(versions)
+    .where(eq(versions.caseId, caseId))
+    .orderBy(desc(versions.revision))
+    .limit(1);
+  if (!row)
+    throw new SentinelError(
+      "Save a Sentinel evaluation before connecting it.",
+      404,
+    );
+  const saved = decoded(row, s);
+  return {
+    title: s.scenario.title,
+    version:
+      "evaluation revision " +
+      saved.revision +
+      "; scenario " +
+      s.scenario.id +
+      " v" +
+      s.scenario.version +
+      "; " +
+      s.rubric.version,
+    fingerprint: hash(JSON.stringify(saved)),
+  };
 }

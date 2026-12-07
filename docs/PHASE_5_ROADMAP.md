@@ -1,6 +1,6 @@
 # Phase 5 — application and AI security learning roadmap
 
-Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. The roadmap request authorized planning only. The user subsequently authorized GS-501 through GS-506 on December 7; later implementation updates start only when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
+Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. The roadmap request authorized planning only. The user subsequently authorized GS-501 through GS-507 on December 7; later implementation updates start only when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
 
 ## Update sequence
 
@@ -60,3 +60,9 @@ Final GS-505 local checks passed: 457 unit/component tests across 84 files, 192 
 Completed December 7: original comparative rubric versions and an intermediate tool/output case, four evidence-linked rubric areas, private explicit immutable self-assessment/annotation versions and three ordered hints. Foundation v1 cases remain unchanged. Written self-reports are separate from authored-choice grades; no real model protection is measured. Retention, limits and boundaries are documented in LLM_SENTINEL.md. GS-507 remains planned.
 
 Final GS-506 local verification passed: all 466 unit/component tests across 86 files and all 194 browser/HTTP cases, production build, strict lint, standalone typecheck, redacted secret scan and documentation checks. Both original foundation hashes are unchanged; actual restart/restored-backup evaluation/hint continuation passed. Native acceptance remains GS-508 and no fresh hosted CI result is claimed. GS-507 remains planned until requested.
+
+## GS-507 implementation record
+
+Completed December 7: reuse reviewed metadata-only learning connections for five saved VulnLab/Sentinel source types, with validated source fingerprints/current-source status and manually authored notebook/concept/card content. Read-only activity counts separate completed authored-key scores, latest written self-reports and record/connection counts. Retention follows the existing private explicit-save policy. No body/key/score copying, grading, schedule mutation, inferred minutes or live provider is added. GS-508 remains planned.
+
+Final GS-507 local verification passed: 470 unit/component tests across 87 files, all 195 browser/HTTP cases, final production build, strict lint, standalone typecheck, redacted secret scan and documentation checks. Old ledger rows/receipts and sequence order were preserved by migration; actual restart/restore continued new copies with unchanged frozen provenance. Native and exact release CI acceptance remain GS-508; no new native or hosted CI pass is claimed. GS-508 remains planned until requested.

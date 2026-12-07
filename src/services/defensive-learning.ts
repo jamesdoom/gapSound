@@ -1,8 +1,19 @@
+import { validateVulnLabCase } from "./vulnlab";
+import { validateSentinelCase } from "./sentinel";
+import {
+  readVulnLabNotebookMetadata,
+  readVulnLabReportMetadata,
+} from "./vulnlab-notebook";
+import { readSentinelEvaluationMetadata } from "./sentinel-evaluation";
 import { createHash } from "node:crypto";
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "../db";
 import {
+  vulnLabCases,
+  vulnLabNotebooks,
+  vulnLabReports,
+  sentinelCases,
   socCases,
   socWorkspaces,
   socReports,
@@ -73,7 +84,58 @@ async function source(
     version: string,
     assessment: DefensiveSource["assessment"],
     content: unknown;
-  if (selection.kind === "soc-case") {
+  if (selection.kind === "vulnlab-case" || selection.kind === "sentinel-case") {
+    const table =
+      selection.kind === "vulnlab-case" ? vulnLabCases : sentinelCases;
+    const [row] = await tx
+      .select()
+      .from(table)
+      .where(eq(table.id, selection.id));
+    if (!row || row.status !== "completed")
+      throw new DefensiveLearningError(
+        "Choose a completed authored static case.",
+        404,
+      );
+    const validated =
+      selection.kind === "vulnlab-case"
+        ? validateVulnLabCase(row)
+        : validateSentinelCase(row);
+    title = validated.scenario.title;
+    version =
+      "scenario " +
+      validated.scenario.id +
+      " v" +
+      validated.scenario.version +
+      "; case revision " +
+      row.revision +
+      "; " +
+      validated.scenario.policy;
+    assessment = "authored-key";
+    content = row;
+  } else if (
+    selection.kind === "vulnlab-notebook" ||
+    selection.kind === "sentinel-evaluation"
+  ) {
+    const metadata =
+      selection.kind === "vulnlab-notebook"
+        ? await readVulnLabNotebookMetadata(selection.id, tx)
+        : await readSentinelEvaluationMetadata(selection.id, tx);
+    return defensiveSource.parse({
+      ...selection,
+      ...metadata,
+      assessment:
+        selection.kind === "sentinel-evaluation"
+          ? "self-assessment"
+          : "analyst",
+    });
+  } else if (selection.kind === "vulnlab-report") {
+    const metadata = await readVulnLabReportMetadata(selection.id, tx);
+    return defensiveSource.parse({
+      ...selection,
+      ...metadata,
+      assessment: "analyst",
+    });
+  } else if (selection.kind === "soc-case") {
     const [row] = await tx
       .select()
       .from(socCases)
@@ -237,6 +299,36 @@ async function preview(
   return { snapshot, previewHash: hash(snapshot) };
 }
 const configs = {
+  "vulnlab-case": {
+    table: vulnLabCases,
+    id: vulnLabCases.id,
+    title: sql<string>`json_extract(${vulnLabCases.snapshot},'$.title')`,
+    eligible: eq(vulnLabCases.status, "completed"),
+  },
+  "vulnlab-notebook": {
+    table: vulnLabNotebooks,
+    id: vulnLabNotebooks.caseId,
+    title: sql<string>`json_extract(${vulnLabNotebooks.snapshot},'$.contextAtSave.title')`,
+    eligible: sql`1=1`,
+  },
+  "vulnlab-report": {
+    table: vulnLabReports,
+    id: vulnLabReports.id,
+    title: vulnLabReports.title,
+    eligible: sql`1=1`,
+  },
+  "sentinel-case": {
+    table: sentinelCases,
+    id: sentinelCases.id,
+    title: sql<string>`json_extract(${sentinelCases.snapshot},'$.title')`,
+    eligible: eq(sentinelCases.status, "completed"),
+  },
+  "sentinel-evaluation": {
+    table: sentinelCases,
+    id: sentinelCases.id,
+    title: sql<string>`json_extract(${sentinelCases.snapshot},'$.title')`,
+    eligible: sql`EXISTS(SELECT 1 FROM sentinel_evaluations e WHERE e.case_id=${sentinelCases.id})`,
+  },
   "soc-case": {
     table: socCases,
     id: socCases.id,
@@ -441,7 +533,26 @@ export async function readDefensiveConnection(
               : "unavailable",
       };
     }
+    let currentSource: { available: boolean; changed: boolean; state: string };
+    try {
+      const latest = await source(
+        { kind: snapshot.source.kind, id: snapshot.source.id },
+        tx,
+      );
+      currentSource = {
+        available: true,
+        changed: latest.fingerprint !== snapshot.source.fingerprint,
+        state: latest.version,
+      };
+    } catch {
+      currentSource = {
+        available: false,
+        changed: false,
+        state: "Source unavailable or invalid; saved provenance is preserved.",
+      };
+    }
     const value = {
+      currentSource,
       format: "gapsound-defensive-study-connection" as const,
       version: 1 as const,
       connection: {

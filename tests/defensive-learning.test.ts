@@ -34,9 +34,9 @@ const note: DefensiveDraft = {
   body: "My manually written **learning** note.",
   tags: "SOC, learning",
 };
-async function fixture() {
+async function fixture(directory = "migrations") {
   const client = createClient({ url: ":memory:" });
-  await migrateDatabase(client);
+  await migrateDatabase(client, directory);
   const database = drizzle(client, { schema }),
     caseId = crypto.randomUUID(),
     deckId = crypto.randomUUID();
@@ -633,6 +633,7 @@ it("upgrades a genuine pre-connection database without backfill or changing exis
       "0032",
       "0033",
       "0034",
+      "0035",
     ]);
     expect((await client.execute("SELECT * FROM soc_cases")).rows).toEqual(
       before,
@@ -649,6 +650,63 @@ it("upgrades a genuine pre-connection database without backfill or changing exis
       !basename(target).startsWith("gapsound-pre-study-")
     )
       throw Error("Unexpected synthetic migration directory");
+    await rm(target, { recursive: true, force: true });
+  }
+});
+
+it("widens the existing study ledger atomically without changing old copies, hashes, receipts, IDs or sequence ordering", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "gapsound-pre-study-"));
+  let client: Awaited<ReturnType<typeof fixture>>["client"] | undefined;
+  try {
+    for (const file of await readdir("migrations"))
+      if (/^\d{4}_.+\.sql$/.test(file) && file.slice(0, 4) < "0035")
+        await copyFile(join("migrations", file), join(dir, file));
+    const f = await fixture(dir);
+    client = f.client;
+    for (const selection of f.selections) await save(f.database, selection);
+    const before = (
+      await client.execute(
+        "SELECT * FROM defensive_learning_connections ORDER BY seq",
+      )
+    ).rows;
+    const exports = [];
+    for (const row of before)
+      exports.push(await readDefensiveConnection({ id: row.id }, f.database));
+    expect(await migrateDatabase(client)).toEqual(["0035"]);
+    expect(await migrateDatabase(client)).toEqual([]);
+    expect(
+      (
+        await client.execute(
+          "SELECT * FROM defensive_learning_connections ORDER BY seq",
+        )
+      ).rows,
+    ).toEqual(before);
+    const afterExports = [];
+    for (const row of before)
+      afterExports.push(
+        await readDefensiveConnection({ id: row.id }, f.database),
+      );
+    expect(afterExports).toEqual(exports);
+    const next = await save(f.database, f.selections[0], {
+      ...note,
+      title: "Next retained copy",
+    });
+    const row = (
+      await client.execute({
+        sql: "SELECT seq FROM defensive_learning_connections WHERE id=?",
+        args: [next.action.id],
+      })
+    ).rows[0];
+    expect(Number(row.seq)).toBeGreaterThan(Number(before.at(-1)!.seq));
+    expect((await client.execute("PRAGMA foreign_key_check")).rows).toEqual([]);
+  } finally {
+    client?.close();
+    const target = resolve(dir);
+    if (
+      dirname(target) !== resolve(tmpdir()) ||
+      !basename(target).startsWith("gapsound-pre-study-")
+    )
+      throw Error("Unsafe fixture cleanup");
     await rm(target, { recursive: true, force: true });
   }
 });

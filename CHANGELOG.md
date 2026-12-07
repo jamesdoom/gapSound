@@ -1,5 +1,11 @@
 # Changelog
 
+## GS-507 learning connections and measured progress — 2026-12-07
+
+- Added five validated VulnLab/Sentinel sources to explicit reviewed metadata-only notebook/concept/card connections.
+- Added current source-change visibility and read-only static activity counts with separate authored-score and latest self-report denominators.
+- Added migration 0035 preserving old provenance and privacy/recovery/count verification.
+
 ## GS-506 evidence-based AI security evaluations — 2026-12-07
 
 - Added frozen four-area rubrics, comparative authored response examples and a tool/output-boundary case while preserving both foundation v1 cases.

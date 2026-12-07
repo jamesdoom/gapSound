@@ -458,3 +458,5 @@ export async function revealSentinelHint(
     return { id: row.id, tier: value.tier };
   });
 }
+
+export { decoded as validateSentinelCase };

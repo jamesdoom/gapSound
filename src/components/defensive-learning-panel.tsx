@@ -2,6 +2,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { SafeMarkdown } from "./safe-markdown";
 import {
+  defensiveSourceLabels as sourceLabels,
   defensiveSnapshot,
   type DefensiveSelection,
   type DefensiveDraft,
@@ -16,13 +17,7 @@ type Preview = {
   snapshot: Connection["connection"]["snapshot"];
   previewHash: string;
 };
-const sourceLabels = {
-  "soc-case": "Completed authored SOC case",
-  "soc-investigation": "Saved SOC analyst investigation",
-  "soc-report": "Saved SOC private report",
-  "phishguard-analysis": "Saved PhishGuard heuristic analysis",
-  "phishguard-report": "Saved PhishGuard private report",
-};
+
 export const DefensiveLearningPanel = memo(function DefensiveLearningPanel({
   onNotebook,
   onTraining,
@@ -240,13 +235,13 @@ export const DefensiveLearningPanel = memo(function DefensiveLearningPanel({
       <h2 id="defensive-learning-title">Learning connections</h2>
       <p>
         Create a reviewed notebook note, manual concept review or CyberRecall
-        card from your defensive work. Select one saved source, write your own
-        study content, then preview the exact copy and metadata provenance. No
-        source email body, evidence text, answer key or analyst notes are copied
-        automatically.
+        card from your defensive and static application/AI-security work. Select
+        one saved source, write your own study content, then preview the exact
+        copy and metadata provenance. No source email body, evidence text,
+        answer key or analyst notes are copied automatically.
       </p>
       <p>
-        Authored SOC results, analyst judgments, heuristic concerns and
+        Authored-choice results, analyst judgments, heuristic concerns and
         self-reported study ratings remain different evidence types. Creating a
         connection adds no grades, mastery, review rating, session or training
         minutes. Copies and immutable provenance remain in private unencrypted
@@ -646,6 +641,16 @@ export const DefensiveLearningPanel = memo(function DefensiveLearningPanel({
               : "unchanged from the reviewed copy"}
             {!inspection.current.available ? "; unavailable" : ""}
           </p>
+          {inspection.currentSource && (
+            <p>
+              Current source: {inspection.currentSource.state} ·{" "}
+              {inspection.currentSource.available
+                ? inspection.currentSource.changed
+                  ? "changed since review; renew review for a new copy"
+                  : "unchanged from reviewed source"
+                : "unavailable; frozen provenance retained"}
+            </p>
+          )}
           <StudyContent snapshot={inspection.connection.snapshot} />
           <button disabled={pending} onClick={download}>
             Download private study provenance JSON

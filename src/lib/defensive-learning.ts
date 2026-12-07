@@ -3,6 +3,11 @@ import { noteInput } from "./notebook";
 import { recallDocument, recallTag } from "./recall";
 export const defensiveLearningEngine = "reviewed-defensive-study-v1" as const;
 export const defensiveSourceKind = z.enum([
+  "vulnlab-case",
+  "vulnlab-notebook",
+  "vulnlab-report",
+  "sentinel-case",
+  "sentinel-evaluation",
   "soc-case",
   "soc-investigation",
   "soc-report",
@@ -20,6 +25,7 @@ export const defensiveSource = z
     version: z.string().max(300),
     assessment: z.enum([
       "authored-key",
+      "self-assessment",
       "analyst",
       "heuristic-with-analyst-notes",
       "heuristic",
@@ -125,3 +131,16 @@ export const defensiveQuery = z
 export type DefensiveSelection = z.infer<typeof defensiveSelection>;
 export type DefensiveDraft = z.infer<typeof defensiveDraft>;
 export type DefensiveSource = z.infer<typeof defensiveSource>;
+
+export const defensiveSourceLabels = {
+  "vulnlab-case": "Completed authored VulnLab case",
+  "vulnlab-notebook": "Saved VulnLab findings notebook",
+  "vulnlab-report": "Saved VulnLab private report",
+  "sentinel-case": "Completed authored Sentinel case",
+  "sentinel-evaluation": "Saved Sentinel self-assessment",
+  "soc-case": "Completed authored SOC case",
+  "soc-investigation": "Saved SOC analyst investigation",
+  "soc-report": "Saved SOC private report",
+  "phishguard-analysis": "Saved PhishGuard heuristic analysis",
+  "phishguard-report": "Saved PhishGuard private report",
+};

@@ -4,7 +4,11 @@ import { VulnLabNotebookPanel } from "./vulnlab-notebook-panel";
 import type { readVulnLab } from "@/services/vulnlab";
 type Data = Awaited<ReturnType<typeof readVulnLab>>;
 type View = NonNullable<Data["view"]>;
-export const VulnLabPanel = memo(function VulnLabPanel() {
+export const VulnLabPanel = memo(function VulnLabPanel({
+  onLearning,
+}: {
+  onLearning?: () => void;
+}) {
   const [data, setData] = useState<Data>(),
     [page, setPage] = useState(1),
     [pending, setPending] = useState(false),
@@ -121,6 +125,9 @@ export const VulnLabPanel = memo(function VulnLabPanel() {
           Reload VulnLab cases
         </button>
       </div>
+      {onLearning && (
+        <button onClick={onLearning}>Connect VulnLab work to learning</button>
+      )}
       <p>
         Static secure-code learning with original fictional snippets and fixed
         authored feedback. No code execution, uploads, live targets, AI calls or

@@ -1,3 +1,4 @@
+import { readStaticLearningCounts } from "./static-learning-counts";
 import { sql } from "drizzle-orm";
 import { db } from "../db";
 import { learningCounts, learningQuery } from "../lib/learning";
@@ -144,6 +145,7 @@ export async function readLearning(
       sql`${topicsSql} SELECT * FROM grouped ORDER BY tag LIMIT 20 OFFSET ${(topicPage - 1) * 20}`,
     );
     const result = {
+      staticStudies: await readStaticLearningCounts(tx),
       generatedAt: timestamp,
       windowStart,
       day: q.day,

@@ -39,7 +39,7 @@ it("upgrades a genuine pre-Sentinel database without changing prior VulnLab case
       database,
     );
     const before = await readVulnLab({}, database);
-    expect(await migrateDatabase(client)).toEqual(["0033", "0034"]);
+    expect(await migrateDatabase(client)).toEqual(["0033", "0034", "0035"]);
     expect(await migrateDatabase(client)).toEqual([]);
     expect(await readVulnLab({}, database)).toEqual(before);
     expect((await readSentinel({}, database)).history).toEqual([]);
@@ -101,7 +101,7 @@ it("preserves genuine pre-evaluation Sentinel snapshots, partial choices and rec
     );
     const before = (await client.execute("SELECT * FROM sentinel_cases")).rows,
       receipts = (await client.execute("SELECT * FROM sentinel_actions")).rows;
-    expect(await migrateDatabase(client)).toEqual(["0034"]);
+    expect(await migrateDatabase(client)).toEqual(["0034", "0035"]);
     expect(await migrateDatabase(client)).toEqual([]);
     expect((await client.execute("SELECT * FROM sentinel_cases")).rows).toEqual(
       before,

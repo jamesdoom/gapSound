@@ -456,3 +456,5 @@ export async function revealVulnLabHint(
     return { id: row.id, tier: value.tier };
   });
 }
+
+export { decoded as validateVulnLabCase };

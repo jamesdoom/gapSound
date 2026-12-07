@@ -141,3 +141,5 @@ GS-504 adds [private VulnLab findings/remediation notebooks](docs/VULNLAB.md), s
 [LLM Sentinel](docs/LLM_SENTINEL.md) provides local static AI-security cases with authored example responses, explicit saved reviews and frozen feedback. No real model is tested or called. Run `npm run db:migrate` for migration 0033 before using it.
 
 GS-506 adds [comparative Sentinel rubrics and private self-assessments](docs/LLM_SENTINEL.md#gs-506-comparative-evaluations), independent hints and immutable annotation history. Run `npm run db:migrate` for additive migration 0034. Fixed authored examples do not evaluate a real model.
+
+GS-507 extends [reviewed learning connections](docs/DEFENSIVE_LEARNING.md) to saved VulnLab/Sentinel work and adds count-only activity views in daily learning/Analytics. Study content remains manually authored; run `npm run db:migrate` for migration 0035.

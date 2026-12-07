@@ -1,3 +1,5 @@
+import { VulnLabError } from "@/services/vulnlab";
+import { SentinelError } from "@/services/sentinel";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { boundedJson, validateRequest } from "@/lib/security";
@@ -15,6 +17,8 @@ export const runtime = "nodejs";
 const headers = { "Cache-Control": "no-store" };
 function failure(e: unknown) {
   const known =
+    e instanceof VulnLabError ||
+    e instanceof SentinelError ||
     e instanceof DefensiveLearningError ||
     e instanceof RecallError ||
     e instanceof SocError ||

@@ -4,7 +4,11 @@ import { SentinelEvaluationPanel } from "./sentinel-evaluation-panel";
 import type { readSentinel } from "@/services/sentinel";
 type Data = Awaited<ReturnType<typeof readSentinel>>;
 type View = NonNullable<Data["view"]>;
-export const SentinelPanel = memo(function SentinelPanel() {
+export const SentinelPanel = memo(function SentinelPanel({
+  onLearning,
+}: {
+  onLearning?: () => void;
+}) {
   const [data, setData] = useState<Data>(),
     [page, setPage] = useState(1),
     [pending, setPending] = useState(false),
@@ -121,6 +125,9 @@ export const SentinelPanel = memo(function SentinelPanel() {
           Reload Sentinel cases
         </button>
       </div>
+      {onLearning && (
+        <button onClick={onLearning}>Connect Sentinel work to learning</button>
+      )}
       <p>
         Static AI-security learning with original fictional prompts, retrieval
         and authored example responses. No live model, provider credentials, URL

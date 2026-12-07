@@ -1173,6 +1173,38 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       await context.request.get(notebookReportUrl)
     ).json();
 
+    const staticStudyIds: string[] = [];
+    for (const selection of [
+      { kind: "vulnlab-notebook", id: vulnLabId },
+      { kind: "sentinel-evaluation", id: sentinelId },
+    ]) {
+      const draft = {
+        kind: "notebook",
+        title: "Restart static learning " + selection.kind,
+        body: "Only manually authored study text",
+        tags: "static",
+      };
+      const p = await studyPost({ action: "preview", selection, draft }),
+        id = crypto.randomUUID();
+      staticStudyIds.push(id);
+      await studyPost({
+        action: "save",
+        id,
+        selection,
+        draft,
+        reviewed: true,
+        previewHash: p.previewHash,
+      });
+    }
+    const staticStudyRead = async () =>
+      Promise.all(
+        staticStudyIds.map(async (id) =>
+          (
+            await context.request.get("/api/defensive-learning?id=" + id)
+          ).json(),
+        ),
+      );
+    const staticStudyBefore = await staticStudyRead();
     const learningBefore = await (
       await context.request.get("/api/learning?day=" + day)
     ).json();
@@ -1221,6 +1253,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(await vulnLabRead()).toEqual(vulnLabBefore);
     expect(await sentinelRead()).toEqual(sentinelBefore);
     expect(await evalRead()).toEqual(evalBefore);
+    expect(await staticStudyRead()).toEqual(staticStudyBefore);
     expect(await studyRead()).toEqual(studyBefore);
     expect(
       await (await context.request.get(retainedAnalysisUrl)).json(),
@@ -1278,6 +1311,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       await context.request.get("/api/learning?day=" + day)
     ).json();
     for (const key of [
+      "staticStudies",
       "counts",
       "manual",
       "decks",
@@ -1522,6 +1556,11 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(await vulnLabRead()).toEqual(vulnLabBefore);
     expect(await sentinelRead()).toEqual(sentinelBefore);
     expect(await evalRead()).toEqual(evalBefore);
+    expect(await staticStudyRead()).toEqual(staticStudyBefore);
+    expect(
+      (await (await context.request.get("/api/learning?day=" + day)).json())
+        .staticStudies,
+    ).toEqual(learningBeforeRestore.staticStudies);
     await vulnLabPost({
       action: "submit",
       id: crypto.randomUUID(),
@@ -1563,6 +1602,40 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       },
     });
     expect((await evalRead()).current.revision).toBe(2);
+    const updatedStatic = await staticStudyRead();
+    expect(updatedStatic[1].currentSource.changed).toBe(true);
+    expect(updatedStatic[1].connection).toEqual(
+      staticStudyBefore[1].connection,
+    );
+    const continuedSelection = { kind: "sentinel-evaluation", id: sentinelId },
+      continuedDraft = {
+        kind: "review",
+        title: "Restored static concept",
+        dueDay: "2099-02-01",
+      };
+    const continuedStaticPreview = await studyPost({
+      action: "preview",
+      selection: continuedSelection,
+      draft: continuedDraft,
+    });
+    const continuedStaticId = crypto.randomUUID();
+    await studyPost({
+      action: "save",
+      id: continuedStaticId,
+      selection: continuedSelection,
+      draft: continuedDraft,
+      previewHash: continuedStaticPreview.previewHash,
+      reviewed: true,
+    });
+    expect(
+      (
+        await (
+          await context.request.get(
+            "/api/defensive-learning?id=" + continuedStaticId,
+          )
+        ).json()
+      ).connection.snapshot.source.version,
+    ).toContain("evaluation revision 2");
     expect(
       (
         await (

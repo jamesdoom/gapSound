@@ -287,52 +287,67 @@ export async function readVulnLabReport(
   database: typeof db = db,
 ) {
   const q = vulnLabReportQuery.parse(input);
-  return database.transaction(async (tx) => {
-    const ctx = await context(tx, q.caseId);
-    const [row] = await tx
-      .select()
-      .from(reports)
-      .where(and(eq(reports.caseId, q.caseId), eq(reports.id, q.reportId)));
-    if (!row)
-      throw new VulnLabError("Private VulnLab report no longer exists.", 404);
-    const snapshot = stored(
-      row.snapshot,
-      row.snapshotHash,
-      vulnLabReportSnapshot.parse,
-    );
-    if (
-      snapshot.context.caseId !== q.caseId ||
-      snapshot.title !== row.title ||
-      snapshot.notebookRevision !== row.notebookRevision
-    )
-      invalid();
-    checkSnapshot(snapshot.notebook, ctx);
-    const version = await versionRecord(tx, ctx, row.notebookRevision);
-    if (
-      JSON.stringify(snapshot.notebook) !== JSON.stringify(version.snapshot) ||
-      snapshot.notebookSavedAt !== version.savedAt
-    )
-      invalid();
-    try {
-      z.iso.datetime().parse(row.createdAt);
-    } catch {
-      invalid();
-    }
-    const result = {
-      format: "gapsound-vulnlab-report" as const,
-      version: 1 as const,
-      report: {
-        id: row.id,
-        caseId: row.caseId,
-        title: row.title,
-        notebookRevision: row.notebookRevision,
-        createdAt: row.createdAt,
-        snapshot,
-      },
-    };
-    bounded(result, 65536);
-    return result;
-  });
+  return database.transaction((tx) => reportRecord(q, tx));
+}
+async function reportRecord(q: z.infer<typeof vulnLabReportQuery>, tx: Reader) {
+  const ctx = await context(tx, q.caseId);
+  const [row] = await tx
+    .select()
+    .from(reports)
+    .where(and(eq(reports.caseId, q.caseId), eq(reports.id, q.reportId)));
+  if (!row)
+    throw new VulnLabError("Private VulnLab report no longer exists.", 404);
+  const snapshot = stored(
+    row.snapshot,
+    row.snapshotHash,
+    vulnLabReportSnapshot.parse,
+  );
+  if (
+    snapshot.context.caseId !== q.caseId ||
+    snapshot.title !== row.title ||
+    snapshot.notebookRevision !== row.notebookRevision
+  )
+    invalid();
+  checkSnapshot(snapshot.notebook, ctx);
+  const version = await versionRecord(tx, ctx, row.notebookRevision);
+  if (
+    JSON.stringify(snapshot.notebook) !== JSON.stringify(version.snapshot) ||
+    snapshot.notebookSavedAt !== version.savedAt
+  )
+    invalid();
+  try {
+    z.iso.datetime().parse(row.createdAt);
+  } catch {
+    invalid();
+  }
+  const result = {
+    format: "gapsound-vulnlab-report" as const,
+    version: 1 as const,
+    report: {
+      id: row.id,
+      caseId: row.caseId,
+      title: row.title,
+      notebookRevision: row.notebookRevision,
+      createdAt: row.createdAt,
+      snapshot,
+    },
+  };
+  bounded(result, 65536);
+  return result;
+}
+export async function readVulnLabReportMetadata(reportId: string, tx: Reader) {
+  const [row] = await tx
+    .select({ caseId: reports.caseId })
+    .from(reports)
+    .where(eq(reports.id, reportId));
+  if (!row) throw new VulnLabError("Private report unavailable.", 404);
+  const report = (await reportRecord({ caseId: row.caseId, reportId }, tx))
+    .report;
+  return {
+    title: report.title,
+    version: "VulnLab report v1; notebook revision " + report.notebookRevision,
+    fingerprint: hash(report),
+  };
 }
 function makeReport(
   title: string,
@@ -501,4 +516,29 @@ export async function updateVulnLabNotebook(
     });
     return { caseId: value.caseId, revision, reportId };
   });
+}
+
+// Validated metadata only, reusable inside a caller-owned transaction.
+export async function readVulnLabNotebookMetadata(
+  caseId: string,
+  database: Reader,
+) {
+  const ctx = await context(database, caseId),
+    saved = await current(database, ctx);
+  if (!saved.revision)
+    throw new VulnLabError(
+      "Save a VulnLab notebook before connecting it.",
+      404,
+    );
+  return {
+    title: ctx.value.title,
+    version:
+      "notebook revision " +
+      saved.revision +
+      "; scenario " +
+      ctx.value.scenarioId +
+      " v" +
+      ctx.value.scenarioVersion,
+    fingerprint: hash(saved),
+  };
 }

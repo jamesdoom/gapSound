@@ -380,6 +380,7 @@ it("upgrades genuine pre-log cases without rewriting snapshots/answers/results o
       "0032",
       "0033",
       "0034",
+      "0035",
     ]);
     expect(
       (await client.execute("SELECT * FROM soc_cases ORDER BY seq")).rows,

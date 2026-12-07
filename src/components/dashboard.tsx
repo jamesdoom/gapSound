@@ -977,8 +977,12 @@ export function Dashboard() {
           {page === "SOC Simulator" && (
             <SocPanel onLearning={openDefensiveLearning} />
           )}
-          {page === "VulnLab" && <VulnLabPanel />}
-          {page === "LLM Sentinel" && <SentinelPanel />}
+          {page === "VulnLab" && (
+            <VulnLabPanel onLearning={openDefensiveLearning} />
+          )}
+          {page === "LLM Sentinel" && (
+            <SentinelPanel onLearning={openDefensiveLearning} />
+          )}
           {page === "PhishGuard" && (
             <PhishguardPanel onLearning={openDefensiveLearning} />
           )}

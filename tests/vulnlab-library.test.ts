@@ -254,6 +254,7 @@ it("upgrades genuine pre-hint VulnLab cases without rewriting frozen versions, a
       "0032",
       "0033",
       "0034",
+      "0035",
     ]);
     expect(
       (await client.execute("SELECT * FROM vulnlab_cases ORDER BY seq")).rows,
