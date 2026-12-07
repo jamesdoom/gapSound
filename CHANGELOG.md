@@ -1,5 +1,11 @@
 # Changelog
 
+## GS-502 static VulnLab foundation — 2026-12-07
+
+- Added an original invoice-ownership code review, explicit saved cases, recovery/history and frozen authored feedback.
+- Added strict local API/resource guards, exact retries, corrupt-data checks and additive migration 0030 after a verified backup.
+- Kept code inert and future isolation design-only; added service/component, API, reflow and actual restart/restored-app coverage.
+
 ## GS-501 disclosure visibility — 2026-12-07
 
 - Added padded bordered native disclosure rows, larger markers, hover/open cues and clear keyboard focus across existing screens.

@@ -16,6 +16,7 @@ import { AcademyPanel } from "./academy-panel";
 import { LearningPanel } from "./learning-panel";
 import { PhishguardPanel } from "./phishguard-panel";
 import { DefensiveLearningPanel } from "./defensive-learning-panel";
+import { VulnLabPanel } from "./vulnlab-panel";
 import { SocPanel } from "./soc-panel";
 import { RecallPanel } from "./recall-panel";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -53,12 +54,13 @@ const nav = [
   { title: "CyberRecall", icon: Target },
   { title: "Research Notebook", icon: FileText },
   { title: "SOC Simulator", icon: Shield },
+  { title: "VulnLab", icon: Shield },
   { title: "PhishGuard", icon: ShieldAlert },
   { title: "Learning connections", icon: Target },
   { title: "Analytics", icon: Target },
   { title: "Settings", icon: Settings },
 ];
-const planned = ["VulnLab", "LLM Sentinel"];
+const planned = ["LLM Sentinel"];
 function localDay(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
@@ -983,6 +985,7 @@ export function Dashboard() {
           {page === "SOC Simulator" && (
             <SocPanel onLearning={openDefensiveLearning} />
           )}
+          {page === "VulnLab" && <VulnLabPanel />}
           {page === "PhishGuard" && (
             <PhishguardPanel onLearning={openDefensiveLearning} />
           )}

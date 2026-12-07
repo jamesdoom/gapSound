@@ -131,3 +131,5 @@ The **MITRE ATT&CK®** navigation tab provides explicit import of the pinned Ent
 **ThreatLens** now supports selected-source previews, a clearly labeled local review worksheet, three explanation levels, bounded local follow-up checklists, explicit save-on-request history and JSON exports. Live AI analysis is unavailable; the structured model contract is verified with mocks. See [retention, evidence validation and current limits](docs/THREATLENS.md).
 
 Scoped local Phase 4 acceptance is complete December 4; evidence is tracked in [defensive-tools acceptance](docs/PHASE_4_ACCEPTANCE.md), with [representative native checks](docs/NATIVE_ACCESSIBILITY_PHASE_4_2026-12-04.md) recorded separately from automated accessibility. The manual fixture now includes populated defensive workflows; personal data is untouched.
+
+GS-502 adds [VulnLab static review](docs/VULNLAB.md): original inert code evidence, explicitly saved/recoverable cases and versioned authored feedback. Run `npm run db:migrate` before using it after updating. Executable labs and live AI remain unavailable.

@@ -1,6 +1,6 @@
 # Phase 5 — application and AI security learning roadmap
 
-Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. The roadmap request authorized planning only. The user subsequently authorized GS-501 on December 7; later implementation updates start only when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
+Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. The roadmap request authorized planning only. The user subsequently authorized GS-501 and GS-502 on December 7; later implementation updates start only when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
 
 ## Update sequence
 
@@ -31,4 +31,10 @@ Phase 4 remains completed under its [acceptance record](PHASE_4_ACCEPTANCE.md). 
 
 Completed December 7: shared CSS preserves native details/summary markers, semantic names and keyboard toggling while adding padded bordered rows, larger markers, hover/open cues and visible focus. Existing disclosures and content remain in place; no custom expand handler or new component is introduced. Verification and limitations are recorded in HANDOFF.md and [accessibility notes](ACCESSIBILITY.md).
 
-GS-501 local verification passed: 420 unit/component tests, all 177 browser/HTTP cases, typecheck, strict lint, production build, redacted secret scan and documentation checks. The nine disclosure regressions archive their own synthetic quiz fixtures; an initial shared-fixture collision was corrected without changing product behavior or weakening assertions. No fresh native speech/theme certification or new hosted CI result is claimed. GS-502 remains planned.
+GS-501 local verification passed: 420 unit/component tests, all 177 browser/HTTP cases, typecheck, strict lint, production build, redacted secret scan and documentation checks. The nine disclosure regressions archive their own synthetic quiz fixtures; an initial shared-fixture collision was corrected without changing product behavior or weakening assertions. No fresh native speech/theme certification or new hosted CI result is claimed. GS-502 was subsequently authorized and completed as recorded below.
+
+## GS-502 implementation record
+
+Completed December 7: [VulnLab static foundation](VULNLAB.md), one original invoice-ownership review with frozen evidence/key, explicit saved answers, recovery/history and authored feedback. Future isolation is a documented design only; no executable lab or provider is added. Detailed verification is in HANDOFF.md.
+
+GS-502 final local checks passed: 429 unit/component tests, 179 browser/HTTP cases, production build, strict lint, standalone typecheck, redacted secret scan and documentation checks. A verified private backup preceded additive migration 0030; actual restart/restored-app continuation passed. GS-503 remains planned.

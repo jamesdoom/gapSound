@@ -990,6 +990,31 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     const socBefore = await (
       await context.request.get("/api/soc?id=" + socId)
     ).json();
+    const vulnLabId = crypto.randomUUID();
+    async function vulnLabPost(data: unknown) {
+      const response = await context.request.post("/api/vulnlab", {
+        headers: { Origin: baseURL },
+        data,
+      });
+      expect(response.ok()).toBe(true);
+      return response.json();
+    }
+    const vulnLabRead = async () =>
+      (await context.request.get("/api/vulnlab?id=" + vulnLabId)).json();
+    await vulnLabPost({
+      action: "start",
+      id: vulnLabId,
+      scenarioId: "invoice-ownership",
+      scenarioVersion: 1,
+    });
+    await vulnLabPost({
+      action: "save",
+      id: crypto.randomUUID(),
+      caseId: vulnLabId,
+      revision: 1,
+      answers: { boundary: "ownership" },
+    });
+    const vulnLabBefore = await vulnLabRead();
     const learningBefore = await (
       await context.request.get("/api/learning?day=" + day)
     ).json();
@@ -1031,6 +1056,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       })
       .toBe(true);
     const secondPid = await start();
+    expect(await vulnLabRead()).toEqual(vulnLabBefore);
     expect(await studyRead()).toEqual(studyBefore);
     expect(
       await (await context.request.get(retainedAnalysisUrl)).json(),
@@ -1325,6 +1351,26 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(log).not.toContain(transientMarker);
     env.GAPSOUND_DATA_DIR = restored;
     await start();
+    expect(await vulnLabRead()).toEqual(vulnLabBefore);
+    await vulnLabPost({
+      action: "submit",
+      id: crypto.randomUUID(),
+      caseId: vulnLabId,
+      revision: 2,
+      answers: {
+        boundary: "ownership",
+        remediation: "scope-query",
+        regression: "two-accounts",
+        limits: "unknown",
+      },
+    });
+    const vulnLabFinished = await vulnLabRead();
+    expect(vulnLabFinished.view.status).toBe("completed");
+    expect(vulnLabFinished.view.result.correct).toBe(4);
+    expect(vulnLabFinished.view.scenario.evidence).toEqual(
+      vulnLabBefore.view.scenario.evidence,
+    );
+
     expect(await studyRead()).toEqual(studyBefore);
     expect(
       (await readFile(join(restored, "gapsound.db"))).includes(
