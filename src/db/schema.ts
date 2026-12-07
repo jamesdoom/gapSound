@@ -708,3 +708,49 @@ export const vulnLabHintReveals = sqliteTable("vulnlab_hint_reveals", {
   requestHash: text("request_hash").notNull(),
   createdAt: text("created_at").notNull(),
 });
+
+export const vulnLabNotebookVersions = sqliteTable(
+  "vulnlab_notebook_versions",
+  {
+    caseId: text("case_id")
+      .notNull()
+      .references(() => vulnLabCases.id),
+    revision: integer("revision").notNull(),
+    snapshot: text("snapshot").notNull(),
+    snapshotHash: text("snapshot_hash").notNull(),
+    savedAt: text("saved_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.caseId, t.revision] })],
+);
+export const vulnLabNotebooks = sqliteTable("vulnlab_notebooks", {
+  caseId: text("case_id")
+    .primaryKey()
+    .references(() => vulnLabCases.id),
+  revision: integer("revision").notNull(),
+  snapshot: text("snapshot").notNull(),
+  snapshotHash: text("snapshot_hash").notNull(),
+  savedAt: text("saved_at").notNull(),
+});
+export const vulnLabReports = sqliteTable("vulnlab_reports", {
+  seq: integer("seq").primaryKey({ autoIncrement: true }),
+  id: text("id").notNull().unique(),
+  caseId: text("case_id")
+    .notNull()
+    .references(() => vulnLabCases.id),
+  notebookRevision: integer("notebook_revision").notNull(),
+  title: text("title").notNull(),
+  snapshot: text("snapshot").notNull(),
+  snapshotHash: text("snapshot_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+export const vulnLabNotebookActions = sqliteTable("vulnlab_notebook_actions", {
+  id: text("id").primaryKey(),
+  caseId: text("case_id")
+    .notNull()
+    .references(() => vulnLabCases.id),
+  kind: text("kind").notNull(),
+  requestHash: text("request_hash").notNull(),
+  revision: integer("revision").notNull(),
+  reportId: text("report_id").references(() => vulnLabReports.id),
+  createdAt: text("created_at").notNull(),
+});

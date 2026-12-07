@@ -626,7 +626,12 @@ it("upgrades a genuine pre-connection database without backfill or changing exis
       now,
     );
     const before = (await client.execute("SELECT * FROM soc_cases")).rows;
-    expect(await migrateDatabase(client)).toEqual(["0029", "0030", "0031"]);
+    expect(await migrateDatabase(client)).toEqual([
+      "0029",
+      "0030",
+      "0031",
+      "0032",
+    ]);
     expect((await client.execute("SELECT * FROM soc_cases")).rows).toEqual(
       before,
     );

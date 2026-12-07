@@ -1,6 +1,6 @@
 # Phase 5 — application and AI security learning roadmap
 
-Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. The roadmap request authorized planning only. The user subsequently authorized GS-501 through GS-503 on December 7; later implementation updates start only when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
+Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. The roadmap request authorized planning only. The user subsequently authorized GS-501 through GS-504 on December 7; later implementation updates start only when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
 
 ## Update sequence
 
@@ -43,4 +43,8 @@ GS-502 final local checks passed: 429 unit/component tests, 179 browser/HTTP cas
 
 Completed December 7: [the static library](VULNLAB.md) now covers all five planned topics in six packaged versions, retaining the original foundation v1 unchanged. New versions have three bounded evidence-linked hints, all-option feedback and independent per-version attempt counts. Saved case/hint recovery and explicit limits remain local; execution, models and paid services are unchanged/unavailable. Verification is in HANDOFF.md.
 
-GS-503 final local verification passed: all 435 unit/component tests and 181 browser/HTTP cases, production build, strict lint, standalone typecheck, secret scan and documentation checks. Foundation v1 bytes are unchanged; genuine old-case migration and production restart/restored hint retention passed. Native release acceptance remains GS-508. GS-504 is next and remains planned.
+GS-503 final local verification passed: all 435 unit/component tests and 181 browser/HTTP cases, production build, strict lint, standalone typecheck, secret scan and documentation checks. Foundation v1 bytes are unchanged; genuine old-case migration and production restart/restored hint retention passed. Native release acceptance remains GS-508. GS-504 was subsequently authorized and completed December 7.
+
+## GS-504 implementation record
+
+Completed December 7: [private VulnLab findings and remediation](VULNLAB.md) with explicit saved/versioned notes, frozen snippet/line references, saved-only report previews, renewed exact review and immutable private JSON reports. Existing explicit-save unencrypted backup retention is reused; no automatic source/key/score copying, code execution or provider is added. Verification is in HANDOFF.md.

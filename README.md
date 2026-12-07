@@ -135,3 +135,5 @@ Scoped local Phase 4 acceptance is complete December 4; evidence is tracked in [
 GS-502 adds [VulnLab static review](docs/VULNLAB.md): original inert code evidence, explicitly saved/recoverable cases and versioned authored feedback. Run `npm run db:migrate` before using it after updating. Executable labs and live AI remain unavailable.
 
 GS-503 expands the [static VulnLab library](docs/VULNLAB.md) across input validation, query binding, access control, output encoding and secret handling, with bounded retained hints and unchanged historical versions. Run `npm run db:migrate` after updating for migration 0031.
+
+GS-504 adds [private VulnLab findings/remediation notebooks](docs/VULNLAB.md), selected frozen code-line references, immutable saved versions and reviewed JSON reports. Proposed fixes remain inert. Run `npm run db:migrate` after updating for migration 0032.

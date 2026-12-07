@@ -1,5 +1,11 @@
 # Changelog
 
+## GS-504 VulnLab findings and remediation notebook — 2026-12-07
+
+- Added explicit private notebook saves, immutable versions and validated frozen-code line references.
+- Added saved-only report previews, exact renewed review, immutable reports and bounded UUID-named JSON export.
+- Preserved grades/hints/time and inert source/remediation rendering; added additive migration 0032 and recovery/privacy/resource coverage.
+
 ## GS-503 secure coding exercise library — 2026-12-07
 
 - Added four original static topic cases and hint-enabled ownership v2 while preserving foundation v1 exactly.

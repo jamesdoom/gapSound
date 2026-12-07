@@ -483,6 +483,7 @@ it("upgrades a genuine pre-history database additively without backfill or chang
       "0029",
       "0030",
       "0031",
+      "0032",
     ]);
     expect((await client.execute("SELECT * FROM soc_cases")).rows).toEqual(
       before,

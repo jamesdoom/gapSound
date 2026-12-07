@@ -194,15 +194,13 @@ it("rejects inconsistent stored hint sequences and rolls back a failed reveal wi
     ).rejects.toThrow();
     expect((await readVulnLab({}, database)).view!.hints.revealed).toEqual([]);
     await client.execute("DROP TRIGGER reject_vulnlab_hint");
-    await database
-      .insert(schema.vulnLabHintReveals)
-      .values({
-        id: crypto.randomUUID(),
-        caseId: s.id,
-        tier: 2,
-        requestHash: "0".repeat(64),
-        createdAt: new Date().toISOString(),
-      });
+    await database.insert(schema.vulnLabHintReveals).values({
+      id: crypto.randomUUID(),
+      caseId: s.id,
+      tier: 2,
+      requestHash: "0".repeat(64),
+      createdAt: new Date().toISOString(),
+    });
     await expect(readVulnLab({}, database)).rejects.toMatchObject({
       status: 503,
     });
@@ -251,7 +249,7 @@ it("upgrades genuine pre-hint VulnLab cases without rewriting frozen versions, a
     const before = (
       await client.execute("SELECT * FROM vulnlab_cases ORDER BY seq")
     ).rows;
-    expect(await migrateDatabase(client)).toEqual(["0031"]);
+    expect(await migrateDatabase(client)).toEqual(["0031", "0032"]);
     expect(
       (await client.execute("SELECT * FROM vulnlab_cases ORDER BY seq")).rows,
     ).toEqual(before);

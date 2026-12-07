@@ -1030,6 +1030,69 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     ).toBe(true);
     const vulnLabBefore = await vulnLabRead();
     expect(vulnLabBefore.view.hints.revealed).toHaveLength(1);
+    const notebookRead = async () =>
+      (
+        await context.request.get("/api/vulnlab/notebook?caseId=" + vulnLabId)
+      ).json();
+    const notebookPost = async (data: unknown) => {
+      const response = await context.request.post("/api/vulnlab/notebook", {
+        headers: { Origin: baseURL },
+        data,
+      });
+      expect(response.ok()).toBe(true);
+      return response.json();
+    };
+    const notebookContext = (d: Awaited<ReturnType<typeof notebookRead>>) => ({
+      caseId: vulnLabId,
+      caseRevision: d.context.caseRevision,
+      sourceToken: d.context.sourceToken,
+      revision: d.current.revision,
+    });
+    const notebookDocument = {
+      version: 1,
+      notes: "Restart private static notes",
+      findings: "Ownership scoping concern",
+      remediation: "Proposed bound owner predicate; not executed",
+      unknowns: "Other controls are unknown",
+      references: [
+        {
+          id: crypto.randomUUID(),
+          evidenceId: "handler",
+          startLine: 3,
+          endLine: 5,
+          annotation: "Frozen read lines",
+        },
+      ],
+    };
+    await notebookPost({
+      action: "save",
+      id: crypto.randomUUID(),
+      ...notebookContext(await notebookRead()),
+      document: notebookDocument,
+    });
+    const notebookPreview = await notebookPost({
+      action: "preview",
+      ...notebookContext(await notebookRead()),
+      title: "Restart private remediation report",
+    });
+    const notebookReport = await notebookPost({
+      action: "report",
+      id: crypto.randomUUID(),
+      ...notebookContext(await notebookRead()),
+      title: "Restart private remediation report",
+      reviewed: true,
+      previewToken: notebookPreview.preview.previewToken,
+    });
+    const notebookBefore = await notebookRead(),
+      notebookReportUrl =
+        "/api/vulnlab/notebook?caseId=" +
+        vulnLabId +
+        "&reportId=" +
+        notebookReport.reportId;
+    const notebookReportBefore = await (
+      await context.request.get(notebookReportUrl)
+    ).json();
+
     const learningBefore = await (
       await context.request.get("/api/learning?day=" + day)
     ).json();
@@ -1071,6 +1134,10 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       })
       .toBe(true);
     const secondPid = await start();
+    expect(await notebookRead()).toEqual(notebookBefore);
+    expect(await (await context.request.get(notebookReportUrl)).json()).toEqual(
+      notebookReportBefore,
+    );
     expect(await vulnLabRead()).toEqual(vulnLabBefore);
     expect(await studyRead()).toEqual(studyBefore);
     expect(
@@ -1366,6 +1433,10 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(log).not.toContain(transientMarker);
     env.GAPSOUND_DATA_DIR = restored;
     await start();
+    expect(await notebookRead()).toEqual(notebookBefore);
+    expect(await (await context.request.get(notebookReportUrl)).json()).toEqual(
+      notebookReportBefore,
+    );
     expect(await vulnLabRead()).toEqual(vulnLabBefore);
     await vulnLabPost({
       action: "submit",
@@ -1383,6 +1454,35 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect(vulnLabFinished.view.status).toBe("completed");
     expect(vulnLabFinished.view.result.correct).toBe(4);
     expect(vulnLabFinished.view.hints).toEqual(vulnLabBefore.view.hints);
+    const continuedNotebook = await notebookRead();
+    await notebookPost({
+      action: "save",
+      id: crypto.randomUUID(),
+      ...notebookContext(continuedNotebook),
+      document: {
+        ...notebookDocument,
+        notes: "Restored continued private notes",
+      },
+    });
+    expect((await notebookRead()).current.revision).toBe(2);
+    expect(await (await context.request.get(notebookReportUrl)).json()).toEqual(
+      notebookReportBefore,
+    );
+    const restoredNotebookPreview = await notebookPost({
+      action: "preview",
+      ...notebookContext(await notebookRead()),
+      title: "Restored remediation report",
+    });
+    await notebookPost({
+      action: "report",
+      id: crypto.randomUUID(),
+      ...notebookContext(await notebookRead()),
+      title: "Restored remediation report",
+      reviewed: true,
+      previewToken: restoredNotebookPreview.preview.previewToken,
+    });
+    expect((await notebookRead()).reports.pagination.total).toBe(2);
+
     expect(vulnLabFinished.view.scenario.evidence).toEqual(
       vulnLabBefore.view.scenario.evidence,
     );

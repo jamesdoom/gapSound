@@ -1,5 +1,6 @@
 "use client";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { VulnLabNotebookPanel } from "./vulnlab-notebook-panel";
 import type { readVulnLab } from "@/services/vulnlab";
 type Data = Awaited<ReturnType<typeof readVulnLab>>;
 type View = NonNullable<Data["view"]>;
@@ -132,8 +133,8 @@ export const VulnLabPanel = memo(function VulnLabPanel() {
         attempt to answer again. Cases and saved answers remain in private
         unencrypted database backups, with no automatic deletion. Earlier
         partial saves are replaced by the latest saved selections;
-        completed/ended cases remain in history. No separate JSON export is
-        provided in this foundation. No training time is inferred.
+        completed/ended cases remain in history. Private notebook reports
+        provide selected-content JSON export. No training time is inferred.
       </p>
       {error && <p role="alert">{error}</p>}
       {message && <p role="status">{message}</p>}
@@ -262,6 +263,7 @@ function VulnLabCase({
     [revision, setRevision] = useState(view.revision);
   const receipt = useRef<{ key: string; id: string } | null>(null),
     heading = useRef<HTMLHeadingElement>(null);
+  const [notebookOpened, setNotebookOpened] = useState(false);
   const active = view.status === "active";
   useEffect(() => {
     heading.current?.focus();
@@ -324,6 +326,16 @@ function VulnLabCase({
         ))}
       </ul>
       <VulnLabHints view={view} pending={pending} perform={perform} />
+      <details
+        onToggle={(e) => {
+          if (e.currentTarget.open) setNotebookOpened(true);
+        }}
+      >
+        <summary>Findings and remediation notebook</summary>
+        {notebookOpened && (
+          <VulnLabNotebookPanel caseId={view.id} refreshKey={view.revision} />
+        )}
+      </details>
       <h4>Investigation questions</h4>
       <p>
         Choose one answer per question. Save partial answers explicitly. Final
