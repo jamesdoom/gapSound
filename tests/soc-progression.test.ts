@@ -428,6 +428,7 @@ it("upgrades a genuine pre-hint case database without rewriting old snapshots/re
       "0028",
       "0029",
       "0030",
+      "0031",
     ]);
     expect((await client.execute("SELECT * FROM soc_cases")).rows).toEqual(
       before,

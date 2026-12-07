@@ -1,5 +1,11 @@
 # Changelog
 
+## GS-503 secure coding exercise library — 2026-12-07
+
+- Added four original static topic cases and hint-enabled ownership v2 while preserving foundation v1 exactly.
+- Added three-tier evidence-linked hints with independent receipts/recovery, all-option explanations and per-version progress.
+- Added additive migration 0031 after a verified backup and expanded grading, conflict/privacy, accessibility and restored-app coverage.
+
 ## GS-502 static VulnLab foundation — 2026-12-07
 
 - Added an original invoice-ownership code review, explicit saved cases, recovery/history and frozen authored feedback.

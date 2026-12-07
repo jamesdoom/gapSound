@@ -59,12 +59,12 @@ export const VulnLabPanel = memo(function VulnLabPanel() {
       invalidate();
     };
   }, [load, invalidate]);
-  async function perform(payload: unknown, feedback: string) {
+  async function perform(payload: unknown, feedback: string, hint = false) {
     setPending(true);
     setError("");
     setMessage("");
     try {
-      const r = await fetch("/api/vulnlab", {
+      const r = await fetch(hint ? "/api/vulnlab/hints" : "/api/vulnlab", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -123,7 +123,7 @@ export const VulnLabPanel = memo(function VulnLabPanel() {
       <p>
         Static secure-code learning with original fictional snippets and fixed
         authored feedback. No code execution, uploads, live targets, AI calls or
-        network labs. Additional exercises are planned; executable labs are
+        network labs. Exercises use fixed packaged versions; executable labs are
         unavailable.
       </p>
       <p className="small muted">
@@ -140,10 +140,25 @@ export const VulnLabPanel = memo(function VulnLabPanel() {
       {!data && !error && <p role="status">Loading VulnLab scenarios…</p>}
       {data && (
         <>
+          {data.view && (
+            <VulnLabCase
+              key={data.view.id}
+              view={data.view}
+              pending={pending}
+              perform={perform}
+            />
+          )}
           <h3>Static review catalog</h3>
-          <ul>
+          <p>
+            Suggested progression: begin with the foundation or quantity
+            validation, then query binding and HTML output, and finish with
+            diagnostic redaction. All versions remain available without score
+            locks. Counts describe attempts, not mastery or recorded training
+            time.
+          </p>
+          <ul className="vulnlab-catalog">
             {data.catalog.map((s) => (
-              <li key={s.id}>
+              <li key={`${s.id}:${s.version}`}>
                 <h4>{s.title}</h4>
                 <p>
                   {s.difficulty} · Version {s.version} · {s.evidenceCount}{" "}
@@ -152,13 +167,19 @@ export const VulnLabPanel = memo(function VulnLabPanel() {
                 <p>{s.description}</p>
                 <p>
                   {s.progress?.completed ?? 0} completed attempts ·{" "}
-                  {s.progress?.ended ?? 0} ended without grading.
+                  {s.progress?.ended ?? 0} ended without grading ·{" "}
+                  {s.hints ?? 0} available hints.
                 </p>
-                <ul>
-                  {s.objectives.map((o) => (
-                    <li key={o}>{o}</li>
-                  ))}
-                </ul>
+                <details>
+                  <summary>
+                    Objectives for {s.title} (v{s.version})
+                  </summary>
+                  <ul>
+                    {s.objectives.map((o) => (
+                      <li key={o}>{o}</li>
+                    ))}
+                  </ul>
+                </details>
                 <button
                   disabled={pending || !!data.activeId}
                   onClick={() => void start(s)}
@@ -175,14 +196,6 @@ export const VulnLabPanel = memo(function VulnLabPanel() {
             >
               Resume active VulnLab case
             </button>
-          )}
-          {data.view && (
-            <VulnLabCase
-              key={data.view.id}
-              view={data.view}
-              pending={pending}
-              perform={perform}
-            />
           )}
           <details>
             <summary>VulnLab case history ({data.pagination.total})</summary>
@@ -250,6 +263,9 @@ function VulnLabCase({
   const receipt = useRef<{ key: string; id: string } | null>(null),
     heading = useRef<HTMLHeadingElement>(null);
   const active = view.status === "active";
+  useEffect(() => {
+    heading.current?.focus();
+  }, []);
   async function send(action: "save" | "submit" | "abandon") {
     const body = {
       action,
@@ -307,6 +323,7 @@ function VulnLabCase({
           </li>
         ))}
       </ul>
+      <VulnLabHints view={view} pending={pending} perform={perform} />
       <h4>Investigation questions</h4>
       <p>
         Choose one answer per question. Save partial answers explicitly. Final
@@ -434,6 +451,87 @@ function VulnLabCase({
             ))}
           </ul>
         </section>
+      )}
+    </section>
+  );
+}
+
+function VulnLabHints({
+  view,
+  pending,
+  perform,
+}: {
+  view: View;
+  pending: boolean;
+  perform: (
+    payload: unknown,
+    feedback: string,
+    hint?: boolean,
+  ) => Promise<View | null>;
+}) {
+  const receipt = useRef<{ key: string; id: string } | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const hints = view.hints;
+  if (!hints?.total)
+    return (
+      <p>
+        This frozen version has no progressive hints; its original assessment is
+        unchanged.
+      </p>
+    );
+  async function reveal() {
+    const body = {
+      caseId: view.id,
+      scenarioVersion: view.scenarioVersion,
+      tier: hints.revealed.length + 1,
+    };
+    const key = JSON.stringify(body);
+    if (!receipt.current || receipt.current.key !== key)
+      receipt.current = { key, id: crypto.randomUUID() };
+    const next = await perform(
+      { ...body, id: receipt.current.id },
+      "VulnLab hint revealed. Your local answer selections are unchanged.",
+      true,
+    );
+    if (next) {
+      receipt.current = null;
+      if (next.hints.revealed.length === next.hints.total)
+        heading.current?.focus();
+    }
+  }
+  return (
+    <section aria-label="VulnLab hints">
+      <h4 ref={heading} tabIndex={-1}>
+        Progressive review hints
+      </h4>
+      <p>
+        {hints.revealed.length} of {hints.total} hints revealed. Hints are
+        retained guidance, not grades; they do not change saved answers or
+        training time.
+      </p>
+      <ol>
+        {hints.revealed.map((h) => (
+          <li key={h.tier}>
+            <strong>Hint {h.tier}</strong>
+            <p>{h.text}</p>
+            <p>
+              Supporting evidence:{" "}
+              {h.evidenceIds.map((id, i) => (
+                <span key={id}>
+                  {i > 0 ? ", " : ""}
+                  <a href={`#vulnlab-evidence-${view.id}-${id}`}>
+                    {id.toUpperCase()}
+                  </a>
+                </span>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ol>
+      {view.status === "active" && hints.revealed.length < hints.total && (
+        <button disabled={pending} onClick={() => void reveal()}>
+          Reveal next VulnLab hint
+        </button>
       )}
     </section>
   );

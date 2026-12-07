@@ -137,3 +137,82 @@ it("renders code evidence literally without creating HTML, images or scripts", a
   expect(container.querySelector("pre code")?.textContent).toBe(literal);
   expect(container.querySelector("img, script")).toBeNull();
 });
+
+it("retains unsaved selections and their revision through uncertain hint retries without duplicating the reveal", async () => {
+  const scenario = vulnLabCatalog()[1],
+    id = crypto.randomUUID();
+  let count = 0,
+    uncertain = true;
+  const posts: { url: string; body: Record<string, unknown> }[] = [];
+  const data = () => ({
+    catalog: [],
+    activeId: id,
+    view: {
+      id,
+      revision: 1,
+      status: "active",
+      scenarioVersion: 2,
+      scenario: {
+        ...scenario,
+        questions: scenario.questions.map((q) => ({
+          ...q,
+          choices: q.choices.map((c) => ({ id: c.id, text: c.text })),
+        })),
+      },
+      answers: { boundary: "ownership" },
+      result: null,
+      hints: {
+        total: 3,
+        revealed: scenario
+          .hints!.slice(0, count)
+          .map((h, i) => ({
+            ...h,
+            tier: i + 1,
+            createdAt: "2026-12-07T15:00:00.000Z",
+          })),
+      },
+    },
+    history: [],
+    pagination: { page: 1, totalPages: 1, total: 1 },
+  });
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, options?: RequestInit) => {
+      if (options?.method === "POST") {
+        const body = JSON.parse(options.body as string);
+        posts.push({ url, body });
+        if (url.endsWith("/hints")) {
+          count = Math.max(count, body.tier);
+          if (uncertain) {
+            uncertain = false;
+            throw Error("Synthetic uncertain hint response");
+          }
+        }
+        return { ok: true, json: async () => ({ id }) };
+      }
+      return { ok: true, json: async () => data() };
+    }),
+  );
+  render(<VulnLabPanel />);
+  const local = await screen.findByRole("radio", {
+    name: scenario.questions[0].choices[1].text,
+  });
+  fireEvent.click(local);
+  const reveal = screen.getByRole("button", {
+    name: "Reveal next VulnLab hint",
+  });
+  fireEvent.click(reveal);
+  await screen.findByText("Synthetic uncertain hint response");
+  expect(local).toHaveProperty("checked", true);
+  fireEvent.click(reveal);
+  await screen.findByText(scenario.hints![0].text);
+  expect(posts[0].body.id).toBe(posts[1].body.id);
+  expect(posts[1].body.tier).toBe(1);
+  expect(local).toHaveProperty("checked", true);
+  expect(screen.queryByText(scenario.hints![1].text)).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Save VulnLab answers" }));
+  await waitFor(() => expect(posts).toHaveLength(3));
+  expect(posts[2].url).toBe("/api/vulnlab");
+  expect(posts[2].body.revision).toBe(1);
+  expect(posts[2].body.answers).toEqual({ boundary: "uuid" });
+});

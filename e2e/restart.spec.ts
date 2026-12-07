@@ -1005,7 +1005,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       action: "start",
       id: vulnLabId,
       scenarioId: "invoice-ownership",
-      scenarioVersion: 1,
+      scenarioVersion: 2,
     });
     await vulnLabPost({
       action: "save",
@@ -1014,7 +1014,22 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       revision: 1,
       answers: { boundary: "ownership" },
     });
+    const vulnLabHintRequest = {
+      id: crypto.randomUUID(),
+      caseId: vulnLabId,
+      scenarioVersion: 2,
+      tier: 1,
+    };
+    expect(
+      (
+        await context.request.post("/api/vulnlab/hints", {
+          headers: { Origin: baseURL },
+          data: vulnLabHintRequest,
+        })
+      ).ok(),
+    ).toBe(true);
     const vulnLabBefore = await vulnLabRead();
+    expect(vulnLabBefore.view.hints.revealed).toHaveLength(1);
     const learningBefore = await (
       await context.request.get("/api/learning?day=" + day)
     ).json();
@@ -1367,6 +1382,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     const vulnLabFinished = await vulnLabRead();
     expect(vulnLabFinished.view.status).toBe("completed");
     expect(vulnLabFinished.view.result.correct).toBe(4);
+    expect(vulnLabFinished.view.hints).toEqual(vulnLabBefore.view.hints);
     expect(vulnLabFinished.view.scenario.evidence).toEqual(
       vulnLabBefore.view.scenario.evidence,
     );

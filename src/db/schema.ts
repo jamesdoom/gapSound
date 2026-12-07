@@ -698,3 +698,13 @@ export const vulnLabActions = sqliteTable("vulnlab_actions", {
   requestHash: text("request_hash").notNull(),
   createdAt: text("created_at").notNull(),
 });
+
+export const vulnLabHintReveals = sqliteTable("vulnlab_hint_reveals", {
+  id: text("id").primaryKey(),
+  caseId: text("case_id")
+    .notNull()
+    .references(() => vulnLabCases.id),
+  tier: integer("tier").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});

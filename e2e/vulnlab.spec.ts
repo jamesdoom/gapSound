@@ -18,6 +18,8 @@ test("static VulnLab preserves saves and stale drafts, grades frozen choices and
   await nav.getByRole("button", { name: "VulnLab", exact: true }).click();
   const panel = page.getByRole("region", { name: "VulnLab", exact: true });
   await expect(panel).toContainText("No code execution");
+  const beforeCount = (await (await request.get("/api/vulnlab")).json())
+    .pagination.total;
   await panel
     .getByRole("button", {
       name: "Start scenario: " + scenario.title,
@@ -93,7 +95,9 @@ test("static VulnLab preserves saves and stale drafts, grades frozen choices and
   await expect(feedback).toContainText("3 of 4 authored-key answers correct");
   await expect(panel.locator("#vulnlab-case-title")).toBeFocused();
   await expect(feedback).toContainText("actual exploitation remain unknown");
-  await panel.getByText("VulnLab case history (1)", { exact: true }).click();
+  await panel
+    .getByText(`VulnLab case history (${beforeCount + 1})`, { exact: true })
+    .click();
   await expect(
     panel.getByRole("button", {
       name: "Inspect VulnLab case " + initial.activeId,
@@ -142,7 +146,7 @@ test("VulnLab API strictly rejects forged fields, foreign origins, malformed que
       scenarioVersion: 1,
     };
   for (const data of [
-    { ...start, scenarioVersion: 2 },
+    { ...start, scenarioVersion: 99 },
     { ...start, scenarioId: "https://example.com/lab" },
     { ...start, code: "throw new Error()" },
     { ...start, result: { correct: 4 } },

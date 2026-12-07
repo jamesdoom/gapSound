@@ -478,7 +478,12 @@ it("upgrades a genuine pre-history database additively without backfill or chang
       now,
     );
     const before = (await client.execute("SELECT * FROM soc_cases")).rows;
-    expect(await migrateDatabase(client)).toEqual(["0028", "0029", "0030"]);
+    expect(await migrateDatabase(client)).toEqual([
+      "0028",
+      "0029",
+      "0030",
+      "0031",
+    ]);
     expect((await client.execute("SELECT * FROM soc_cases")).rows).toEqual(
       before,
     );

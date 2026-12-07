@@ -133,3 +133,5 @@ The **MITRE ATT&CK®** navigation tab provides explicit import of the pinned Ent
 Scoped local Phase 4 acceptance is complete December 4; evidence is tracked in [defensive-tools acceptance](docs/PHASE_4_ACCEPTANCE.md), with [representative native checks](docs/NATIVE_ACCESSIBILITY_PHASE_4_2026-12-04.md) recorded separately from automated accessibility. The manual fixture now includes populated defensive workflows; personal data is untouched.
 
 GS-502 adds [VulnLab static review](docs/VULNLAB.md): original inert code evidence, explicitly saved/recoverable cases and versioned authored feedback. Run `npm run db:migrate` before using it after updating. Executable labs and live AI remain unavailable.
+
+GS-503 expands the [static VulnLab library](docs/VULNLAB.md) across input validation, query binding, access control, output encoding and secret handling, with bounded retained hints and unchanged historical versions. Run `npm run db:migrate` after updating for migration 0031.

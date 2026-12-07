@@ -1,8 +1,13 @@
 import { createHash } from "node:crypto";
-import { desc, eq, sql } from "drizzle-orm";
+import { asc, desc, eq, sql } from "drizzle-orm";
 import { db } from "../db";
-import { vulnLabCases as cases, vulnLabActions as actions } from "../db/schema";
 import {
+  vulnLabCases as cases,
+  vulnLabActions as actions,
+  vulnLabHintReveals as hints,
+} from "../db/schema";
+import {
+  vulnLabHintAction,
   vulnLabAction,
   vulnLabAnswers,
   vulnLabScenario,
@@ -101,7 +106,31 @@ function decoded(row: typeof cases.$inferSelect) {
     );
   return { scenario, answers, result };
 }
-function project(row: typeof cases.$inferSelect) {
+function hintView(
+  scenario: VulnLabScenario,
+  reveals: (typeof hints.$inferSelect)[],
+) {
+  if (
+    reveals.length > (scenario.hints?.length ?? 0) ||
+    reveals.some((r, index) => r.tier !== index + 1)
+  )
+    throw new VulnLabError(
+      "Saved hint sequence is invalid. Existing cases are preserved.",
+      503,
+    );
+  return {
+    total: scenario.hints?.length ?? 0,
+    revealed: reveals.map((r) => ({
+      tier: r.tier,
+      createdAt: r.createdAt,
+      ...scenario.hints![r.tier - 1],
+    })),
+  };
+}
+function project(
+  row: typeof cases.$inferSelect,
+  reveals: (typeof hints.$inferSelect)[],
+) {
   const { scenario, answers, result } = decoded(row);
   const {
     snapshot: ignored,
@@ -136,6 +165,7 @@ function project(row: typeof cases.$inferSelect) {
     },
     answers,
     result,
+    hints: hintView(scenario, reveals),
   };
 }
 export async function readVulnLab(input: unknown, database: typeof db = db) {
@@ -172,6 +202,13 @@ export async function readVulnLab(input: unknown, database: typeof db = db) {
       : [];
     if (id && !row)
       throw new VulnLabError("VulnLab case no longer exists.", 404);
+    const reveals = row
+      ? await tx
+          .select()
+          .from(hints)
+          .where(eq(hints.caseId, row.id))
+          .orderBy(asc(hints.tier))
+      : [];
     const attempts = await tx
       .select({
         scenarioId: cases.scenarioId,
@@ -188,6 +225,7 @@ export async function readVulnLab(input: unknown, database: typeof db = db) {
       objectives: s.objectives,
       evidenceCount: s.evidence.length,
       questions: s.questions.length,
+      hints: s.hints?.length ?? 0,
       progress: {
         completed: attempts.filter(
           (a) =>
@@ -206,7 +244,7 @@ export async function readVulnLab(input: unknown, database: typeof db = db) {
     const value = {
       catalog,
       activeId: active?.id ?? null,
-      view: row ? project(row) : null,
+      view: row ? project(row, reveals) : null,
       history,
       pagination: { page, totalPages, total: count.total },
     };
@@ -355,5 +393,66 @@ export async function updateVulnLab(
       createdAt: timestamp,
     });
     return { id: row.id };
+  });
+}
+
+// Hint receipts are independent of answer revisions: reveals never overwrite an editor draft.
+export async function revealVulnLabHint(
+  input: unknown,
+  database: typeof db = db,
+  now = new Date(),
+) {
+  const value = vulnLabHintAction.parse(input);
+  const requestHash = createHash("sha256")
+    .update(JSON.stringify(value))
+    .digest("hex");
+  return database.transaction(async (tx) => {
+    const [receipt] = await tx
+      .select()
+      .from(hints)
+      .where(eq(hints.id, value.id));
+    if (receipt) {
+      if (receipt.requestHash !== requestHash)
+        throw new VulnLabError(
+          "This hint action identifier was used for different content.",
+        );
+      return { id: receipt.caseId, tier: receipt.tier };
+    }
+    const [row] = await tx
+      .select()
+      .from(cases)
+      .where(eq(cases.id, value.caseId));
+    if (!row) throw new VulnLabError("VulnLab case no longer exists.", 404);
+    if (
+      row.status !== "active" ||
+      row.scenarioVersion !== value.scenarioVersion
+    )
+      throw new VulnLabError(
+        "Hint context changed. Reload the saved case; answers are preserved.",
+      );
+    const { scenario } = decoded(row);
+    const reveals = await tx
+      .select()
+      .from(hints)
+      .where(eq(hints.caseId, row.id))
+      .orderBy(asc(hints.tier));
+    const state = hintView(scenario, reveals);
+    if (!state.total)
+      throw new VulnLabError(
+        "This frozen scenario has no progressive hints.",
+        400,
+      );
+    if (value.tier !== reveals.length + 1 || value.tier > state.total)
+      throw new VulnLabError(
+        "Hint progress changed. Reload before revealing the next hint.",
+      );
+    await tx.insert(hints).values({
+      id: value.id,
+      caseId: row.id,
+      tier: value.tier,
+      requestHash,
+      createdAt: now.toISOString(),
+    });
+    return { id: row.id, tier: value.tier };
   });
 }

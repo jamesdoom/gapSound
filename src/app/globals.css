@@ -1547,3 +1547,22 @@ details + details {
   border-radius: 6px;
   background: var(--bg);
 }
+
+.vulnlab-catalog {
+  display: grid;
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+}
+.vulnlab-catalog > li {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.vulnlab-catalog > li > * {
+  margin-block: 0;
+}

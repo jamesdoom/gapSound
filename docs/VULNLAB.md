@@ -1,6 +1,6 @@
 # VulnLab — static review foundation (GS-502)
 
-VulnLab is an implemented local static learning module, not an executable lab. Its first original beginner case, **Invoice access: authentication versus ownership**, supplies two fictional code excerpts, a data model, requirements and four authored-choice questions. It distinguishes a session check from invoice ownership, a scoped remediation, meaningful regression coverage and the limits of static evidence. No production vulnerability or exploitation claim is made.
+VulnLab is an implemented local static learning module, not an executable lab. GS-503 adds six packaged versions across the five planned topics, with the original foundation retained. Its first original beginner case, **Invoice access: authentication versus ownership**, supplies two fictional code excerpts, a data model, requirements and four authored-choice questions. It distinguishes a session check from invoice ownership, a scoped remediation, meaningful regression coverage and the limits of static evidence. No production vulnerability or exploitation claim is made.
 
 ## Use and recovery
 
@@ -36,3 +36,28 @@ Service/component tests cover projection privacy, frozen grading, exact retries,
 GS-503's expanded exercise library, GS-504's findings/reports and GS-507's learning/analytics connections remain planned. See [the Phase 5 roadmap](PHASE_5_ROADMAP.md).
 
 Final GS-502 local verification: all 429 unit/component tests and 179 browser/HTTP cases passed, including actual restart/restored-app continuation. Build, strict lint, standalone typecheck, redacted secret scanning, browser-chunk authored-answer probes and documentation checks passed. No fresh native or new hosted CI pass is claimed.
+
+## GS-503 exercise library and retained hints
+
+| Packaged case                                    | Version | Difficulty          | Hints                              |
+| ------------------------------------------------ | ------- | ------------------- | ---------------------------------- |
+| Invoice access: authentication versus ownership  | 1       | Beginner foundation | None; original bytes/key unchanged |
+| Invoice access: scoped ownership review          | 2       | Beginner            | Three                              |
+| Quantity validation: types and bounds            | 1       | Beginner            | Three                              |
+| Product lookup: query text versus bound values   | 1       | Intermediate        | Three                              |
+| Comment output: encode for the HTML text context | 1       | Intermediate        | Three                              |
+| Diagnostic logging: minimize sensitive context   | 1       | Advanced            | Three                              |
+
+All cases are original authored static examples. They cover accepted/rejected type and range boundaries, fixed SQL query text with bound values, trusted account ownership, context-specific HTML text encoding and minimal diagnostic logging. Each has four authored-choice questions with explanations for every option, source references and explicit unknowns about actual deployment or impact. No code, query, payload, real credential or browser exploit is run. Wrong choices have reproducible feedback; the result is not an assessment of written reasoning or real application protection.
+
+Suggested progression is guidance only. All versions remain available without score locks. Catalog counts are per scenario/version and distinguish completed from ended attempts; they do not infer mastery, unassisted performance, time or adaptive review grades. The selected saved case is shown above the growing catalog. Objectives use native disclosures and the selected-case heading receives focus when case identity changes.
+
+Use **Reveal next VulnLab hint** explicitly. Only the next of three hints can be revealed. Each is tied to source evidence; unrevealed text stays server-side. The third reveal moves focus to the hints heading when its button is removed. Reveals are independent of answer revisions and do not save, discard or grade local selections. Uncertain retries use the same action identity; a committed reveal cannot duplicate its tier. Reloading/returning preserves revealed hints through restart and backup/restore. Completed/ended cases retain prior reveals but cannot reveal new hints. Exact retries of previously committed reveals remain safe.
+
+Hint use is retained as part of the same private local case policy, in unencrypted backups with no automatic deletion. Reveals store their tier/action receipt and UTC timestamp; text and source references come from that case's frozen snapshot, not a replacement catalog. Hints do not change authored-key scoring and do not represent an unassisted score. The legacy v1 snapshot is not retrofitted with v2 hints; its canonical SHA-256 remains `0b01d0362ec4ee92b6d6974bde1c78d2b6f2a80fe5339280d4bb579efdf066fe`.
+
+Migration **0031** adds only `vulnlab_hint_reveals`, foreign keys, tier/identity checks and unique case/tier receipts. It does not rewrite or backfill old snapshots, answers, results or reveals. A verified private `data/backups/pre-vulnlab-hints-0031` checkpoint preceded the local migration. Other checkouts should migrate before using hints. `/api/vulnlab/hints` is strict local/no-store JSON POST under existing origin/body guards, accepting a UUID action/case, captured scenario version and tier only. At most three rows per retained case (600 at the existing 200-case bound) are possible. Skip/stale/duplicate-content requests fail explicitly and leave saved answers unchanged.
+
+Verification includes every distractor in every packaged version, exact original hash, hidden keys/unrevealed text, frozen source references, independent revision/retry behavior, corrupted sequence/rollback checks, genuine pre-0031 upgrade preservation, real interrupted committed browser responses, all topic flows, reflow/axe and production restart/restored-backup hint continuation. Native Phase 5 acceptance remains GS-508. Findings/report authoring remains GS-504; execution and live AI remain unapproved.
+
+Final GS-503 local checks passed: 435 unit/component tests, all 181 browser/HTTP cases, production build, strict lint, standalone typecheck, secret scanning and documentation checks. Browser probes confirmed final-hint heading focus and committed-response retry recovery. No new native speech/theme or hosted CI pass is claimed.

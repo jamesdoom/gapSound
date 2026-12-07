@@ -11,6 +11,17 @@ export const vulnLabScenario = z
     description: z.string().max(2000),
     objectives: z.array(z.string().min(1).max(200)).min(1).max(6),
     scope: z.string().min(1).max(2000),
+    hints: z
+      .array(
+        z
+          .object({
+            text: z.string().min(1).max(1200),
+            evidenceIds: z.array(slug).min(1).max(6),
+          })
+          .strict(),
+      )
+      .length(3)
+      .optional(),
     groundTruth: z.string().min(1).max(4000),
     evidence: z
       .array(
@@ -61,6 +72,15 @@ export const vulnLabScenario = z
         code: "custom",
         message: "Distinct evidence and question IDs required",
       });
+    for (const h of s.hints ?? [])
+      if (
+        new Set(h.evidenceIds).size !== h.evidenceIds.length ||
+        h.evidenceIds.some((id) => !s.evidence.some((e) => e.id === id))
+      )
+        ctx.addIssue({
+          code: "custom",
+          message: "Invalid hint evidence reference",
+        });
     for (const q of s.questions)
       if (
         new Set(q.choices.map((c) => c.id)).size !== q.choices.length ||
@@ -126,5 +146,14 @@ export const vulnLabQuery = z
   .object({
     id: z.uuid().optional(),
     page: z.coerce.number().int().min(1).max(10).default(1),
+  })
+  .strict();
+
+export const vulnLabHintAction = z
+  .object({
+    id: z.uuid(),
+    caseId: z.uuid(),
+    scenarioVersion: z.number().int().min(1).max(100),
+    tier: z.number().int().min(1).max(3),
   })
   .strict();
