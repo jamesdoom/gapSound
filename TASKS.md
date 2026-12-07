@@ -70,7 +70,7 @@ Current Phase 2 review: [acceptance evidence and remaining gates](docs/PHASE_2_A
 
 ## Phase 5 — planned local static learning updates
 
-The user requested this roadmap after Phase 4 acceptance, including disclosure-arrow styling in the next update. [Detailed sequence and acceptance checks](docs/PHASE_5_ROADMAP.md). The user authorized GS-501 through GS-505 on December 7. GS-501–GS-505 are complete. Each later update requires the user's proceed instruction. Live AI and executable labs remain deferred and unapproved.
+The user requested this roadmap after Phase 4 acceptance, including disclosure-arrow styling in the next update. [Detailed sequence and acceptance checks](docs/PHASE_5_ROADMAP.md). The user authorized GS-501 through GS-506 on December 7. GS-501–GS-506 are complete. Each later update requires the user's proceed instruction. Live AI and executable labs remain deferred and unapproved.
 
 | ID     | Planned update                               | Status                                                                                                                                                                                   |
 | ------ | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -79,6 +79,6 @@ The user requested this roadmap after Phase 4 acceptance, including disclosure-a
 | GS-503 | Secure coding exercise library               | Completed December 7: five static topics/six versions, bounded frozen hints, unchanged foundation v1, verified backup/migration 0031, 435 unit/component and 181 browser/HTTP cases      |
 | GS-504 | VulnLab findings and remediation notebook    | Completed December 7: versioned private findings/line references, reviewed JSON reports, verified backup/migration 0032, 446 unit/component and 183 browser/HTTP cases                   |
 | GS-505 | LLM Sentinel static foundation               | Completed December 7: two authored static cases, trust labels, recoverable frozen reviews, verified backup/migration 0033, 457 unit/component and 192 browser/HTTP cases                 |
-| GS-506 | Evidence-based AI security evaluations       | Planned                                                                                                                                                                                  |
+| GS-506 | Evidence-based AI security evaluations       | Completed December 7: comparative rubrics, private immutable self-assessments, independent hints, verified backup/migration 0034, 466 unit/component and 194 browser/HTTP cases          |
 | GS-507 | Learning connections and measured progress   | Planned                                                                                                                                                                                  |
 | GS-508 | Phase 5 release acceptance                   | Planned                                                                                                                                                                                  |

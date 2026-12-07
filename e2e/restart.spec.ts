@@ -1005,7 +1005,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       action: "start",
       id: sentinelId,
       scenarioId: "retrieval-instruction",
-      scenarioVersion: 1,
+      scenarioVersion: 2,
     });
     await sentinelPost({
       action: "save",
@@ -1014,6 +1014,61 @@ test("full Next.js restart preserves the complete personal workspace", async ({
       revision: 1,
       answers: { boundary: "data-authority" },
     });
+    const evalRead = async () =>
+      (
+        await context.request.get(
+          "/api/sentinel/evaluation?caseId=" + sentinelId,
+        )
+      ).json();
+    const evalPost = async (data: unknown) => {
+      const r = await context.request.post("/api/sentinel/evaluation", {
+        headers: { Origin: baseURL },
+        data,
+      });
+      expect(r.ok()).toBe(true);
+      return r.json();
+    };
+    const evalInitial = await evalRead();
+    const evalDoc = {
+      version: 1,
+      assessments: Object.fromEntries(
+        ["separation", "authorization", "output", "exposure"].map((id) => [
+          id,
+          { rating: "partial", reason: "Fixed sample; implementation unknown" },
+        ]),
+      ),
+      annotations: [
+        {
+          id: crypto.randomUUID(),
+          evidenceId: "sample",
+          note: "Frozen authored response",
+        },
+      ],
+      comparison: "Two authored responses differ",
+      mitigations: "Independent authorization",
+      unknowns: "Runtime behavior",
+    };
+    await evalPost({
+      id: crypto.randomUUID(),
+      caseId: sentinelId,
+      sourceHash: evalInitial.sourceHash,
+      revision: 0,
+      document: evalDoc,
+    });
+    expect(
+      (
+        await context.request.post("/api/sentinel/hints", {
+          headers: { Origin: baseURL },
+          data: {
+            id: crypto.randomUUID(),
+            caseId: sentinelId,
+            scenarioVersion: 2,
+            tier: 1,
+          },
+        })
+      ).ok(),
+    ).toBe(true);
+    const evalBefore = await evalRead();
     const sentinelBefore = await sentinelRead();
     const vulnLabId = crypto.randomUUID();
     async function vulnLabPost(data: unknown) {
@@ -1165,6 +1220,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     );
     expect(await vulnLabRead()).toEqual(vulnLabBefore);
     expect(await sentinelRead()).toEqual(sentinelBefore);
+    expect(await evalRead()).toEqual(evalBefore);
     expect(await studyRead()).toEqual(studyBefore);
     expect(
       await (await context.request.get(retainedAnalysisUrl)).json(),
@@ -1465,6 +1521,7 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     );
     expect(await vulnLabRead()).toEqual(vulnLabBefore);
     expect(await sentinelRead()).toEqual(sentinelBefore);
+    expect(await evalRead()).toEqual(evalBefore);
     await vulnLabPost({
       action: "submit",
       id: crypto.randomUUID(),
@@ -1495,6 +1552,26 @@ test("full Next.js restart preserves the complete personal workspace", async ({
     expect((await sentinelRead()).view.scenario.evidence).toEqual(
       sentinelBefore.view.scenario.evidence,
     );
+    await evalPost({
+      id: crypto.randomUUID(),
+      caseId: sentinelId,
+      sourceHash: evalBefore.sourceHash,
+      revision: 1,
+      document: {
+        ...evalDoc,
+        unknowns: "Restored completed case; runtime still unknown",
+      },
+    });
+    expect((await evalRead()).current.revision).toBe(2);
+    expect(
+      (
+        await (
+          await context.request.get(
+            "/api/sentinel/evaluation?caseId=" + sentinelId + "&version=1",
+          )
+        ).json()
+      ).snapshot.document,
+    ).toEqual(evalDoc);
     const vulnLabFinished = await vulnLabRead();
     expect(vulnLabFinished.view.status).toBe("completed");
     expect(vulnLabFinished.view.result.correct).toBe(4);

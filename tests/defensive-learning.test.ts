@@ -632,6 +632,7 @@ it("upgrades a genuine pre-connection database without backfill or changing exis
       "0031",
       "0032",
       "0033",
+      "0034",
     ]);
     expect((await client.execute("SELECT * FROM soc_cases")).rows).toEqual(
       before,

@@ -1631,3 +1631,36 @@ details + details {
 .sentinel-catalog > li > * {
   margin-block: 0;
 }
+
+.sentinel-evaluation,
+.sentinel-evaluation form {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.sentinel-evaluation > *,
+.sentinel-evaluation form > * {
+  margin-block: 0;
+}
+.sentinel-reference {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.sentinel-reference legend {
+  padding-inline: 6px;
+  font-weight: 600;
+}
+.sentinel-evaluation label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.sentinel-evaluation textarea,
+.sentinel-evaluation select {
+  width: 100%;
+  min-width: 0;
+}

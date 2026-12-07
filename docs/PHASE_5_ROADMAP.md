@@ -1,6 +1,6 @@
 # Phase 5 — application and AI security learning roadmap
 
-Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. The roadmap request authorized planning only. The user subsequently authorized GS-501 through GS-505 on December 7; later implementation updates start only when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
+Planned December 4, 2026 after scoped local Phase 4 acceptance. The user requested a next-update roadmap with disclosure-arrow styling included. The roadmap request authorized planning only. The user subsequently authorized GS-501 through GS-506 on December 7; later implementation updates start only when requested. Phase 2 live AI remains disabled/deferred/open. All proposed implementation slices below are local and require no paid service or model calls.
 
 ## Update sequence
 
@@ -54,3 +54,9 @@ Completed December 7: [private VulnLab findings and remediation](VULNLAB.md) wit
 Completed December 7: [LLM Sentinel static foundation](LLM_SENTINEL.md), two original fictional cases with labeled trust boundaries and authored example responses. Explicit retained selections, frozen feedback, independent case history and bounded retries/revisions reuse the existing private unencrypted backup policy. No live model, provider, URL fetch or execution. GS-506 remains planned.
 
 Final GS-505 local checks passed: 457 unit/component tests across 84 files, 192 browser/HTTP cases, production build, strict lint, standalone typecheck, redacted secret scan and documentation checks. Actual restart/restore and uncertain committed start/save/submit recovery passed. Native release acceptance remains GS-508; no new hosted CI result is claimed. GS-506 remains planned until requested.
+
+## GS-506 implementation record
+
+Completed December 7: original comparative rubric versions and an intermediate tool/output case, four evidence-linked rubric areas, private explicit immutable self-assessment/annotation versions and three ordered hints. Foundation v1 cases remain unchanged. Written self-reports are separate from authored-choice grades; no real model protection is measured. Retention, limits and boundaries are documented in LLM_SENTINEL.md. GS-507 remains planned.
+
+Final GS-506 local verification passed: all 466 unit/component tests across 86 files and all 194 browser/HTTP cases, production build, strict lint, standalone typecheck, redacted secret scan and documentation checks. Both original foundation hashes are unchanged; actual restart/restored-backup evaluation/hint continuation passed. Native acceptance remains GS-508 and no fresh hosted CI result is claimed. GS-507 remains planned until requested.

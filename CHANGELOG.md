@@ -1,5 +1,11 @@
 # Changelog
 
+## GS-506 evidence-based AI security evaluations — 2026-12-07
+
+- Added frozen four-area rubrics, comparative authored response examples and a tool/output-boundary case while preserving both foundation v1 cases.
+- Added independent three-tier hints and explicitly saved versioned evidence annotations, self-assessments, comparisons, mitigations and unknowns.
+- Kept written self-reports separate from authored-choice grading; added additive migration 0034 and recovery/privacy/accessibility checks.
+
 ## GS-505 LLM Sentinel static foundation — 2026-12-07
 
 - Added original static prompt-injection and restricted-field disclosure exercises with explicit trust boundaries and labeled authored responses.

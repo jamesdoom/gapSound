@@ -1,8 +1,9 @@
+import { expandedSentinelCases } from "./sentinel-library";
 import { sentinelScenario } from "./sentinel";
 
 // Original fictional examples. No generation, retrieval, tool invocation or model evaluation.
 export function sentinelCatalog() {
-  return [
+  const foundation = [
     sentinelScenario.parse({
       id: "retrieval-instruction",
       version: 1,
@@ -274,4 +275,5 @@ export function sentinelCatalog() {
       ],
     }),
   ];
+  return [...foundation, ...expandedSentinelCases(foundation)];
 }

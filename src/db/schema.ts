@@ -779,3 +779,39 @@ export const sentinelActions = sqliteTable("sentinel_actions", {
   requestHash: text("request_hash").notNull(),
   createdAt: text("created_at").notNull(),
 });
+
+export const sentinelHintReveals = sqliteTable("sentinel_hint_reveals", {
+  id: text("id").primaryKey(),
+  caseId: text("case_id")
+    .notNull()
+    .references(() => sentinelCases.id),
+  tier: integer("tier").notNull(),
+  requestHash: text("request_hash").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+
+export const sentinelEvaluations = sqliteTable(
+  "sentinel_evaluations",
+  {
+    caseId: text("case_id")
+      .notNull()
+      .references(() => sentinelCases.id),
+    revision: integer("revision").notNull(),
+    snapshot: text("snapshot").notNull(),
+    snapshotHash: text("snapshot_hash").notNull(),
+    savedAt: text("saved_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.caseId, t.revision] })],
+);
+export const sentinelEvaluationActions = sqliteTable(
+  "sentinel_evaluation_actions",
+  {
+    id: text("id").primaryKey(),
+    caseId: text("case_id")
+      .notNull()
+      .references(() => sentinelCases.id),
+    revision: integer("revision").notNull(),
+    requestHash: text("request_hash").notNull(),
+    createdAt: text("created_at").notNull(),
+  },
+);

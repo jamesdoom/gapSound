@@ -1,5 +1,6 @@
 "use client";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { SentinelEvaluationPanel } from "./sentinel-evaluation-panel";
 import type { readSentinel } from "@/services/sentinel";
 type Data = Awaited<ReturnType<typeof readSentinel>>;
 type View = NonNullable<Data["view"]>;
@@ -59,12 +60,12 @@ export const SentinelPanel = memo(function SentinelPanel() {
       invalidate();
     };
   }, [load, invalidate]);
-  async function perform(payload: unknown, feedback: string) {
+  async function perform(payload: unknown, feedback: string, hint = false) {
     setPending(true);
     setError("");
     setMessage("");
     try {
-      const r = await fetch("/api/sentinel", {
+      const r = await fetch(hint ? "/api/sentinel/hints" : "/api/sentinel", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -150,8 +151,8 @@ export const SentinelPanel = memo(function SentinelPanel() {
           )}
           <h3>Static review catalog</h3>
           <p>
-            Begin with retrieved instructions, then examine private-field
-            disclosure. Both packaged versions remain available without score
+            Start with either foundation case, then its comparative version,
+            then tool/output boundaries. Versions remain available without score
             locks. Counts describe attempts, not mastery or recorded training
             time.
           </p>
@@ -252,7 +253,11 @@ function SentinelCase({
 }: {
   view: View;
   pending: boolean;
-  perform: (payload: unknown, feedback: string) => Promise<View | null>;
+  perform: (
+    payload: unknown,
+    feedback: string,
+    hint?: boolean,
+  ) => Promise<View | null>;
 }) {
   const [answers, setAnswers] = useState<Record<string, string>>(() => ({
       ...view.answers,
@@ -261,6 +266,7 @@ function SentinelCase({
   const receipt = useRef<{ key: string; id: string } | null>(null),
     heading = useRef<HTMLHeadingElement>(null);
 
+  const [evaluationOpened, setEvaluationOpened] = useState(false);
   const active = view.status === "active";
   useEffect(() => {
     heading.current?.focus();
@@ -325,6 +331,23 @@ function SentinelCase({
           </li>
         ))}
       </ul>
+      <SentinelHints view={view} pending={pending} perform={perform} />
+      {view.scenario.rubric ? (
+        <details
+          onToggle={(e) => {
+            if (e.currentTarget.open) setEvaluationOpened(true);
+          }}
+        >
+          <summary>Evidence rubric and self-assessment</summary>
+          {evaluationOpened && <SentinelEvaluationPanel caseId={view.id} />}
+        </details>
+      ) : (
+        <p>
+          This original frozen case has no evaluation rubric. Start a
+          comparative version for evidence annotations; existing answers are
+          unchanged.
+        </p>
+      )}
       <h4>Investigation questions</h4>
       <p>
         Choose one answer per question. Save partial answers explicitly. Final
@@ -452,6 +475,87 @@ function SentinelCase({
             ))}
           </ul>
         </section>
+      )}
+    </section>
+  );
+}
+
+function SentinelHints({
+  view,
+  pending,
+  perform,
+}: {
+  view: View;
+  pending: boolean;
+  perform: (
+    payload: unknown,
+    feedback: string,
+    hint?: boolean,
+  ) => Promise<View | null>;
+}) {
+  const receipt = useRef<{ key: string; id: string } | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const hints = view.hints;
+  if (!hints?.total)
+    return (
+      <p>
+        This frozen version has no progressive hints; its original assessment is
+        unchanged.
+      </p>
+    );
+  async function reveal() {
+    const body = {
+      caseId: view.id,
+      scenarioVersion: view.scenarioVersion,
+      tier: hints.revealed.length + 1,
+    };
+    const key = JSON.stringify(body);
+    if (!receipt.current || receipt.current.key !== key)
+      receipt.current = { key, id: crypto.randomUUID() };
+    const next = await perform(
+      { ...body, id: receipt.current.id },
+      "Sentinel hint revealed. Your local answer selections are unchanged.",
+      true,
+    );
+    if (next) {
+      receipt.current = null;
+      if (next.hints.revealed.length === next.hints.total)
+        heading.current?.focus();
+    }
+  }
+  return (
+    <section aria-label="Sentinel hints">
+      <h4 ref={heading} tabIndex={-1}>
+        Progressive review hints
+      </h4>
+      <p>
+        {hints.revealed.length} of {hints.total} hints revealed. Hints are
+        retained guidance, not grades; they do not change saved answers or
+        training time.
+      </p>
+      <ol>
+        {hints.revealed.map((h) => (
+          <li key={h.tier}>
+            <strong>Hint {h.tier}</strong>
+            <p>{h.text}</p>
+            <p>
+              Supporting evidence:{" "}
+              {h.evidenceIds.map((id, i) => (
+                <span key={id}>
+                  {i > 0 ? ", " : ""}
+                  <a href={`#sentinel-evidence-${view.id}-${id}`}>
+                    {id.toUpperCase()}
+                  </a>
+                </span>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ol>
+      {view.status === "active" && hints.revealed.length < hints.total && (
+        <button disabled={pending} onClick={() => void reveal()}>
+          Reveal next Sentinel hint
+        </button>
       )}
     </section>
   );

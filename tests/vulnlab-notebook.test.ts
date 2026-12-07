@@ -614,7 +614,7 @@ it("upgrades genuine pre-notebook cases without modifying answers, hints, snapsh
     );
     const cases = (await client.execute("SELECT * FROM vulnlab_cases")).rows,
       hints = (await client.execute("SELECT * FROM vulnlab_hint_reveals")).rows;
-    expect(await migrateDatabase(client)).toEqual(["0032", "0033"]);
+    expect(await migrateDatabase(client)).toEqual(["0032", "0033", "0034"]);
     expect((await client.execute("SELECT * FROM vulnlab_cases")).rows).toEqual(
       cases,
     );
